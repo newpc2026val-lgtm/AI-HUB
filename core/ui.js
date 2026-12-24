@@ -44,6 +44,7 @@ function go(route){
  if(location.hash==="#"+route)render();else location.hash=route;
 }
 async function request(event){
+ if(prefFlight)await prefFlight;
  if(busy)return;busy=true;
  try{
   const res=await fetch(event?"/action":"/state",event?{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify({...event,revision:state.revision})}:{});
@@ -55,15 +56,16 @@ async function request(event){
   dialog.close();
   notify(t("Дію відхилено. Оновіть список і перевірте пакет.","Action rejected. Refresh and check the package."));
   if(!state)main.replaceChildren(btn(t("Повторити","Retry"),()=>request()));
- }finally{busy=false;if(prefTarget)void flushPrefs()}
+ }finally{busy=false;queuePrefs()}
 }
 const act=(m,op)=>request({op,id:m.id,pin:m.pin});
-let similarityView=null;
+let similarityView=null,similaritySlot=null,similarityVersion=null,similarityLanguage=null,thermalView=null,thermalSaving=false;
+const isThermal=m=>m?.id==="hub.temperatures" && m.view?.type==="temperatures";
 const isSimilarity=m=>m?.id==="hub.model-similarity" && m.view?.type==="model-similarity";
 const contributes=(m,slot)=>m.contributes.includes(slot+"@1");
 function nav(){
- let rows=[["home",t("Головна","Home"),"home"],["chat",t("Чат","Chat"),"chat"],["modules",t("Модулі","Modules"),"modules"],
- ...state.items.filter(m=>m.enabled).map(m=>isSimilarity(m)?["models",t("Моделі","Models"),"models"]:[m.id,m.name[lang],m.view.icon])];
+ let rows=[["home",t("Головна","Home"),"home"],["chat",t("Чат","Chat"),"chat"],["models",t("Моделі","Models"),"models"],["modules",t("Модулі","Modules"),"modules"],
+ ...state.items.filter(m=>m.enabled&&!isSimilarity(m)).map(m=>[m.id,m.name[lang],m.view.icon])];
  const index=id=>state.order.includes(id)?state.order.indexOf(id):9999;
  return rows.sort((a,b)=>index(a[0])-index(b[0]));
 }
@@ -85,7 +87,11 @@ const prefDefaults={theme:"dark",accent:"blue",language:"uk"};
 const themeOptions=[["light","Біла","Light"],["warm","Тепла","Warm"],["graphite","Графіт","Graphite"],["dark","Темна","Dark"]];
 const accentOptions=[["blue","Синій","Blue"],["sky","Блакитний","Sky"],["violet","Фіолетовий","Violet"],["green","Зелений","Green"],["teal","Бірюзовий","Teal"],["orange","Помаранчевий","Orange"],["pink","Рожевий","Pink"],["red","Червоний","Red"],["mono","Графітовий","Monochrome"]];
 const languageOptions=[["uk","Українська","Українська"],["en","English","English"]];
-let prefTarget=null,prefWriting=false;
+let prefTarget=null,prefWriting=false,prefFlight=null;
+function queuePrefs(){
+ if(prefFlight||busy||thermalSaving||!prefTarget||!state)return;
+ prefFlight=flushPrefs().finally(()=>{prefFlight=null;if(prefTarget&&!busy)queuePrefs()});
+}
 const getPrefs=()=>({...prefDefaults,...state?.preferences,...prefTarget});
 function applyAppearance(v){
  const html=document.documentElement,d=html.dataset;
@@ -103,8 +109,8 @@ function applyAppearance(v){
 function setPref(k,val){
  const before=getPrefs(),next={...before,[k]:val};if(before[k]===val)return;
  prefTarget=next;applyAppearance(next);
- if(k==="language")render();else if(k==="theme"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const s=main.querySelector("section");s?.animate([{filter:"blur(2px)",opacity:.94},{filter:"blur(0px)",opacity:1}],{duration:140,easing:"ease-out"})}
- void flushPrefs();
+ if(k==="language")render(true);else if(k==="theme"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const s=main.querySelector("section");s?.animate([{filter:"blur(2px)",opacity:.94},{filter:"blur(0px)",opacity:1}],{duration:140,easing:"ease-out"})}
+ queuePrefs();
 }
 async function flushPrefs(){
  if(prefWriting||busy||!prefTarget||!state)return;prefWriting=true;
@@ -148,9 +154,68 @@ function settingsPage(s){
     row("palette",t("Акцентний колір","Accent color"),currentName("accent"),accents)),
    el("h2","settings-section-label",t("Робочий простір","Workspace")),
    div("settings-group",row("modules",t("Порядок пунктів","Navigation order"),t("Виберіть порядок пунктів на бічній панелі.","Arrange the items shown in your sidebar."),btn(t("Змінити","Reorder"),reorderDialog,"btn sm"))));
+ s.append(el("h2","settings-section-label","OpenCode"),engineUpdatePanel());
  applyAppearance(v);
 }
 
+function engineUpdatePanel(){
+ const group=el("details","engine-update-box remote-catalog"),sum=el("summary","remote-summary"),
+   body=div("remote-body"),caption=el("span","remote-caption",t("Відкрити","Open"));
+ sum.append(icon("refresh",16),el("strong","",t("Оновлення OpenCode","OpenCode updates")),caption);group.append(sum,body);
+ const policyRows=[["manual","Лише вручну","Manual only"],["notify","Сповіщати","Notify me"],["stage","Готувати оновлення","Prepare updates"],["auto","Автоматично","Automatic"]];
+ const reason=code=>({
+   "engine-busy":t("Є активна сесія. Завершіть її, перш ніж перемикати версію.","A session is active. Finish it before switching versions."),
+   "host-guard-required":t("Не вдалося перевірити стан рушія. Зміни не застосовано.","Could not verify engine state. No changes were applied."),
+   "profile-migration-required":t("Потрібне окреме перенесення профілю. Версію не змінено.","The profile needs a separate migration. The version has not changed."),
+   "legacy-profile-migration-required":t("Старий профіль потребує окремого перенесення. Автозаміна зупинена.","An older profile needs a separate migration. Automatic replacement was stopped."),
+   "network-unavailable":t("Немає зв’язку. Встановлена версія не змінюється.","Offline. The installed version stays in place."),
+   "publisher-not-verified":t("Видавця не підтверджено. Оновлення не застосовано.","Publisher verification failed. The update was not applied."),
+   "canary-not-compatible":t("Перевірка сумісності не пройшла. Поточну версію збережено.","Compatibility check failed. The current version was kept."),
+   "no-candidate":t("Нової версії для підготовки немає.","No new version to prepare."),
+   "candidate-not-staged":t("Спочатку підготуйте нову версію.","Prepare the new version first."),
+   "no-previous-release":t("Немає попередньої версії для відкату.","No previous version to restore."),
+   "stale-revision":t("Стан змінився. Оновіть панель і перевірте ще раз.","State changed. Reopen the panel and check again.")
+ })[code]||t("Не вдалося підтвердити дію. Спробуйте ще раз.","Could not confirm the operation. Please try again.");
+ const states={
+ "not-checked":["Ще не перевірено","Not checked yet"],"up-to-date":["Оновлень немає","Up to date"],
+ available:["Доступне оновлення","Update available"],staged:["Версію підготовлено","Update prepared"],
+ "waiting-for-idle":["Очікує завершення сесії","Waiting for an idle engine"],"migration-needed":["Потрібне перенесення профілю","Profile migration needed"],
+ activated:["Нову версію застосовано","Update applied"],"rolled-back":["Повернуто попередню версію","Previous version restored"],error:["Помилка перевірки","Check failed"]};
+ let snap=null,working=false,message="",serial=0;
+ const read=async()=>{const n=++serial;working=true;draw();try{
+   const r=await fetch("/engine-updates",{signal:AbortSignal.timeout(4500)});if(!r.ok)throw Error();
+   const d=await r.json();if(n===serial)snap=valid(d)?d:null;
+  }catch{if(n===serial)snap=null}finally{if(n===serial){working=false;if(group.isConnected)draw()}}};
+ const valid=d=>d&&Number.isSafeInteger(d.revision)&&typeof d.active==="string"&&policyRows.some(x=>x[0]===d.policy);
+ function draw(){
+  if(!snap){body.replaceChildren(p(working?t("Читаємо збережений стан…","Reading local state…"):t("Оновлення рушія недоступні в цій збірці. Налаштування Hub не змінювалися.","Engine updates are unavailable in this build. Hub settings have not changed.")));return}
+  const label=states[snap.status]||[t("Стан невідомий","Unknown state"),"Unknown state"],ver=div("update-version",el("strong","","OpenCode "+snap.active),el("span","module-status",t(...label)));
+  const meta=div("update-versions");
+  if(snap.candidate&&snap.candidate!==snap.active)meta.append(el("small","",t("Доступна: ","Available: ")+snap.candidate));
+  if(snap.staged)meta.append(el("small","",t("Підготовлено: ","Prepared: ")+snap.staged));
+  if(snap.previous)meta.append(el("small","",t("Попередня: ","Previous: ")+snap.previous));
+  const policy=el("select","update-policy"),lbl=el("label","update-pref",el("span","",t("Режим оновлень","Update policy")),policy);policy.setAttribute("aria-label",t("Режим оновлень","Update policy"));
+  for(const [val,ua,en] of policyRows){const opt=el("option","",t(ua,en));opt.value=val;opt.selected=val===snap.policy;policy.append(opt)}
+  policy.disabled=working;policy.onchange=()=>send("setPolicy",{policy:policy.value});
+  const acts=div("actions update-actions");
+  const add=(label,op,off=false)=>{const b=btn(label,()=>send(op),"btn sm");b.disabled=working||off;acts.append(b)};
+  add(t("Перевірити","Check"),"check");
+  if(snap.candidate&&!snap.staged)add(t("Підготувати","Prepare"),"stage");
+  if(snap.staged)add(t("Застосувати","Apply"),"activate");
+  if(snap.canRollback)add(t("Відкотити","Roll back"),"rollback");
+  const msg=el("p","remote-msg",message||(snap.error?reason(snap.error):""));msg.setAttribute("role","status");
+  body.replaceChildren(ver,...(meta.children.length?[meta]:[]),lbl,acts,...(msg.textContent?[msg]:[]));
+ }
+ async function send(op,extra={}){
+  if(working||!snap)return;working=true;serial++;message="";draw();
+  try{const r=await fetch("/engine-updates",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify({op,revision:snap.revision,...extra}),signal:AbortSignal.timeout(115000)});
+    const v=await r.json();if(valid(v))snap=v;if(!r.ok||v.ok===false)message=reason(v.error);}
+  catch{message=t("Немає підтвердження. Перевірте стан повторно; дію не повторювали.","No confirmation. Reopen to check state; the action was not retried.")}
+  finally{working=false;if(group.isConnected)draw()}
+ }
+ group.addEventListener("toggle",()=>{caption.textContent=group.open?t("Згорнути","Collapse"):t("Відкрити","Open");if(group.open&&!working)void read()});
+ return group;
+}
 function reorderDialog(){
  const order=nav();
  const list=div("stack");
@@ -167,12 +232,13 @@ function reorderDialog(){
  openPanel(t("Навігація","Navigation"),list,btn(t("Зберегти порядок","Save order"),()=>request({id:"",op:"order",order:order.map(x=>x[0])}),"btn primary"));
 }
 function preview(m,real=false){
+ if(isThermal(m))return div("preview preview-thermal",p(t("Процесор та відеокарта","CPU and GPU")),div("row between",el("strong","","CPU / GPU"),icon("activity")),el("small","",t("Огляд та налаштування","Overview and preferences")));
  if(isSimilarity(m))return div("preview preview-sim",div("row",icon("models"),el("strong","",t("1 або 3","1 or 3"))),el("small","",t("Запити для порівняння","Comparison prompts")));
  return div("preview",p(m.view.label[lang]),div("row between",el("strong","",String(real?m.value:12)),icon("wave")),
  el("small","",real?t("На цьому ПК","On this PC"):t("Приклад вигляду","Preview")));
 }
 function info(m){
- return div("row",div("icon",icon(m.view.icon,23)),div("",el("h3","",m.name[lang]),el("small","",(m.local?t("Локальний","Local"):"Hub Core")+" · v"+m.version)));
+ return div("module-info",div("icon",icon(m.view.icon,21)),div("",el("h3","",m.name[lang]),el("small","",(m.local?t("Локальний","Local"):t("Каталог","Catalog"))+" · v"+m.version)));
 }
 function primary(m){
  if(!m.valid)return btn(t("Перевірити","Check"),()=>request());
@@ -180,34 +246,84 @@ function primary(m){
  if(!m.enabled)return btn(t("Увімкнути","Enable"),()=>act(m,"enable"),"btn primary");
  return btn(t("Відкрити","Open"),()=>go(isSimilarity(m)?"models":m.id),"btn primary");
 }
+const slotName=slot=>({
+ "sidebar.items@1":t("Бічна панель","Sidebar"),"navigation.routes@1":t("Власна сторінка","Module page"),
+ "home.cards@1":t("Картка на Головній","Home card"),"home.options@1":t("Опції на Головній","Home options"),
+ "models.footer@1":t("На сторінці «Моделі»","Models page"),"commands.palette@1":t("Команди","Commands")
+})[slot]||slot;
+function moduleStatus(m){
+ const label=!m.valid?t("Пошкоджено","Damaged"):m.enabled?t("Увімкнено","Enabled"):m.installed?t("Вимкнено","Disabled"):t("Доступний","Available");
+ return el("span","module-status"+(m.enabled&&m.valid?" live":""),label);
+}
 function details(m){
- const buttons=div("actions",primary(m));
+ const buttons=div("module-detail-actions",primary(m));
  if(m.enabled)buttons.append(btn(t("Вимкнути","Disable"),()=>act(m,"disable")));
  if(m.next)buttons.append(btn(t("Оновити до ","Update to ")+m.next,()=>act(m,"update")));
  if(m.previous)buttons.append(btn(t("Повернути ","Restore ")+m.previous,()=>act(m,"rollback")));
- openPanel(t("Про модуль","Module details"),info(m),p(m.summary[lang]),preview(m),
- el("h3","",t("Де з’явиться","Adds to")),p(m.contributes.map(slot=>({
- "sidebar.items@1":t("Бічна панель","Sidebar"),
- "navigation.routes@1":t("Власна сторінка","Module page"),
- "home.cards@1":t("Картка на Головній","Home card"),
- "home.options@1":t("Опції на Головній","Home options"),"models.footer@1":t("На сторінці «Моделі»","Models page"),
- "commands.palette@1":t("Команди","Commands")
- })[slot]).join(" · ")),
- el("h3","",t("Доступ","Access")),p(isSimilarity(m)?t("Через інтернет завантажуються еталони. Відповіді залишаються на ПК.","Public references need internet. Replies stay on your PC."):t("Власний лічильник. Без мережі й доступу до файлів.","Own counter only. No network or file access.")),
- el("small","",m.id+" · API "+m.hubApi+" · "+(m.local?"modules/local":t("Тестовий каталог · SHA-256","Test catalog · SHA-256"))),buttons);
+ if(isThermal(m)&&m.installed)buttons.append(btn(t("Видалити з Hub","Remove from Hub"),()=>openPanel(t("Видалити модуль?","Remove module?"),p(t("Модуль зникне з навігації. Його кеш і параметри залишаться на цьому ПК.","The module will leave navigation. Its cache and preferences stay on this PC.")),div("actions",btn(t("Скасувати","Cancel"),()=>details(m)),btn(t("Видалити з Hub","Remove from Hub"),()=>act(m,"uninstall"),"btn primary")))));
+ openPanel(t("Про модуль","Module details"),div("module-details",
+  div("module-head",info(m),moduleStatus(m)),p(m.summary[lang]),preview(m,!!m.installed),
+  div("",el("h3","",t("Де з’явиться","Adds to")),div("module-slot-list",...m.contributes.map(x=>el("span","",slotName(x))))),
+  div("",el("h3","",t("Доступ","Access")),p(isThermal(m)?t("Параметри зберігаються на цьому ПК. Джерело датчиків підключається окремо.","Preferences stay on this PC. A sensor source is connected separately."):isSimilarity(m)?t("Еталони завантажуються з інтернету. Ваші відповіді залишаються на ПК.","Public references need internet. Your replies stay on this PC."):t("Власний лічильник. Без мережі й доступу до файлів.","Own counter only. No network or file access."))),
+  el("small","",m.id+" · API "+m.hubApi+" · "+(m.local?"modules/local":t("Перевірка пакета: SHA-256","Package integrity: SHA-256"))),buttons));
 }
 function card(m){
- const label=!m.valid?t("Пошкоджено","Damaged"):m.enabled?t("Увімкнено","Enabled"):m.installed?t("Вимкнено","Disabled"):t("Доступний","Available");
- return div("card",info(m),p(m.summary[lang]),preview(m),div("row between wrap",div("tag"+(m.enabled?" live":""),label),
- m.next?btn("↑ "+m.next,()=>details(m),"text",t("Оновлення","Update")):null),
- div("row between wrap",btn(t("Деталі","Details"),()=>details(m),"text"),primary(m)));
+ return div("card module-card",div("module-head",info(m),moduleStatus(m)),p(m.summary[lang]),preview(m,!!m.installed),
+  div("module-actions",btn(t("Деталі","Details"),()=>details(m),"text"),
+   m.next?btn("↑ "+m.next,()=>details(m),"text",t("Оновлення","Update")):null,primary(m)));
 }
+function privateCatalogPanel(){
+ const panel=el("details","remote-catalog"),summary=el("summary","remote-summary"),
+   body=div("remote-body"),desc=p(t("Читається лише збережений стан. До GitHub звертаємося за вашим натисканням.","Reads saved state only. GitHub is contacted only when you request it."));
+ summary.append(icon("modules",16),el("strong","","GitHub"),el("span","dim",t("Приватний каталог","Private catalog")));
+ panel.append(summary,body);let value=null,waiting=false,lastError="";
+ const errors={
+  "github-connection-needed":t("Потрібне захищене підключення GitHub. Не вводьте токен у Hub.","A secure GitHub connection is required. Do not enter a token in Hub."),
+  "network-unavailable":t("Мережа недоступна. Раніше завантажені версії залишаються на ПК.","Network unavailable. Previously downloaded versions stay on this PC."),
+  "stale-cache-revision":t("Каталог змінився. Перевірте список ще раз.","Catalog changed. Check the list again."),
+  "package-integrity":t("Пакет не пройшов перевірку. Його не встановлено.","The package failed verification. It was not installed.")
+ };
+ async function local(){
+   try{const r=await fetch("/module-catalog",{signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();const x=await r.json();if(!Array.isArray(x.entries)||!Number.isSafeInteger(x.revision))throw Error();value=x}
+   catch{value=null}if(panel.isConnected)draw();
+ }
+ function draw(){
+  const children=[desc];
+  if(!value){children.push(p(t("З’єднання не налаштовано в цій збірці. Вбудовані модулі залишаються доступними.","This build has no catalog connection. Bundled modules are still available.")));body.replaceChildren(...children);return}
+  const connected=value.connection==="native",cached=value.entries.filter(r=>r.cached).length;
+  const status=div("remote-meta",el("span","tag"+(connected?" live":""),connected?t("Підключено через систему","Native connection"):t("Немає підключення","Not connected")),el("small","",t("На ПК: ","On this PC: ")+cached));
+  const buttons=div("actions");const action=(label,op,extra={})=>{const b=btn(label,()=>run(op,extra),"btn sm");b.disabled=waiting;return b};
+  buttons.append(action(t("Перевірити каталог","Check catalog"),"refresh"));
+  if(value.canRollbackCatalog)buttons.append(action(t("Попередній каталог","Previous catalog"),"rollbackCatalog"));children.push(status,buttons);
+  if(lastError){const err=el("p","remote-msg",lastError);err.setAttribute("role","status");children.push(err)}
+  if(value.entries.length){const list=div("remote-packages");for(const r of value.entries.slice(0,120)){if(typeof r.id!=="string"||typeof r.version!=="string")continue;
+   const m=state.items.find(x=>x.id===r.id),ident=div("remote-ident",el("strong","",m?.name?.[lang]||r.id),el("small","",r.id+" · v"+r.version));
+   list.append(div("remote-pack",ident,r.cached?el("span","home-meta-pill",t("На ПК","Cached")):action(t("Завантажити","Download"),"download",{id:r.id,version:r.version})));
+  }children.push(list)}
+  body.replaceChildren(...children);
+ }
+ async function run(op,extra){
+   if(waiting||!value)return;waiting=true;lastError="";draw();let updated=false;
+   try{const r=await fetch("/module-catalog",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify({op,revision:value.revision,...extra}),signal:AbortSignal.timeout(35000)});
+    const x=await r.json();if(Array.isArray(x.entries)&&Number.isSafeInteger(x.revision))value=x;
+    if(!r.ok || x.ok===false){lastError=errors[x.error]||t("Дію не виконано. Попередній каталог збережено.","Action was not completed. The previous catalog was kept.")}
+    else updated=op==="download";
+   }catch{lastError=t("Не вдалося отримати підтвердження. Перевірте збережений стан; повтору не надсилали.","No confirmation. Check the saved state; nothing was retried.")}
+   finally{waiting=false;if(panel.isConnected)draw()}
+   if(updated&&panel.isConnected&&location.hash==="#modules")await request();
+ }
+ body.append(desc,p(t("Завантаження стану…","Reading local state…")));
+ const status=el("small","remote-caption",t("Відкрити","Open"));summary.append(status);
+ panel.addEventListener("toggle",()=>{if(panel.open&&!value&&!waiting)void local()});
+ return panel;
+}
+
 function catalog(section){
- const grid=div("grid");
+ const grid=div("grid module-grid");
  function filter(){
   const rows=state.items.filter(m=>(tab==="catalog"?!m.local:tab==="local"?m.local:m.installed)&&
    (m.name[lang]+" "+m.summary[lang]+" "+m.id).toLowerCase().includes(query.trim().toLowerCase()));
-  grid.className=rows.length?"grid":"stack";
+  grid.className=rows.length?"grid module-grid":"stack";
   grid.replaceChildren(...rows.map(card));
   if(!rows.length)grid.append(div("empty",el("h3","",t("Список порожній","Nothing here yet")),
    p(query?t("Спробуйте іншу назву.","Try a different name."):tab==="local"?"modules/local/AGENTS.md":t("Виберіть модуль у каталозі.","Choose a module from the catalog.")),
@@ -221,11 +337,44 @@ function catalog(section){
   b.setAttribute("aria-pressed",tab===key);tabs.append(b);
  }
  section.append(div("tools",tabs,el("label","search",icon("search"),search)),grid,
- el("p","note",t("Локальний тестовий каталог · Без підключення до GitHub","Local test catalog · GitHub disconnected")));
+ tab==="catalog"?privateCatalogPanel():el("p","note",tab==="local"?t("Локальні модулі залишаються на вашому ПК.","Local modules stay on this PC."):t("Модулі, встановлені у цьому Hub.","Modules installed in this Hub.")));
  filter();
 }
-function render(){
- if(similarityView){similarityView.dispose?.();similarityView=null}
+function modelsPage(s){
+ s.classList.add("models-page");
+ const body=div("models-content"),conn=el("span","module-status",t("Перевіряємо…","Checking…"));
+ const subtitle=p(t("Доступність у цьому Hub визначає профіль локального рушія.","Availability in this Hub comes from the local engine profile."));
+ const engine=div("models-engine",div("models-engine-head",div("module-info",div("icon",icon("models",20)),div("",el("h2","","OpenCode"),subtitle)),conn),body);
+ const jump=what=>{if(typeof chatHost?.openCatalog==="function")chatHost.openCatalog(what);else go("chat")};
+ const action=(label,what,primary=false)=>btn(label,()=>jump(what),"btn sm"+(primary?" primary":""));
+ s.append(engine);
+ const off=()=>{conn.textContent=t("Вимкнено","Disconnected");
+   body.replaceChildren(div("models-empty",icon("chat",20),div("",el("strong","",t("Рушій не підключено","Engine not connected")),
+   p(t("Відкрийте Чат, щоб обрати робочу папку або переглянути локальний рушій. Сам перехід нічого не запускає.","Open Chat to choose a workspace or inspect the local engine. Opening it will not start anything."))),
+   action(t("Відкрити чат","Open chat"),"models",true)))};
+ async function read(){
+  try{const r=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:'{"op":"overview"}',signal:AbortSignal.timeout(4500)});
+   if(!r.ok)throw Error();const v=await r.json();if(!engine.isConnected)return;
+   if(v.connected!==true){off();return}
+   const simulated=v.engine==="synthetic",sandbox=v.engine==="opencode-offline",real=v.engine==="opencode-workspace";
+   conn.classList.toggle("live",real);conn.textContent=simulated?t("Імітатор","Simulator"):sandbox?t("Ізольований огляд","Isolated inspection"):real?t("Підключено","Connected"):t("Стан невідомий","Unknown state");
+   const records=Array.isArray(v.catalog?.models)?v.catalog.models:[],prov=Array.isArray(v.catalog?.providers)?v.catalog.providers:[];
+   // Only the native adapter can confirm a real Hub workspace model. Never treat a catalog description as an entitlement.
+   const ready=real?records.filter(x=>x.readyForHub===true):[];
+   const partial=Boolean(v.discovery?.errors?.models||v.discovery?.errors?.providers);
+   const note=sandbox?t("В ізольованому огляді ваші акаунти не завантажуються.","Isolated inspection does not load your accounts."):simulated?t("Демо-дані не підтверджують доступу до реальних моделей.","Simulator data does not establish access to real models."):partial?t("Каталог прочитано не повністю; статус інших моделей не підтверджено.","The catalog is incomplete; other models are unconfirmed."):t("Модель з’явиться тут, коли профіль Hub підтвердить її доступність.","A model appears here when the Hub profile confirms its availability.");
+   const summary=div("model-summary",el("h3","",ready.length?t("Готові моделі","Ready models"):t("Немає підтверджених моделей","No confirmed models")),el("small","",real&&ready.length?String(ready.length):""));
+   const list=div("active-models");
+   for(const m of ready.slice(0,4)){const provider=prov.find(x=>x.id===m.providerID);list.append(div("active-model",icon("models",15),el("strong","",String(m.name||m.id)),el("small","",String(provider?.name||m.providerID))))}
+   body.replaceChildren(summary,...(ready.length?[list]:[p(note)]),div("actions",action(t("Усі моделі","Inspect models"),"models"),action(t("Провайдери","Providers"),"providers"),action(t("Агенти","Agents"),"agents")));
+  }catch{if(engine.isConnected){conn.textContent=t("Не підтверджено","Unconfirmed");body.replaceChildren(p(t("Не вдалося прочитати локальний стан. Вхід та провайдерів не запускали.","Could not read local state. No sign-in or provider calls were started.")),btn(t("Повторити","Retry"),()=>void read(),"btn sm"))}}
+ }
+ void read();
+}
+function render(preserveModel=false){
+ if(thermalView){thermalView.dispose?.();thermalView=null}
+ const selectedSimilarity=state.items.find(m=>isSimilarity(m)&&m.enabled&&m.valid);
+ if(similarityView&&(!selectedSimilarity||selectedSimilarity.version!==similarityVersion)){similarityView.dispose?.();similarityView=similaritySlot=similarityVersion=similarityLanguage=null}
  applyAppearance(getPrefs());
  const route=location.hash.slice(1)||"home", rows=nav(), active=route==="settings"?["settings",t("Налаштування","Settings"),"settings"]:rows.find(r=>r[0]===route);
  if(!active){location.replace("#modules");return}
@@ -256,12 +405,31 @@ function render(){
  if(route==="chat")return chatHost.mount(s);
  if(route==="modules")return catalog(s);
  if(route==="models"){
+  modelsPage(s);
   const item=state.items.find(m=>isSimilarity(m)&&m.enabled&&m.valid);if(!item)return;
+  if(similaritySlot&&similarityView){s.append(similaritySlot);if(similarityLanguage!==lang){similarityView.setLanguage?.(lang);similarityLanguage=lang}return}
   const slot=div("hub-similarity-slot");slot.dataset.slot="models.footer@1";s.append(slot);
-  import("/similarity/host.mjs").then(({mount})=>{if(!slot.isConnected)return;similarityView=mount(slot,{language:lang});return similarityView.ready?.()}).catch(()=>{if(slot.isConnected)slot.replaceChildren(p(t("Не вдалося відкрити модуль.","Could not open module.")),btn(t("Повторити","Retry"),()=>render()))});return;
+  import("/similarity/host.mjs").then(({mount})=>{if(!slot.isConnected)return;similarityView=mount(slot,{language:lang});similaritySlot=slot;similarityVersion=item.version;similarityLanguage=lang;return similarityView.ready?.()}).catch(()=>{if(slot.isConnected)slot.replaceChildren(p(t("Не вдалося відкрити модуль.","Could not open module.")),btn(t("Повторити","Retry"),()=>render()))});return;
+ }
+ const thermal=state.items.find(m=>m.id===route&&m.enabled&&m.valid&&isThermal(m));
+ if(thermal){
+  s.classList.add("thermal-page");s.querySelector(":scope >header")?.remove();
+  const host=div("hub-thermal-slot");s.append(host);
+  const save=async settings=>{
+   if(!host.isConnected||thermalSaving)return false;
+   if(prefFlight)await prefFlight;
+   if(busy||!host.isConnected)return false;
+   thermalSaving=true;
+   try{const r=await fetch("/action",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify({op:"thermal-settings",id:thermal.id,revision:state.revision,settings}),signal:AbortSignal.timeout(4500)});
+    if(!r.ok)throw Error();const d=await r.json();if(!Number.isSafeInteger(d.revision)||!Array.isArray(d.items))throw Error();state=d;
+    const item=state.items.find(m=>m.id===thermal.id);if(!item?.settings)throw Error();return item.settings;
+   }catch{if(host.isConnected)notify(t("Не вдалося зберегти параметри датчиків. Перевірте стан ще раз.","Sensor preferences were not saved. Please check again."));return false}
+   finally{thermalSaving=false;queuePrefs()}
+  };
+  import("/thermal/host.mjs").then(({mount})=>{if(host.isConnected)thermalView=mount(host,{language:lang,settings:thermal.settings,save})}).catch(()=>{if(host.isConnected)host.replaceChildren(p(t("Не вдалося відкрити модуль.","Could not open module.")),btn(t("Повторити","Retry"),()=>render()))});return;
  }
  const home=route==="home";if(home)globalThis.hubHome?.mount(s,state);
- const rowsHere=state.items.filter(m=>m.enabled&&(home?contributes(m,"home.cards"):m.id===route));
+ const rowsHere=state.items.filter(m=>m.enabled&&m.command&&(home?contributes(m,"home.cards"):m.id===route));
  const grid=div("grid");s.append(grid);
  for(const m of rowsHere){
   const action=btn(m.command.label[lang],()=>act(m,"increment"),"btn primary counter");

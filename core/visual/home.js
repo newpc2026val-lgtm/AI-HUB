@@ -1,7 +1,42 @@
 /* Home uses the host's real module and engine snapshots. It never connects a provider or sends a prompt. */
 "use strict";
 globalThis.hubHome = (() => {
-  let draft="", handoff="", initialized=false;
+  let draft="",handoff="",initialized=false,version=0,settled=0,restoreJob=null,ready=false,initialOK=false,
+    saveTimer=0,saving=false,saveState="";
+  const draftApi=async (op,text,keepalive=false)=>{
+    const data=op==="readHomeDraft"?{op}:{op,text};
+    const res=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify(data),keepalive,signal:AbortSignal.timeout(5500)});
+    if(!res.ok)throw Error("draft unavailable");return res.json();
+  };
+  function status(){
+    const label=document.querySelector(".hub-draft-hint");
+    if(!label)return;
+    label.textContent=saveState==="pending"?txt("Зберігаємо…","Saving…"):saveState==="saved"?txt("Чернетку збережено","Draft saved"):saveState==="error"?txt("Не збережено на ПК","Not saved on this PC"):txt("Чернетка","Draft");
+  }
+  async function restore(){
+    if(restoreJob)return restoreJob;
+    restoreJob=(async()=>{const before=version;try{
+      const r=await draftApi("readHomeDraft");if(typeof r.text!=="string"||r.text.length>1600)throw Error();
+      initialOK=true;
+      if(!version&&before===version){draft=r.text;const box=document.querySelector(".hub-prompt-input");
+       if(box){box.value=draft;const send=document.querySelector(".hub-send");if(send)send.disabled=!draft.trim()}}
+     }catch{initialOK=false}
+     finally{ready=true;if(version>settled)void flushDraft()}
+    })();return restoreJob;
+  }
+  function edited(value){
+    if(value===draft)return;draft=value;version++;saveState="pending";status();clearTimeout(saveTimer);saveTimer=setTimeout(()=>void flushDraft(),420);
+  }
+  async function flushDraft(keepalive=false){
+    clearTimeout(saveTimer);
+    if(!ready){void restore();return}if(saving||version===settled||(!draft&&!initialOK))return;
+    const mark=version,copy=draft;saving=true;
+    try{const r=await draftApi("saveHomeDraft",copy,keepalive);if(r.saved!==true)throw Error();
+     settled=mark;initialOK=true;saveState=version===mark?"saved":"pending";
+    }catch{saveState="error"}finally{saving=false;status();if(version!==mark)void flushDraft(keepalive)}
+  }
+  window.addEventListener("hashchange",()=>{if(ready&&version!==settled)void flushDraft()});
+  window.addEventListener("pagehide",()=>{if(ready&&version!==settled)void flushDraft(true)});
   const node=(tag,cls,txt)=>{const n=document.createElement(tag);n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
   const add=(n,...kids)=>{for(const k of kids)if(k)n.append(k);return n};
   const txt=(uk,en)=>document.documentElement.lang==="en"?en:uk;
@@ -48,9 +83,9 @@ globalThis.hubHome = (() => {
     const bar=node("div","hub-prompt-bar"),hint=node("span","hub-draft-hint",txt("Чернетка","Draft"));
     const choice=button("hub-engine-pill","OpenCode",()=>open("chat"),"chat");
     const label=txt("Продовжити в чаті","Continue in chat"),send=node("button","hub-send");send.type="button";send.title=label;send.setAttribute("aria-label",label);send.append(glyph("arrow",18));
-    const sync=()=>{draft=box.value;send.disabled=!draft.trim()};
-    const transfer=()=>{if(!box.value.trim())return;handoff=box.value;draft=box.value;open("chat")};
-    box.addEventListener("input",sync);box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();transfer()}});send.onclick=transfer;sync();
+    const sync=()=>{edited(box.value);send.disabled=!box.value.trim()};
+    const transfer=()=>{if(!box.value.trim())return;handoff=box.value;edited(box.value);void flushDraft();open("chat")};
+    box.addEventListener("input",sync);box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();transfer()}});send.onclick=transfer;send.disabled=!box.value.trim();box.addEventListener("blur",()=>void flushDraft());
     add(bar,hint,choice,send);add(prompt,box,bar);
     const strip=node("div","hub-prompt-strip");strip.append(button("hub-strip-btn",txt("Модулі","Modules"),()=>open("modules"),"modules"));
     if(sim)strip.append(button("hub-strip-btn",txt("Тест схожості моделі","Model similarity test"),()=>open("models"),"models"));
@@ -59,9 +94,9 @@ globalThis.hubHome = (() => {
     const list=node("div","home-history-list");list.setAttribute("aria-live","polite");
     const empty=()=>{list.replaceChildren(add(node("div","home-history-empty"),glyph("chat",24),node("strong","",txt("Ще немає чатів","No chats yet")),node("p","",txt("Перший з’явиться після створення сесії.","Create a session to see it here."))))};
     empty();add(history,head,list);add(below,history,availability(s,state,sim));
-    add(s,hero,composer,below);
+    add(s,hero,composer,below);status();void restore();
     // Read-only local state, not a provider or model call. Never copy message bodies into Home.
-    fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:'{"op":"state"}',signal:AbortSignal.timeout(3000)})
+    fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:'{"op":"overview"}',signal:AbortSignal.timeout(3000)})
       .then(async r=>{if(!r.ok)throw Error();return r.json()}).then(view=>{
         if(!s.isConnected||!Array.isArray(view.sessions)||!view.sessions.length)return;
         list.replaceChildren(...view.sessions.slice(-3).reverse().map(row=>button("home-session-row",String(row.title||txt("Без назви","Untitled")),async()=>{
@@ -77,43 +112,68 @@ globalThis.hubHome = (() => {
     const motion=matchMedia("(prefers-reduced-motion: reduce)"),contrast=matchMedia("(forced-colors: active)");
     let w=0,h=0,dpr=1,col="",raf=0,p=null,last=null,all=false,gx=0,gy=0,bounds;
     const step=24,radius=80;
+    // In-memory reference for exact restoration; never attached to the DOM or drawn as a second layer.
+    const base=document.createElement("canvas"),ref=base.getContext("2d",{alpha:true});
+    function baseline(){
+      base.width=canvas.width;base.height=canvas.height;ref.setTransform(dpr,0,0,dpr,0,0);
+      ref.fillStyle=col;ref.beginPath();
+      for(let y=gy;y<h-1;y+=step)for(let x=gx;x<w-1;x+=step){ref.moveTo(x+.83,y);ref.arc(x,y,.83,0,Math.PI*2)}
+      ref.fill();
+    }
     function frame(){
-      raf=0;
-      if(!bounds||contrast.matches)return;
-      const marks=[last,p].filter(Boolean);
-      let x=0,y=0,x2=w,y2=h;
-      if(!all && marks.length){x=Math.max(0,Math.floor(Math.min(...marks.map(v=>v.x))-radius-12));y=Math.max(0,Math.floor(Math.min(...marks.map(v=>v.y))-radius-12));x2=Math.min(w,Math.ceil(Math.max(...marks.map(v=>v.x))+radius+12));y2=Math.min(h,Math.ceil(Math.max(...marks.map(v=>v.y))+radius+12))}
-      ctx.save();ctx.beginPath();ctx.rect(x,y,Math.max(0,x2-x),Math.max(0,y2-y));ctx.clip();ctx.clearRect(x,y,x2-x,y2-y);ctx.fillStyle=col;ctx.beginPath();
-      for(let iy=Math.max(0,Math.floor((y-9-gy)/step));iy<=Math.floor((y2+9-gy)/step);iy++){
-        const ay=gy+iy*step;if(ay>=h-1)break;
-        for(let ix=Math.max(0,Math.floor((x-9-gx)/step));ix<=Math.floor((x2+9-gx)/step);ix++){
-          const ax=gx+ix*step;if(ax>=w-1)break;let xx=ax,yy=ay,rr=.83;
-          if(p&&!motion.matches){const dx=ax-p.x,dy=ay-p.y,d=Math.hypot(dx,dy);if(d<radius&&d>.001){const f=(1-d/radius)**2;xx+=dx/d*7*f;yy+=dy/d*7*f;rr+=.38*f}}
-          ctx.moveTo(xx+rr,yy);ctx.arc(xx,yy,rr,0,Math.PI*2);
-        }
+      raf=0;if(!bounds||contrast.matches)return;
+      if(hoverTarget!==hover){hover?.classList.remove("hub-near");hover=hoverTarget}
+      if(hover?.isConnected && point){const b=hover.getBoundingClientRect();hover.style.setProperty("--hx",(point.x-b.left)+"px");hover.style.setProperty("--hy",(point.y-b.top)+"px");hover.classList.add("hub-near")}
+      // Distant pointer jumps repaint two small envelopes, not their huge bounding box.
+      const rect=v=>[Math.max(0,Math.floor(v.x-radius-10)),Math.max(0,Math.floor(v.y-radius-10)),Math.min(w,Math.ceil(v.x+radius+10)),Math.min(h,Math.ceil(v.y+radius+10))];
+      let rects=all?[[0,0,w,h]]:[last,p].filter(Boolean).map(rect);
+      if(rects.length===2){const [a,b]=rects;if(a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3])rects=[[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]]}
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);
+      for(const [x,y,x2,y2] of rects){
+        const sx=Math.max(0,Math.floor(x*dpr)),sy=Math.max(0,Math.floor(y*dpr)),dx=Math.min(canvas.width,Math.ceil(x2*dpr)),dy=Math.min(canvas.height,Math.ceil(y2*dpr));
+        if(sx>=dx||sy>=dy)continue;
+        ctx.clearRect(sx,sy,dx-sx,dy-sy);ctx.drawImage(base,sx,sy,dx-sx,dy-sy,sx,sy,dx-sx,dy-sy);
       }
-      ctx.fill();ctx.restore();last=p;all=false;
+      ctx.restore();
+      if(p&&!motion.matches){
+        ctx.fillStyle=col;ctx.beginPath();
+        for(let iy=Math.max(0,Math.floor((p.y-radius-gy)/step));iy<=Math.floor((p.y+radius-gy)/step);iy++){
+          const ay=gy+iy*step;if(ay>=h-1)break;
+          for(let ix=Math.max(0,Math.floor((p.x-radius-gx)/step));ix<=Math.floor((p.x+radius-gx)/step);ix++){
+            const ax=gx+ix*step;if(ax>=w-1)break;
+            const dx=ax-p.x,dy=ay-p.y,d=Math.hypot(dx,dy);if(d>=radius||d<.001)continue;
+            const f=(1-d/radius)**2,xx=ax+dx/d*7*f,yy=ay+dy/d*7*f,rr=.83+.38*f;
+            // Erase the original completely before depositing its single moved replacement.
+            ctx.clearRect(ax-3,ay-3,6,6);ctx.moveTo(xx+rr,yy);ctx.arc(xx,yy,rr,0,Math.PI*2);
+          }
+        }ctx.fill();
+      }
+      last=p;all=false;
     }
     function draw(full=false){if(full)all=true;if(!raf)raf=requestAnimationFrame(frame)}
     function size(){
       bounds=canvas.getBoundingClientRect();w=Math.round(bounds.width);h=Math.round(bounds.height);dpr=Math.min(2,devicePixelRatio||1);
       canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);
       gx=(w%step)/2;if(gx<4)gx+=step/2;gy=(h%step)/2;if(gy<4)gy+=step/2;
-      col=getComputedStyle(canvas).color;last=null;draw(true);
+      col=getComputedStyle(canvas).color;baseline();last=null;draw(true);
     }
-    let hover=null;const main=document.querySelector("main");
+    let hover=null,hoverTarget=null,point=null;const main=document.querySelector("main");
     main.addEventListener("pointermove",e=>{
       if(!bounds||motion.matches||contrast.matches||e.pointerType==="touch")return;
-      p={x:e.clientX-bounds.left,y:e.clientY-bounds.top};draw();
-      const target=e.target.closest(".hub-home-composer,.composer,.card,.hub-panel");
-      if(hover!==target){if(hover)hover.classList.remove("hub-near");hover=target}
-      if(hover){const b=hover.getBoundingClientRect();hover.style.setProperty("--hx",(e.clientX-b.left)+"px");hover.style.setProperty("--hy",(e.clientY-b.top)+"px");hover.classList.add("hub-near")}
+      point={x:e.clientX,y:e.clientY};p={x:point.x-bounds.left,y:point.y-bounds.top};
+      hoverTarget=e.target.closest(".hub-home-composer,.composer,.card,.hub-panel");draw();
     },{passive:true});
-    main.addEventListener("pointerleave",()=>{p=null;if(last)draw();if(hover)hover.classList.remove("hub-near");hover=null},{passive:true});
+    main.addEventListener("pointerleave",()=>{p=null;point=null;hoverTarget=null;draw()},{passive:true});
     new ResizeObserver(size).observe(canvas);
+    // Moving between two monitors may change only DPR, not CSS dimensions.
+    let dpiQuery,actualScale=devicePixelRatio||1;
+    function watchDpi(){dpiQuery?.removeEventListener("change",changeDpi);actualScale=devicePixelRatio||1;dpiQuery=matchMedia("(resolution: "+actualScale+"dppx)");dpiQuery.addEventListener("change",changeDpi)}
+    function changeDpi(){watchDpi();size()}
+    window.addEventListener("resize",()=>{if(actualScale!==(devicePixelRatio||1))changeDpi()},{passive:true});
+    watchDpi();
     new MutationObserver(size).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","data-accent"]});
     motion.addEventListener("change",size);contrast.addEventListener("change",size);size();
   }
   document.addEventListener("DOMContentLoaded",setup,{once:true});
-  return {mount,takeDraft(){const x=handoff;if(x){handoff="";draft=""}return x}};
+  return {mount,takeDraft(){const x=handoff;if(x){handoff="";if(draft===x){edited("");void flushDraft()}}return x}};
 })();

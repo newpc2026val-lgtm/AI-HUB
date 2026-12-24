@@ -20,7 +20,7 @@ _ASSETS = {
 }
 _TOKEN = re.compile(r"[A-Za-z0-9_-]{32}\Z")
 _ERRORS = frozenset(("input","expired","offline","reference","sdk","internal","busy","disabled"))
-_SAFE_DECISIONS = frozenset(("not_model","model","uncertain","insufficient","diagnostic","ambiguous",
+_SAFE_DECISIONS = frozenset(("scored","partial","unscorable","not_model","model","uncertain","insufficient","diagnostic","ambiguous",
                              "identified","matched","inconclusive","unknown"))
 
 def asset(path):

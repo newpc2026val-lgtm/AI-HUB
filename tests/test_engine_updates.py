@@ -277,6 +277,73 @@ class Cases(unittest.TestCase):
         with self.assertRaisesRegex(u.UpdateError,"duplicate-field"):
             self.s.status()
 
+
+    @unittest.skipUnless(os.name=="nt","Windows directory-sharing contract")
+    def test29_real_windows_scan_handle_can_delay_slot_publish(self):
+        import threading
+        self.start()
+        observed=[]; handles=[]; threads=[]; seen=threading.Event()
+        def scanned(exe):
+            valid=fixture_sign(exe)
+            if exe.parent.name=="bundle":
+                # The CRT opens Windows files without FILE_SHARE_DELETE.
+                hnd=exe.open('rb')
+                handles.append(hnd)
+                def release():
+                    seen.wait(2)
+                    hnd.close()
+                t=threading.Thread(target=release)
+                t.start(); threads.append(t)
+            return valid
+        original=Path.rename
+        def inspect_rename(path, dest):
+            try: return original(path,dest)
+            except OSError as exc:
+                if path.name=="bundle" and dest.name=="2.7.0":
+                    observed.append(getattr(exc,"winerror",None)); seen.set()
+                raise
+        self.s.publisher=scanned
+        try:
+            with patch.object(Path,"rename",new=inspect_rename):
+                self.next()
+        finally:
+            seen.set()
+            for t in threads: t.join(3)
+        self.assertTrue(handles and any(n in (5,32,33) for n in observed),observed)
+        self.assertEqual(self.s.status()["active"],"2.6.7")
+        self.assertTrue((self.root/"slots"/"2.7.0"/"receipt.json").is_file())
+
+    @unittest.skipUnless(os.name=="nt","Windows sharing error retry")
+    def test30_persistent_deny_is_bounded_and_keeps_pointer(self):
+        self.start()
+        attempts=[]; original=Path.rename
+        def deny(path,dest):
+            if path.name=="bundle" and dest.name=="2.7.0":
+                attempts.append(1); raise OSError(13,"simulated-share-denial",None,32)
+            return original(path,dest)
+        with patch.object(Path,"rename",new=deny),patch("time.sleep",return_value=None):
+            with self.assertRaises(OSError):
+                self.next()
+        self.assertGreater(len(attempts),1); self.assertLessEqual(len(attempts),8)
+        self.assertEqual(self.s.status()["active"],"2.6.7")
+        self.assertFalse((self.root/"slots"/"2.7.0").exists())
+        self.assertEqual(list((self.root/"scratch").iterdir()),[])
+
+    @unittest.skipUnless(os.name=="nt","Windows sharing error retry")
+    def test31_competing_destination_never_replaced(self):
+        self.start()
+        attempts=[]; original=Path.rename
+        def conflict(path,dest):
+            if path.name=="bundle" and dest.name=="2.7.0":
+                attempts.append(1); dest.mkdir(); (dest/"owner.txt").write_text("concurrent")
+                raise OSError(13,"simulated-share-denial",None,5)
+            return original(path,dest)
+        with patch.object(Path,"rename",new=conflict):
+            with self.assertRaises((OSError,u.UpdateError)):
+                self.next()
+        self.assertEqual(attempts,[1]); self.assertEqual((self.root/"slots"/"2.7.0"/"owner.txt").read_text(),"concurrent")
+        self.assertEqual(self.s.status()["active"],"2.6.7")
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--check-lock":
         s=u.UpdateStore(Path(sys.argv[2]),fixture_probe,publisher=fixture_sign)

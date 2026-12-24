@@ -41,3 +41,38 @@
 .chat-search-clear,.chat-engine-switch{border-radius:8px;max-width:100%}
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none){.chat>header h1{animation:hubLeanIn .38s var(--ease) backwards}.chat-start{animation:hubDock .46s var(--ease) backwards;--from-y:20px}}
 @container(max-width:540px){.chat{padding:18px 13px}.chat-tools select{flex:1 1 120px}.chat-start{padding:16px}.chat .composer .actions{gap:5px}}
+
+/* Local inspection is a work surface, not a centered onboarding dialog. */
+.chat-start.engine-workbench{align-self:stretch;align-content:start;justify-items:start;align-items:start;text-align:left;margin:10px 0 auto;max-width:none;min-width:0;grid-template-columns:37px minmax(0,1fr);column-gap:12px;row-gap:6px;padding:22px;border:1px solid var(--border);box-shadow:var(--shadow-1)}
+.engine-workbench>.icon{grid-column:1;grid-row:1/3;align-self:start}
+.engine-workbench>h2{grid-column:2;line-height:1.28;font-size:19px}
+.engine-workbench>p{grid-column:2;line-height:1.45}
+.engine-workbench>.discovery-list,.engine-workbench>small,.engine-workbench>.actions:not(.discovery-list){grid-column:1/-1;justify-self:stretch}
+.engine-workbench>.discovery-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 16px;margin:12px 0 4px;max-height:none;overflow:visible}
+.engine-workbench .discovery-list>button{display:flex;justify-content:flex-start;text-align:left;gap:8px;min-width:0;min-height:36px;height:auto;border-bottom:1px solid var(--border);border-radius:0;padding:7px 8px;color:var(--text)}
+.engine-workbench .discovery-list>button:hover{border-radius:7px;background:var(--hover)}
+.catalog-icon,.catalog-chevron{display:grid;place-items:center;color:var(--text-2)}
+.catalog-label{min-width:0;flex:1;overflow-wrap:anywhere;white-space:normal}
+.catalog-count{color:var(--text-2);font-size:12px;font-variant-numeric:tabular-nums}
+.engine-workbench>.actions:not(.discovery-list){margin-top:8px;gap:4px;justify-content:flex-start}
+.engine-workbench>small{line-height:1.5;padding:3px 8px;color:var(--text-2)}
+dialog .discovery-record{border-bottom:1px solid var(--border)}
+dialog .discovery-record summary{cursor:pointer;padding:7px 5px;color:var(--text)}
+dialog .discovery-record[open]{background:var(--surface-2);border-radius:8px}
+dialog .discovery-record summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+@container(max-width:560px){.chat-start.engine-workbench{padding:15px;column-gap:8px}.engine-workbench>.discovery-list{grid-template-columns:1fr}.engine-workbench>.actions:not(.discovery-list){flex-wrap:wrap}}
+
+/* Chat entries remain inside their bubble even when the payload contains long code lines. */
+.bubble,.bubble .body{min-width:0;max-width:100%}
+.chat-code{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;margin:8px 0;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+.chat-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:6px 10px;border-bottom:1px solid var(--border);color:var(--text-2);font-size:11px;line-height:1.35}
+.chat-code-head button{flex:none;min-height:24px;font-size:11px}
+.chat-code pre,pre.chat-code{margin:0;max-width:100%;min-width:0;overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chat-code code{display:block;padding:9px 11px;font:12px/1.55 var(--mono);white-space:pre;tab-size:2;overflow-wrap:normal}
+.chat-diff-add{color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.chat-diff-remove{color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.chat-diff-hunk{color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.chat-tool-status,.chat-attachment-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%;margin:6px 0;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text-2);font-size:12px;overflow-wrap:anywhere}
+.chat-attachment-summary:empty{display:none}.chat-tool-status svg,.chat-attachment-summary svg{flex:none}
+
+.catalog-category-body{display:flex;align-items:center;gap:8px;min-width:0;width:100%}.catalog-chevron{flex:none;margin-left:2px}

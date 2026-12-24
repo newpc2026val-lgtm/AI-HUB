@@ -52,7 +52,7 @@ def _credential(s):
 def _same_origin_get(path, *, credential, accept, limit):
     # http.client deliberately does not auto-follow redirects or load browser/CLI auth, proxy creds or cookies.
     require(isinstance(path,str) and (path == REF or re.fullmatch(
-        re.escape(BASE)+r"/contents/catalog/(?:index\.json|[a-z0-9][a-z0-9.\-]{0,75}\.zip)\?ref=(?:[0-9a-f]{40}|[0-9a-f]{64})",path)),
+        re.escape(BASE)+r"/contents/catalog/(?:index\.json|[a-z0-9][a-z0-9.\-]{0,75}\.(?:zip|json))\?ref=(?:[0-9a-f]{40}|[0-9a-f]{64})",path)),
         "invalid-api-path")
     require(accept in (JSON_MEDIA,RAW_MEDIA) and type(limit) is int and 0<limit<=INDEX_MAX, "transport-contract")
     hdr = {"User-Agent":"AI-Sync-Hub/modules", "Accept":accept, "Accept-Encoding":"identity",
@@ -99,7 +99,7 @@ def _safe_name(mid, ver, filename):
     require(_matches(ver,VERSION),"invalid-module-version")
     if mid=="demo.pulse" and isinstance(filename,str) and re.fullmatch(r"pulse-(0|[1-9][0-9]{0,2})\.zip",filename):
         return
-    expected=("model-similarity" if mid=="hub.model-similarity" else mid)+"-"+ver+".zip"
+    expected=(mid[4:] if mid.startswith("hub.") else mid)+"-"+ver+".zip"
     require(filename==expected,"invalid-module-file")
 
 @dataclasses.dataclass(frozen=True)
@@ -156,8 +156,10 @@ def _snapshot(commit, blob):
 
 class RemoteCatalog:
     """Host-only client. Transport injection is strictly a test hook, never controlled by a module."""
-    def __init__(self, *, transport=_same_origin_get):
+    def __init__(self, *, transport=_same_origin_get, package_format="sources"):
+        require(package_format in ("sources","archive"),"transport-contract")
         self._transport=transport
+        self._format=package_format  # Native project setting, never selected by a remote manifest.
 
     def _get(self,path,accept,limit,credential):
         _credential(credential)
@@ -184,7 +186,15 @@ class RemoteCatalog:
         """Return verified canonical module.json bytes. No disk writes, install, enable or external redirects."""
         require(isinstance(snapshot,CatalogSnapshot),"invalid-snapshot")
         pin=snapshot.get(mid,version)
-        raw=self._get(BASE+"/contents/catalog/"+pin.filename+"?ref="+snapshot.commit,RAW_MEDIA,pin.size,credential)
+        if self._format=="sources":
+            # The owner's private seed is source-only. Repack the byte-exact JSON, not parsed/reformatted JSON.
+            pulse=re.fullmatch(r"pulse-(0|[1-9][0-9]{0,2})\.zip",pin.filename) if pin.id=="demo.pulse" else None
+            source=("demo-"+str(int(pulse[1])+1)+".json") if pulse else pin.filename[:-4]+".json"
+            manifest_raw=self._get(BASE+"/contents/catalog/"+source+"?ref="+snapshot.commit,RAW_MEDIA,registry.LIMIT,credential)
+            try: raw=registry.pack(manifest_raw)
+            except Exception: raise CatalogError("invalid-module-package") from None
+        else:
+            raw=self._get(BASE+"/contents/catalog/"+pin.filename+"?ref="+snapshot.commit,RAW_MEDIA,pin.size,credential)
         require(len(raw)==pin.size and hmac.compare_digest(hashlib.sha256(raw).hexdigest(),pin.sha256),"package-integrity")
         try:
             manifest_raw=registry.unpack(raw,pin.sha256)

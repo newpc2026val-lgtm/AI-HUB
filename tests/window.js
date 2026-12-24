@@ -62,6 +62,17 @@
   await wait("removed",()=>!main.querySelector(".counter") && location.hash==="#home");
   await click("chat","Чат",document.querySelector("nav"));
   await click("fixture","Підключити імітатор",main);
+  await wait("simulator-ready",()=>has("Нова сесія",main));
+  await click("connection-for-fixture-oauth","Підключення",main);
+  await click("fixture-provider","Підключити провайдера",dialog);
+  await click("fixture-methods","Переглянути способи входу",dialog);
+  await click("fixture-method","Продовжити",dialog);
+  await click("fixture-begin","Підготувати вхід",dialog);
+  await click("fixture-open","Імітувати відкриття",dialog);
+  await click("fixture-confirm","Підтвердити імітацію",dialog);
+  await click("fixture-poll","Перевірити стан",dialog);
+  await wait("fixture-connected",()=>dialog.innerText.includes("Вхід підтверджено")&&!dialog.innerText.includes("INTERNAL-FIXTURE"));
+  dialog.close();
   await click("new","Нова сесія",main);
   await click("create","Створити",dialog);
   await wait("chat-open",()=>main.querySelector("textarea") && main.innerText.includes("synthetic / echo-test"));
@@ -91,6 +102,8 @@
   await wait("queue-cleared",()=>!main.querySelector(".queued"));
   await click("interrupt","Зупинити",main);
   await wait("interrupted",()=>progress("Зупинено"));
+  await sendText("/format");
+  await wait("typed-code-diff",()=>progress("Завершено")&&main.querySelector(".chat-code pre>code")&&main.querySelector(".chat-diff-add")&&!main.textContent.includes("INTERNAL-FIXTURE-CONTENT"));
   await sendText("/fail");
   await wait("failure",()=>progress("Помилка виконання"));
   await sendText("/timeout");

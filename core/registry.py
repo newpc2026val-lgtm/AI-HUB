@@ -17,6 +17,16 @@ CAT = ROOT / "catalog"
 SCHEMA = json.loads((ROOT/"core/module.schema.json").read_bytes())
 SIM_ID = "hub.model-similarity"
 SIM_SCHEMA = json.loads((ROOT/"core/similarity.schema.json").read_bytes())
+THERM_ID = "hub.temperatures"
+THERM_SCHEMA = json.loads((ROOT/"core/thermal.schema.json").read_bytes())
+TYPED_SCHEMAS = {SIM_ID: SIM_SCHEMA, THERM_ID: THERM_SCHEMA}
+TYPED_FILES = {SIM_ID:"model-similarity-", THERM_ID:"temperatures-"}
+THERM_DEFAULT = {"unit":"C","refresh":"balanced","graph":"show"}
+THERM_VALUES = {"unit":("C","F"),"refresh":("quick","balanced","calm"),"graph":("show","hide")}
+def valid_thermal(value):
+    return (type(value) is dict and set(value)==set(THERM_VALUES) and
+            all(type(v) is str and v in THERM_VALUES[k] for k,v in value.items()))
+
 LIMIT = 16384
 PREFERENCE_VALUES = {
     "theme": frozenset(("dark","light","warm","graphite")),
@@ -71,8 +81,10 @@ def manifest(raw):
     require(len(raw) <= LIMIT, "size")
     m = read_json(raw)
     require(type(m) is dict, "schema")
-    typed = m.get("id") == SIM_ID
-    require(matches(SIM_SCHEMA if typed else SCHEMA, m), "schema")
+    mid = m.get("id")
+    require(type(mid) is str, "id")
+    typed = mid in TYPED_SCHEMAS
+    require(matches(TYPED_SCHEMAS[mid] if typed else SCHEMA, m), "schema")
     require(not PureWindowsPath(m["id"]).is_reserved() and
             m["id"].split(".")[0] not in ("core", "system") and
             "\n" not in m["id"] + m["version"], "name")
@@ -135,9 +147,9 @@ def catalog():
             require(set(pin) == {"version","size","sha256"}, "catalog shape")
             filename = f"pulse-{i}.zip"
         else:
-            require(set(pin) == {"id","file","version","size","sha256"} and pin["id"] == SIM_ID and
+            require(set(pin) == {"id","file","version","size","sha256"} and isinstance(pin["id"], str) and pin["id"] in TYPED_FILES and
                     isinstance(pin["version"],str) and re.fullmatch(r"(?:0|[1-9][0-9]{0,3})[.](?:0|[1-9][0-9]{0,3})[.](?:0|[1-9][0-9]{0,3})",pin["version"]) and
-                    filename == "model-similarity-" + pin["version"] + ".zip", "catalog path")
+                    filename == TYPED_FILES[pin["id"]] + pin["version"] + ".zip", "catalog path")
         blob = bounded(CAT/filename, LIMIT + 512)
         raw = unpack(blob, pin["sha256"])
         m = manifest(raw)
@@ -207,7 +219,7 @@ class Registry:
                 m = manifest(raw)
                 mid = m["id"]
                 require(folder.name == mid)
-                if mid in ("demo.pulse", SIM_ID) or mid in items or mid in state["modules"] and "version" in state["modules"][mid]:
+                if mid == "demo.pulse" or mid in TYPED_SCHEMAS or mid in items or mid in state["modules"] and "version" in state["modules"][mid]:
                     issues.append("conflict")
                     continue
                 rec = state["modules"].get(mid, {})
@@ -218,6 +230,11 @@ class Registry:
         for mid, item in items.items():
             if item["view"]["type"] == "counter":
                 item["value"] = state["values"].get(mid, 0)
+            elif mid == THERM_ID:
+                saved = state.get("moduleSettings",{}).get(mid)
+                item["settings"] = dict(saved) if valid_thermal(saved) else dict(THERM_DEFAULT)
+            if not item["local"]:
+                item["removedVersion"] = state["modules"].get(mid,{}).get("removedVersion")
         return {"core": CORE_VERSION, "items": list(items.values()), "issues": issues, "revision": state["revision"],
                 "order": state["order"], "preferences": dict(state["preferences"])
                 if valid_preferences(state.get("preferences")) else dict(DEFAULT_PREFERENCES)}
@@ -239,7 +256,10 @@ class Registry:
         elif op == "order":
             enabled = {("models" if k == SIM_ID else k) for k, m in items.items() if m["enabled"]}
             order = event["order"]
-            require(len(order) == len(set(order)) and set(order) == enabled | {"home", "modules", "chat"})
+            base = enabled | {"home", "modules", "chat"}
+            # Older clients saved sidebar order before Models became a permanent page.
+            # Accept their exact three native ids; the new shell appends Models on read.
+            require(isinstance(order,list) and len(order)==len(set(order)) and set(order) in (base,base | {"models"}))
             state["order"] = order + [k for k in state["order"] if k not in order]
         else:
             require(mid in items)
@@ -262,6 +282,15 @@ class Registry:
                     atomic(path, raw)
                 require(bounded(path) == raw, "integrity")
                 rec.update(version=target, previous=rec.get("version") if op == "update" else None)
+                rec.pop("removedVersion",None)
+            elif op == "uninstall":
+                require(set(event)=={"op","id","revision"} and not item["local"] and item["installed"], "uninstall")
+                rec.update(removedVersion=item["version"], enabled=False, previous=None)
+                rec.pop("version",None)  # lose no data or user-local files; allow intentional reinstall
+            elif op == "thermal-settings":
+                require(set(event)=={"op","id","revision","settings"} and mid==THERM_ID and
+                        item["installed"] and item["enabled"] and item["valid"] and valid_thermal(event.get("settings")),"thermal settings")
+                state.setdefault("moduleSettings",{})[mid]=dict(event["settings"])
             elif op in ("enable", "disable"):
                 require(item["installed"] and item["valid"])
                 rec["enabled"] = op == "enable"

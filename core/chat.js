@@ -24,10 +24,37 @@ const chatHost=(()=>{
  // Only an acknowledged mutation may clear its own draft. Polls have at most one
  // in-flight request; a late read must not overwrite a newer user action.
  const real=()=>view?.engine==="opencode-offline";
- const can=(name)=>view?.connected===true && (typeof view.capabilities?.[name]==="boolean"?view.capabilities[name]:!real());
+ const project=()=>view?.engine==="opencode-workspace";
+ const simulated=()=>!real()&&!project();
+ const flow=()=>globalThis.hubChatConnection;
+ const content=()=>globalThis.hubChatContent;
+ const activeView=()=>Boolean(page?.isConnected&&location.hash==="#chat");
+ const ctx=()=>({get:()=>view,call,settings:settingsPanel,active:activeView});
+ const can=(name)=>view?.connected===true && (typeof view.capabilities?.[name]==="boolean"?view.capabilities[name]:simulated());
+ function privateContext(sid){
+  if(!project()||!view?.workspace?.id||!globalThis.hubChatDrafts)return null;
+  const ws=view.workspace.id;
+  const same=()=>project()&&view?.workspace?.id===ws;
+  const now=()=>same()&&activeView()&&view.current?.id===sid;
+  const status=state=>{
+   if(!now())return;
+   const field=page.querySelector(".chat-storage-status");
+   if(field)field.textContent=({loading:t("Відновлення чернетки…","Restoring draft…"),saving:t("Збереження…","Saving…"),
+     saved:t("Чернетку збережено локально","Draft saved locally"),failed:t("Чернетка лише в цьому вікні: збереження не підтверджено","Window draft only: storage not confirmed")})[state]||"";
+  };
+  return {ws,sid,current:now,text:()=>drafts.get(sid)||"",files:()=>content()?.descriptors(sid)||[],status,
+   restore:(text,files)=>{if(!same())return;const existing=drafts.get(sid)||"";if(text&&!existing)drafts.set(sid,text);
+    content()?.restoreFiles(sid,files);if(now())paint()}};
+ }
+ let requestedCatalog=null;
+ function openRequestedCatalog(){
+  if(!requestedCatalog||!view||!activeView())return;
+  const wanted=requestedCatalog;requestedCatalog=null;
+  if(view.connected&&can("discover")&&!dialog.open)discoveryDialog(wanted);
+ }
  const arr=v=>Array.isArray(v)?v:[];
- const mode=()=>real()?t("Локальний OpenCode","Local OpenCode"):synthetic();
- const workspace=()=>real()?t("Ізольована робоча папка","Isolated workspace"):t("Тестова робоча папка","Test workspace");
+ const mode=()=>real()?t("Локальний OpenCode","Local OpenCode"):project()?t("OpenCode · проєкт","OpenCode · project"):synthetic();
+ const workspace=()=>real()?t("Ізольована робоча папка","Isolated workspace"):project()?(view.workspace?.label||t("Обрана папка","Selected folder")):t("Тестова робоча папка","Test workspace");
  const serviceName=()=>t("Локальний OpenCode","Local OpenCode");
  const sectionNames=()=>({providers:t("Провайдери","Providers"),models:t("Моделі","Models"),agents:t("Агенти","Agents"),commands:t("Команди","Commands"),skills:t("Навички","Skills"),mcp:"MCP",tools:t("Інструменти","Tools"),integrations:t("Описи інтеграцій","Integration directory")});
  const labels=(rows)=>rows.map(o=>[o.id,o.name||o.id]);
@@ -42,7 +69,7 @@ const chatHost=(()=>{
  }
  function disconnectDialog(){
   const count=arr(view.sessions).length;
-  openPanel(t("Від’єднати рушій?","Disconnect engine?"),p(real()?t("Ізольований локальний процес буде зупинено.","The isolated local process will stop."):
+  openPanel(t("Від’єднати рушій?","Disconnect engine?"),p(project()?t("Процес OpenCode буде зупинено. Сесії проєкту й підключення у профілі Hub залишаться. Чернетки цього вікна буде очищено.","OpenCode will stop. Project sessions and connections in the Hub profile remain. This window’s drafts will be cleared."):real()?t("Ізольований локальний процес буде зупинено.","The isolated local process will stop."):
    count?t("Тестові сесії та їхні чернетки буде очищено.","Test sessions and their drafts will be cleared."):t("Імітатор буде зупинено.","The simulator will stop.")),
    controls(link(t("Назад","Back"),()=>dialog.close()),btn(t("Від’єднати","Disconnect"),()=>call("disconnect"),"btn danger")));
  }
@@ -52,26 +79,29 @@ const chatHost=(()=>{
   const ticket=++revision, ownerDialog=dialog.open?dialog.firstChild:null;
   if(write){
    writing=true;notice="";
-   setBusy(op==="connect"&&args.engine==="opencode-offline"?t("Перевіряю підпис і запускаю OpenCode…","Verifying the signature and starting OpenCode…"):t("Виконується дія…","Working…"));
+   setBusy(op==="connect"&&args.engine!=="synthetic"?t("Перевіряю підпис і запускаю OpenCode…","Verifying the signature and starting OpenCode…"):op==="chooseWorkspace"?t("Очікую вибору папки у Windows…","Waiting for the Windows folder picker…"):t("Виконується дія…","Working…"));
   }else reading=true;
   try{
+   if(op==="disconnect"&&project()&&globalThis.hubChatDrafts&&!await hubChatDrafts.flushAll())throw Error("draft-private-storage");
    const r=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},
-    body:JSON.stringify({op,...args}),signal:AbortSignal.timeout(op==="connect"&&args.engine==="opencode-offline"?80000:op==="discover"?30000:5500)});
+    body:JSON.stringify({op,...args}),signal:AbortSignal.timeout(op==="chooseWorkspace"?240000:op==="connect"&&args.engine!=="synthetic"?80000:op==="discover"||op.endsWith("OAuth")||op==="connectionMethods"?30000:op==="prompt"&&project()?30000:5500)});
    const body=await r.json();
    if(ticket!==revision)return false;
    if(!r.ok)throw Error(body.error||"request");
-   if(op==="prompt"&&drafts.get(args.sid)===args.text)drafts.delete(args.sid);
-   if(op==="delete"){drafts.delete(args.sid);uncertain.delete(args.sid);scrollBySession.delete(args.sid)}
-   if(op==="disconnect"){drafts.clear();uncertain.clear();scrollBySession.clear();lastPaintSid=null}
+   if(op==="prompt"&&drafts.get(args.sid)===args.text){drafts.delete(args.sid);const c=privateContext(args.sid);if(c)hubChatDrafts.change(c,true)}
+   if(op==="delete"){content()?.clear(args.sid);drafts.delete(args.sid);uncertain.delete(args.sid);scrollBySession.delete(args.sid)}
+   if(op==="disconnect"){content()?.clear();drafts.clear();uncertain.clear();scrollBySession.clear();lastPaintSid=null}
    view=body;
+   if(project()&&view.workspace?.id&&view.current?.id&&["select","create"].includes(op))void hubChatDrafts?.remember(view.workspace.id,view.current.id);
    if(write&&dialog.open&&dialog.firstChild===ownerDialog)dialog.close();
    if(write||last!==JSON.stringify(body))paint();
+   openRequestedCatalog();
    return true;
   }catch(e){
    if(ticket!==revision)return false;
    if(op==="prompt")uncertain.set(args.sid,args.text);
-   notice=op==="prompt"?t("Немає підтвердження. Перевірте історію. Повторного надсилання не було.","No acknowledgment. Check the history. Nothing was resent."):
-    op==="connect"&&args.engine==="opencode-offline"?t("Не вдалося підтвердити запуск OpenCode. Перевірте стан; повторного запуску не було.","OpenCode startup was not confirmed. Check its state; it was not launched again."):
+   notice=op==="disconnect"&&String(e?.message)==="draft-private-storage"?t("Не від’єднано: локальне збереження чернетки не підтверджено.","Still connected: local draft storage was not confirmed."):op==="prompt"?t("Немає підтвердження. Перевірте історію. Повторного надсилання не було.","No acknowledgment. Check the history. Nothing was resent."):
+    op==="connect"&&args.engine!=="synthetic"?t("Не вдалося підтвердити запуск OpenCode. Перевірте стан; повторного запуску не було.","OpenCode startup was not confirmed. Check its state; it was not launched again."):
     t("Дія не вдалася. Перевірте підключення.","Action failed. Check the connection.");
    if(dialog.open&&dialog.firstChild===ownerDialog)dialog.close();
    paint();
@@ -87,9 +117,9 @@ const chatHost=(()=>{
   openPanel(t("Підключення","Connection"),div("tag"+(view.connected?" live":""),on?mode():phase("disconnected")),
    p(on?workspace()+" · "+phase(view.status):t("Оберіть, у якому режимі працювати.","Choose how to work.")),
    p(version+" · "+view.contract+" / API "+view.api),
-   p(real()?t("Список можливостей надходить із локального рушія. Провайдери не викликаються.","Capabilities are reported by the local engine. Providers are not called."):t("Справжній рушій вимкнено в режимі імітатора. Повідомлення не надсилаються провайдерам.","The real engine is off in simulator mode. No messages are sent to providers.")),
+   p(project()?t("Це профіль OpenCode, який належить Hub. Акаунти інших програм не імпортуються. Повідомлення надсилаються лише після вашого підтвердження.","This OpenCode profile belongs to Hub. Accounts from other apps are not imported. Prompts are sent only after confirmation."):real()?t("Список можливостей надходить із локального рушія. Провайдери не викликаються.","Capabilities are reported by the local engine. Providers are not called."):t("Справжній рушій вимкнено в режимі імітатора. Повідомлення не надсилаються провайдерам.","The real engine is off in simulator mode. No messages are sent to providers.")),
    !on?controls(btn(serviceName(),()=>{dialog.close();connectReal()},"btn primary"),link(t("Підключити імітатор","Connect simulator"),()=>{dialog.close();connect()})):
-    controls(link(t("Межі доступу","Access and workspace"),accessPanel),can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null,link(t("Від’єднати","Disconnect"),disconnectDialog)));
+    controls(link(t("Межі доступу","Access and workspace"),accessPanel),view.capabilities?.canOAuth&&flow()?link(t("Підключити провайдера","Connect a provider"),()=>flow().providerPanel(ctx())):null,can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null,link(t("Від’єднати","Disconnect"),disconnectDialog)));
  }
  function searchable(title,placeholder,getRows,renderRow,empty,tabs=null,describeCount=null){
   const input=el("input","session-name session-finder");input.type="search";input.placeholder=placeholder;input.maxLength=160;
@@ -207,8 +237,8 @@ const chatHost=(()=>{
     row(t("Рушій","Engine"),mode()),row(t("Робоча папка","Workspace"),workspace()),row(t("Стан","State"),phase(view.status)),
     row(t("Перегляд каталогу","Browse catalog"),on&&can("discover")?yes:no),
     row(t("Нові сесії","New sessions"),can("canCreate")?yes:no),
-    row(t("Повідомлення","Prompts"),can("canPrompt")?t("Лише імітатор","Simulator only"):no)),
-   p(realMode?t("Цей ізольований профіль не використовує особисті ключі або підключення. Перегляд опису інтеграції не активує її.","This isolated profile does not use personal keys or connections. Opening an integration description does not activate it."):message()),
+    row(t("Повідомлення","Prompts"),can("canPrompt")?(project()?t("Після підтвердження","After confirmation"):t("Лише імітатор","Simulator only")):no)),
+   p(project()?t("Чат із провайдером використовує лише окремий профіль Hub. Інструменти заборонені; запит не запускається без підтвердження.","Provider chat uses the dedicated Hub profile. Tools are denied; no prompt starts without confirmation."):realMode?t("Цей ізольований профіль не використовує особисті ключі або підключення. Перегляд опису інтеграції не активує її.","This isolated profile does not use personal keys or connections. Opening an integration description does not activate it."):message()),
    typeof d.sessionCount==="number"?p(t("Сесії профілю: ","Sessions in this profile: ")+d.sessionCount):null,
    controls(link(t("Назад","Back"),settingsPanel),can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null));
  }
@@ -223,24 +253,36 @@ const chatHost=(()=>{
   const allowed=providers.filter(p=>models.some(m=>m.providerID===p.id));
   const provider=select(t("Провайдер","Provider"),labels(allowed),chosenProvider,id=>{chosenProvider=id;chosenModel="";fill()});
   const model=select(t("Модель","Model"),[],chosenModel,id=>{chosenModel=id});
+  const agents=arr(view.catalog?.agents).filter(a=>a.hidden!==true&&["all","primary"].includes(a.mode)&&typeof(a.id||a.name)==="string");
+  const agent=select(t("Агент сесії","Session agent"),agents.map(a=>[a.id||a.name,a.name||a.id]),"",()=>{});
   const available=()=>models.filter(m=>m.providerID===provider.value);
   const submit=()=>{
    if(!name.value.trim()){name.focus();return}
    if(edit)return call("rename",{sid:current.id,title:name.value});
    const found=available().find(m=>m.id===model.value);
-   if(found)return call("create",{title:name.value,model:{id:found.id,providerID:found.providerID}});
+   if(!found)return;
+   const params={title:name.value,model:{id:found.id,providerID:found.providerID}};
+   if(project()){
+    if(!view.workspace?.id||!agents.some(a=>(a.id||a.name)===agent.value))return;
+    Object.assign(params,{workspaceId:view.workspace.id,agent:agent.value});
+   }
+   return call("create",params);
   };
   const save=btn(edit?t("Зберегти","Save"):t("Створити","Create"),submit,"btn primary");
-  const fill=()=>{model.replaceChildren();for(const m of available())model.append(new Option(m.name||m.id,m.id,false,m.id===chosenModel));save.disabled=!edit&&!available().length};
+  const fill=()=>{model.replaceChildren();for(const m of available())model.append(new Option(m.name||m.id,m.id,false,m.id===chosenModel));save.disabled=!edit&&(!available().length||(project()&&!agents.length))};
   fill();name.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)submit()};
   openPanel(edit?t("Перейменувати","Rename"):t("Нова сесія","New session"),
    el("label","stack",t("Назва","Name"),name),edit?null:el("label","stack",t("Провайдер","Provider"),provider),
-   edit?null:el("label","stack",t("Модель","Model"),model),!edit&&!models.length?p(t("Немає доступних моделей.","No available models.")):null,save);
+   edit?null:el("label","stack",t("Модель","Model"),model),!edit&&project()?el("label","stack",t("Агент сесії","Session agent"),agent):null,
+   !edit&&!models.length?p(t("Немає доступних моделей.","No available models.")):!edit&&project()&&!agents.length?p(t("Немає доступного основного агента.","No primary agent is available.")):null,save);
   name.select();
  }
  function showDiscovery(){
   const d=view.discovery||{},groups=sectionNames(),err=Object.keys(d.errors||{}).filter(s=>Object.hasOwn(groups,s));
-  const browse=k=>link(groups[k]+" · "+sectionCount(k),()=>discoveryDialog(k));
+  const marks={providers:"modules",models:"star",agents:"activity",commands:"check",skills:"star",mcp:"settings",integrations:"modules"};
+  const browse=k=>{const ico=el("span","catalog-icon",icon(marks[k],16)),chev=el("span","catalog-chevron");
+   const b=btn(el("span","catalog-category-body",ico,el("span","catalog-label",groups[k]),el("span","catalog-count"," · "+sectionCount(k)),chev),()=>discoveryDialog(k),"btn ghost sm catalog-category");
+   b.setAttribute("aria-label",groups[k]+" · "+sectionCount(k));chev.setAttribute("aria-hidden","true");return b};
   page.append(div("chat-start engine-workbench",div("icon",icon("modules",24)),el("h2","",t("Можливості локального рушія","Local engine capabilities")),
    p(t("Ізольований профіль · без викликів моделей та інструментів.","Isolated profile · no model or tool calls.")),
    div("actions discovery-list",...["providers","models","agents","commands","skills","mcp","integrations"].map(browse)),
@@ -269,18 +311,21 @@ const chatHost=(()=>{
   if(offline){
    page.append(div("chat-start",div("icon",icon("chat",24)),el("h2","",t("З чого почнемо?","Where shall we start?")),
     p(t("Перегляньте можливості встановленого OpenCode або відкрийте чат із локальним імітатором.","Browse your installed OpenCode engine or try the chat with a local simulator.")),
-    controls(btn(serviceName(),connectReal,"btn primary"),btn(t("Підключити імітатор","Connect simulator"),connect,"btn")),
-    el("small","",t("Жоден із цих режимів не витрачає кредити провайдера.","Neither mode uses provider credits."))));return;
+    controls(btn(serviceName(),connectReal,"btn primary"),btn(t("Підключити імітатор","Connect simulator"),connect,"btn"),
+      flow()&&(view.capabilities?.canChooseWorkspace||Object.hasOwn(view,"workspace"))?link(t("Робочий проєкт","Project workspace"),()=>flow().choosePanel(ctx())):null),
+    el("small","",t("Огляд та імітатор не витрачають квоту. Запит у робочому проєкті потребує окремого підтвердження.","Inspection and simulation use no provider quota. Sending a project prompt needs separate confirmation."))));return;
   }
   page.append(div("row between wrap chat-context",div("tag"+(view.connected?" live":""),mode()+" · OpenCode "+view.contract),
    el("small","",workspace()+" · "+phase(view.status)+(view.reconnects?" · "+t("Відновлено","Reconnected")+" ×"+view.reconnects:""))));
   if(real()){showDiscovery();return}
   const tools=div("chat-tools");
+  if(project()&&view.workspace?.id){const ws=view.workspace.id;void globalThis.hubChatDrafts?.selection({ws},sid=>{if(project()&&view.workspace?.id===ws&&!view.current&&view.sessions.some(s=>s.id===sid))call("select",{sid})})}
+  if(!current&&arr(view.sessions).length)tools.append(link(t("Знайти сесію","Find session"),sessionFinder));
   if(current){
    tools.append(select(t("Сесії","Sessions"),arr(view.sessions).map(s=>[s.id,s.title]),current.id,id=>call("select",{sid:id})),
     link(t("Знайти сесію","Find session"),sessionFinder));
    if(can("canManageSessions")){
-    const del=link(t("Видалити","Delete"),()=>openPanel(t("Видалити тестову сесію?","Delete test session?"),p(current.title),
+    const del=link(t("Видалити","Delete"),()=>openPanel(project()?t("Видалити сесію проєкту?","Delete project session?"):t("Видалити тестову сесію?","Delete test session?"),p(current.title),
      btn(t("Видалити сесію","Delete session"),()=>call("delete",{sid:current.id}),"btn danger")));
     del.disabled=Boolean(current.active||arr(current.queue).length);
     if(del.disabled)del.title=t("Завершіть поточну відповідь і чергу.","Finish the current reply and queue first.");
@@ -289,14 +334,15 @@ const chatHost=(()=>{
   }
   const add=btn(t("Нова сесія","New session"),()=>sessionDialog(),"btn primary sm");add.disabled=!can("canCreate");
   tools.append(add);page.append(tools);
-  if(!current){page.append(div("chat-start",el("h2","",t("Створіть тестову сесію","Create a test session")),p(message())));return}
-  const sid=current.id;
-  const row=div("row between wrap",el("small","",current.model.providerID+" / "+current.model.id),el("small","phase",phase(current.status)));
+  if(!current){page.append(project()?div("chat-start",el("h2","",can("canCreate")?t("Проєкт готовий до чату","Project ready to chat"):t("Підключіть провайдера","Connect a provider")),p(can("canCreate")?t("Створіть сесію й оберіть провайдера, модель та агента.","Create a session and select its provider, model, and agent."):t("Поки у профілі Hub немає доступної моделі з активним провайдером, повідомлення не надсилаються.","Messages cannot be sent until the Hub profile reports an enabled model and active provider.")),controls(can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null,view.capabilities?.canOAuth&&flow()?btn(t("Підключити провайдера","Connect a provider"),()=>flow().providerPanel(ctx()),"btn primary"):null)):div("chat-start",el("h2","",t("Створіть тестову сесію","Create a test session")),p(message())));return}
+  const sid=current.id,persist=privateContext(sid);
+  const row=div("row between wrap",el("small","",current.model.providerID+" / "+current.model.id+(project()&&current.agent?" · "+current.agent:"")),el("small","phase",phase(current.status)));
   row.setAttribute("role","status");page.append(row);
   const transcript=div("transcript");
-  if(!current.messages.length)transcript.append(div("chat-start",p(t("Введіть приклад або оберіть тестовий сценарій.","Send a sample or choose a test scenario."))));
+  if(!current.messages.length)transcript.append(div("chat-start",p(project()?t("Напишіть запит. Перед надсиланням перевірте провайдера і текст.","Draft your prompt. Review the provider and text before sending."):t("Введіть приклад або оберіть тестовий сценарій.","Send a sample or choose a test scenario."))));
   for(const m of current.messages){
-   transcript.append(div("bubble "+m.type,el("small","",m.type==="user"?t("Ви","You"):t("Імітатор","Simulator")),div("body",m.text)));
+   const role=m.type==="user"?"user":"assistant";
+   transcript.append(div("bubble "+role,el("small","",role==="user"?t("Ви","You"):project()?(current.model?.id||t("Асистент","Assistant")):t("Імітатор","Simulator")),content()?.messageBody(m)??div("body",m.text)));
   }
   page.append(transcript);
   if(current.queue.length){page.append(el("small","",t("У черзі: ","Queued: ")+current.queue.length+" / 8"))}
@@ -304,12 +350,12 @@ const chatHost=(()=>{
    link(t("Скасувати в черзі","Cancel queued"),()=>call("cancel",{sid,mid:item.id}))));
   for(const req of current.pending){
    const decide=decision=>call("reply",{decision,sid,rid:req.id});
-   page.append(div("permission",el("h3","",t("Тестовий запит дозволу","Simulated permission request")),
-    div("access-summary",el("strong","",req.action),p(arr(req.resources).join(", "))),p(t("Дозвіл стосується лише цього запиту. Імітатор не відкриває файли.","This decision applies only to this request. The simulator does not open files.")),
-    controls(btn(t("Відхилити","Reject"),()=>decide("reject")),btn(t("Дозволити раз","Allow once"),()=>decide("once")))));
+   page.append(div("permission",el("h3","",project()?t("Запит інструмента заблоковано","Tool request blocked"):t("Тестовий запит дозволу","Simulated permission request")),
+    div("access-summary",el("strong","",req.action),p(arr(req.resources).join(", "))),p(project()?t("У робочому чаті інструменти вимкнені. Цей запит можна лише відхилити.","Tools are disabled in project chat. This request can only be rejected."):t("Дозвіл стосується лише цього запиту. Імітатор не відкриває файли.","This decision applies only to this request. The simulator does not open files.")),
+    controls(btn(t("Відхилити","Reject"),()=>decide("reject")),project()?null:btn(t("Дозволити раз","Allow once"),()=>decide("once")))));
   }
   const box=el("textarea","");box.maxLength=1600;box.rows=2;
-  box.placeholder=t("Тестове повідомлення…","Test message…");
+  box.placeholder=project()?t("Запит до обраної моделі…","Message the selected model…"):t("Тестове повідомлення…","Test message…");
   box.setAttribute("aria-label",box.placeholder);
   box.value=drafts.get(sid)??(globalThis.hubHome?.takeDraft?.()??"");
   const canSend=()=>can("canPrompt")&&view.current?.id===sid&&current.queue.length<8&&box.value.trim()&&uncertain.get(sid)!==box.value;
@@ -322,22 +368,28 @@ const chatHost=(()=>{
   const send=async()=>{
    if(writing||!canSend())return;
    const text=box.value;
+   if(project()){flow()?.reviewPrompt(ctx(),sid,text);return}
    if(await call("prompt",{sid,text}))page.querySelector("textarea")?.focus();
   };
   const button=btn(current.active?t("У чергу","Queue"):t("Надіслати","Send"),send,"btn primary");
-  box.oninput=()=>{drafts.set(sid,box.value);button.disabled=!canSend();count.textContent=box.value.length+" / 1600";unlock.hidden=uncertain.get(sid)!==box.value};
+  const updateBox=()=>{drafts.set(sid,box.value);button.disabled=!canSend();count.textContent=box.value.length+" / 1600";unlock.hidden=uncertain.get(sid)!==box.value};
+  box.oninput=()=>{updateBox();if(persist)hubChatDrafts.change(persist)};
   box.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
-  box.oninput();
+  updateBox();
   const presets=select(t("Сценарій","Scenario"),[["",t("Тестові сценарії","Test scenarios")],
     ["/permission",t("Дозвіл","Permission")],["/slow",t("Очікування","Wait")],["/reconnect",t("Обрив SSE","SSE disconnect")],
-    ["/fail",t("Помилка","Error")],["/timeout",t("Втрата ACK","Lost ACK")]],"",value=>{if(value){box.value=value;box.oninput();box.focus()}presets.value=""});
-  page.append(div("composer",box,div("row between wrap",presets,controls(count,current.active?
+    ["/format",t("Код і зміни","Code and diff")],["/fail",t("Помилка","Error")],["/timeout",t("Втрата ACK","Lost ACK")]],"",value=>{if(value){box.value=value;box.oninput();box.focus()}presets.value=""});
+  const attachments=content()?.attachmentPanel({sid,persist,changed:()=>{if(persist)hubChatDrafts.change(persist)},isCurrent:()=>activeView()&&view?.current?.id===sid,getDraft:()=>drafts.get(sid)??"",apply:next=>{if(activeView()&&view?.current?.id===sid){drafts.set(sid,next);paint()}}});
+  page.append(div("composer",box,attachments,div("row between wrap",project()?el("small","",t("Потрібне підтвердження","Confirmation required")):presets,controls(count,current.active?
     btn(t("Зупинити","Stop"),()=>call("interrupt",{sid}),"btn danger"):null,button))));
+  if(persist){const info=el("small","chat-storage-status");info.setAttribute("role","status");page.querySelector(".composer").append(info);
+   persist.status(hubChatDrafts.state(persist));void hubChatDrafts.restore(persist)}
   const saved=scrollBySession.get(sid);
   transcript.scrollTop=saved==null?transcript.scrollHeight:saved;
   if(focused&&sameSession){box.focus({preventScroll:true});box.setSelectionRange(...caret)}
  }
  return {
+  openCatalog(kind="models"){requestedCatalog=Object.hasOwn(sectionNames(),kind)?kind:"models";if(activeView()&&view)openRequestedCatalog();else go("chat")},
   mount(section){
    clearTimeout(poll);page=section;page.className="chat";last="";paint();
    call("state");
@@ -346,7 +398,7 @@ const chatHost=(()=>{
     if(page!==section||!section.isConnected)return;
     if(!document.hidden&&!writing&&(!view||view.status!=="disconnected"))await call("state");
     if(page===section&&section.isConnected)poll=setTimeout(tick,
-      document.hidden?2000:view?.current?.active?160:view?.status==="reconnecting"?350:1000);
+      document.hidden?2000:view?.current?.active?160:view?.status==="reconnecting"?350:real()?2100:1000);
    };
    wake=(delay)=>{if(page===section&&section.isConnected){clearTimeout(poll);poll=setTimeout(tick,delay)}};
    wake(400);

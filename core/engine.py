@@ -1,8 +1,8 @@
-"""Contract for a future engine adapter. No downloads, IPC or engine startup."""
+"""Engine protocol and pure update policy. No downloads, IPC or startup on import."""
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
-CORE_VERSION = "0.3.0"
+CORE_VERSION = "0.4.0-dev"
 ADAPTER_API = "1.0"
 
 

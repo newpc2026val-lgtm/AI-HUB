@@ -1,6 +1,6 @@
 """Browser contract test for the actual Hub chat view. All service data is synthetic.
 Uses a new disposable Edge/Chrome headless profile. No desktop capture, accounts or network.
-Run: bin/python.exe -I -S -B tests/chat_workspace.py [--evidence] [--scene chat|catalog]
+Run: bin/python.exe -I -S -B tests/chat_workspace.py [--evidence] [--scene chat|catalog|workspace|oauth|formatted]
 """
 import argparse
 import base64
@@ -60,7 +60,7 @@ def build(scene):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scene", choices=["catalog", "chat"], default="chat")
+    parser.add_argument("--scene", choices=["catalog", "chat", "workspace", "oauth", "formatted"], default="chat")
     parser.add_argument("--evidence", action="store_true")
     parser.add_argument("--compact", action="store_true")
     args = parser.parse_args()

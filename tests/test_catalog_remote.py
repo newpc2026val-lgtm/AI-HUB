@@ -78,7 +78,7 @@ class Checks(unittest.TestCase):
         self.f.put(SHA1,[("demo.pulse","1.0.0",module(),False),
                          ("demo.pulse","1.1.0",module(ver="1.1.0"),False),
                          ("sample.stars","2.0.0",module("sample.stars","2.0.0"),True)])
-        self.client=c.RemoteCatalog(transport=self.f)
+        self.client=c.RemoteCatalog(transport=self.f,package_format="archive")
     def test_01_refresh_pins_commit_before_index(self):
         snap=self.client.refresh()
         self.assertEqual(snap.commit,SHA1)
@@ -100,7 +100,7 @@ class Checks(unittest.TestCase):
         with self.assertRaisesRegex(c.CatalogError,"not-found-or-private"):
             self.client.fetch(snap,"demo.pulse","1.0.0")
         self.assertEqual(self.client.fetch(snap,"demo.pulse","1.0.0",credential="fixture-only"),module())
-        self.assertEqual(self.client.__dict__,{"_transport":self.f})
+        self.assertEqual(self.client.__dict__,{"_transport":self.f,"_format":"archive"})
     def test_04_refresh_same_commit_reads_only_ref(self):
         old=self.client.refresh()
         self.f.calls.clear()
@@ -242,6 +242,37 @@ class Checks(unittest.TestCase):
                 c._same_origin_get(c.REF,credential="fixture-only",accept=c.JSON_MEDIA,limit=50)
             self.assertEqual(str(exc.exception),"connection-unavailable")
         self.assertTrue(x.closed)
+
+    def test_26_text_only_seed_all_real_sources(self):
+        idx=json.loads((ROOT/"catalog"/"index.json").read_bytes())
+        sources={"index.json":enc(idx)}
+        for i,p in enumerate(idx):
+            f="demo-"+str(i+1)+".json" if "file" not in p else p["file"][:-4]+".json"
+            sources[f]=(ROOT/"catalog"/f).read_bytes()
+        self.f.history[SHA1]=sources
+        default=c.RemoteCatalog(transport=self.f)
+        snap=default.refresh()
+        for e in snap.entries:
+            raw=default.fetch(snap,e.id,e.version)
+            self.assertEqual(h(registry.pack(raw)),e.sha256)
+        self.assertIn("hub.temperatures",{e.id for e in snap.entries})
+        self.assertTrue(all(".zip?" not in entry[0] for entry in self.f.calls))
+    def test_27_source_whitespace_drift_rejected(self):
+        raw=module(); original=registry.pack(raw)
+        idx=[{"version":"1.0.0","size":len(original),"sha256":h(original)}]
+        self.f.history[SHA1]={"index.json":enc(idx),"demo-1.json":raw+b"\n"}
+        default=c.RemoteCatalog(transport=self.f)
+        with self.assertRaisesRegex(c.CatalogError,"package-integrity"):
+            default.fetch(default.refresh(),"demo.pulse","1.0.0")
+        self.assertTrue(self.f.calls[-1][0].endswith("demo-1.json?ref="+SHA1))
+    def test_28_source_url_is_derived_never_taken_from_repo(self):
+        idx=json.loads(self.f.history[SHA1]["index.json"])
+        idx[0]["source"]="https://some.invalid/record.json"
+        self.f.history[SHA1]["index.json"]=enc(idx)
+        with self.assertRaisesRegex(c.CatalogError,"invalid-entry"):
+            c.RemoteCatalog(transport=self.f).refresh()
+        self.assertEqual(len(self.f.calls),2)
+
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

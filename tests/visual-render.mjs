@@ -1,11 +1,18 @@
-/* App content only, synthetic local Core host. No desktop screenshots, personal profile or network.
- * node tests/visual-render.mjs [home|all] [dark|light]. Outputs stay in ignored tests/session-visual-output.
+/* Real local Core/Edge visual verification; no desktop capture, provider or personal browser.
+ * Run on Windows from Core:
+ *   node tests/visual-render.mjs all dark
+ *   node tests/visual-render.mjs [home|field|appearance|modules|models|remote|updates|thermal|draft|real-catalog] [dark|light]
+ * The local pilot receives an ephemeral key over stdin. A new private headless Edge is controlled over
+ * anonymous CDP pipes; all requests outside that pilot's exact origin are blocked. Real-catalog mode
+ * launches the signed local OpenCode inspector only, with no model generation or real account.
+ * Screenshots of the app viewport are saved to ignored tests/session-visual-output; temporary profiles
+ * and registry data live in unique tests/session-visual-<random> directories and are removed in finally.
  */
 import fs from "node:fs/promises";import path from "node:path";import crypto from "node:crypto";
 import {fileURLToPath} from "node:url";import {spawn} from "node:child_process";import {once} from "node:events";import assert from "node:assert/strict";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."), tests=path.join(ROOT,"tests"),out=path.join(tests,"session-visual-output");
 const mode=process.argv[2]??"all",theme=process.argv[3]??"dark",uid="visual-"+crypto.randomBytes(6).toString("hex"),sandbox=path.join(tests,"session-"+uid);
-assert(["all","home","appearance","real-catalog"].includes(mode)&&["dark","light"].includes(theme));await fs.mkdir(sandbox);await fs.mkdir(out,{recursive:true});
+assert(["all","home","appearance","modules","models","thermal","remote","draft","updates","real-catalog","field"].includes(mode)&&["dark","light"].includes(theme));await fs.mkdir(sandbox);await fs.mkdir(out,{recursive:true});
 const key=crypto.randomBytes(32).toString("hex"),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let host,browser;
 const success=[];
@@ -44,6 +51,101 @@ try{
  check("Dark/light accepted",await evalJS("document.documentElement.dataset.theme")==theme);
  check("No horizontal overflow on desktop",await evalJS("document.documentElement.scrollWidth<=innerWidth && document.querySelector('main').scrollWidth<=document.querySelector('main').clientWidth+1"));
  await snap("home-"+theme);
+ if(mode==="draft"){
+  await evalJS("document.querySelector('.hub-prompt-input').value='Ізольована чернетка Core';document.querySelector('.hub-prompt-input').dispatchEvent(new Event('input'));true");
+  await waitJS("document.querySelector('.hub-draft-hint')?.textContent==='Чернетку збережено'");
+  await c("Page.reload");await waitJS("document.querySelector('.hub-prompt-input')?.value==='Ізольована чернетка Core'");
+  check("Private Home draft survives a reload",true);
+  await evalJS("location.hash='modules';true");await waitJS("!!document.querySelector('.module-card')");
+  const ov=await evalJS("(async()=>{const r=await fetch('/engine',{method:'POST',headers:{'Content-Type':'application/json','X-Hub':'pilot'},body:JSON.stringify({op:'overview'})});const d=await r.json();return {connected:d.connected,sessions:d.sessions?.length,hasCurrent:Object.hasOwn(d,'current')}})()");
+  check("Changing routes never sends or starts a session",ov.connected===false&&ov.sessions===0);
+  check("Overview response excludes chat content",ov.hasCurrent===false);
+  await evalJS("location.hash='home';true");await waitJS("document.querySelector('.hub-prompt-input')?.value==='Ізольована чернетка Core'");
+  await evalJS("document.querySelector('.hub-prompt-input').value='';document.querySelector('.hub-prompt-input').dispatchEvent(new Event('input'));true");await waitJS("document.querySelector('.hub-draft-hint')?.textContent==='Чернетку збережено'");
+  await c("Page.reload");await waitJS("!!document.querySelector('.hub-prompt-input')");await sleep(500);
+  check("Explicitly clearing draft stays cleared",await evalJS("document.querySelector('.hub-prompt-input').value===''"));
+ }
+ if(mode==="updates"){
+  await evalJS("location.hash='settings';true");await waitJS("!!document.querySelector('.engine-update-box .remote-summary')");
+  await evalJS("document.querySelector('.engine-update-box .remote-summary').click();true");await waitJS("!!document.querySelector('.update-policy')");
+  check("Loads actual engine update preferences",await evalJS("document.querySelector('.update-policy').value==='manual' && document.querySelector('.update-policy').options.length===4 && /^OpenCode [0-9]+[.][0-9]+/.test(document.querySelector('.update-version strong').textContent)"));
+  check("No action for an unprepared release",await evalJS("![...document.querySelectorAll('.update-actions button')].some(b=>['Застосувати','Підготувати','Відкотити'].includes(b.textContent))"));
+  await snap("settings-opencode-updates-"+theme);
+ }
+ if(mode==="remote"){
+  await evalJS("location.hash='modules';true");await waitJS("!!document.querySelector('.remote-summary')");
+  await evalJS("document.querySelector('.remote-summary').click();true");await waitJS("!!document.querySelector('.remote-meta .tag')");
+  check("Remote catalog starts genuinely disconnected",await evalJS("document.querySelector('.remote-meta .tag').textContent==='Немає підключення'"));
+  await evalJS("[...document.querySelectorAll('.remote-catalog button')].find(b=>b.textContent==='Перевірити каталог')?.click();true");
+  await waitJS("document.querySelector('.remote-catalog [role=status]')?.textContent.includes('захищене підключення')");
+  check("User action explains required GitHub connection",true);
+  check("Panel never asks for a token",await evalJS("document.querySelectorAll('.remote-catalog input').length===0"));
+  await snap("modules-private-"+theme);
+ }
+ if(mode==="thermal"){
+  await evalJS("location.hash='modules';true");await waitJS("!!document.querySelector('.module-card')");
+  const b="[...document.querySelectorAll('.module-card')].find(c=>c.querySelector('h3').textContent==='Температури')?.querySelector('.module-actions .primary')";
+  for(const label of ['Встановити','Увімкнути','Відкрити']){await waitJS(b+"?.textContent==="+JSON.stringify(label));await evalJS(b+"?.click();true")}
+  await waitJS("!!document.querySelector('.thmod-card[data-device=cpu]') && !!document.querySelector('.thmod-card[data-device=gpu]')");
+  check("Thermal module opens without a fake reading",await evalJS("[...document.querySelectorAll('.thmod-value span')].every(e=>e.textContent==='—') && document.querySelectorAll('main h1').length===1"));
+  await snap("thermal-disconnected-"+theme);
+  await evalJS("document.querySelector('button[data-section=settings]').click();document.querySelector('button[data-setting=unit][data-value=F]').click();true");await waitJS("document.querySelector('.thmod-save')?.textContent==='Збережено'");
+  check("Saving preferences keeps active Settings tab",await evalJS("document.querySelector('button[data-section=settings]').getAttribute('aria-pressed')==='true' && document.querySelector('button[data-setting=unit][data-value=F]').getAttribute('aria-pressed')==='true'"));
+  await snap("thermal-settings-"+theme);
+  await c("Page.reload");await waitJS("document.querySelector('.thmod-value small')?.textContent==='°F'");
+  check("Temperature preferences survive reload",true);
+  await evalJS("location.hash='modules';true");await waitJS("!!document.querySelector('.module-card')");
+  await evalJS("[...document.querySelectorAll('.module-card')].find(c=>c.querySelector('h3').textContent==='Температури').querySelector('.module-actions .text').click();true");
+  const rm="[...document.querySelectorAll('dialog button')].find(e=>e.textContent==='Видалити з Hub')";
+  await evalJS(rm+"?.click();true");await waitJS("document.querySelector('dialog h2')?.textContent==='Видалити модуль?'");await evalJS(rm+"?.click();true");await waitJS(b+"?.textContent==='Встановити'");
+  check("Uninstall removes the navigation entry",await evalJS("![...document.querySelectorAll('nav .nav-item')].some(b=>b.title==='Температури')"));
+ }
+ if(mode==="models"||mode==="all"){
+  await evalJS("location.hash='models';true"); await waitJS("!!document.querySelector('.models-empty .btn')");
+  check("Models page exists before optional modules are installed",await evalJS("document.querySelector('main h1').textContent==='Моделі' && document.querySelector('.models-engine-head .module-status').textContent==='Вимкнено' && !document.querySelector('.hub-similarity-slot')"));
+  await snap("models-disconnected-"+theme);
+  await evalJS("location.hash='modules';true");await waitJS("!!document.querySelector('.module-card')");
+  const mButton=label=>"[...document.querySelectorAll('.module-card')].find(c=>c.querySelector('h3').textContent==='Тест схожості моделі')?.querySelector('.module-actions .primary')?.textContent==="+JSON.stringify(label);
+  const pick="[...document.querySelectorAll('.module-card')].find(c=>c.querySelector('h3').textContent==='Тест схожості моделі')?.querySelector('.module-actions .primary').click();true";
+  await waitJS(mButton("Встановити"));await evalJS(pick);await waitJS(mButton("Увімкнути"));await evalJS(pick);await waitJS(mButton("Відкрити"));await evalJS(pick);
+  await waitJS("!!document.querySelector('.hub-similarity-slot input[type=radio]') && !!document.querySelector('.models-empty .btn')");
+  check("Optional comparison is below the confirmed connection panel",await evalJS("document.querySelector('.models-engine').getBoundingClientRect().bottom<=document.querySelector('.hub-similarity-slot').getBoundingClientRect().top+1 && document.querySelectorAll('nav .nav-item[aria-label=Моделі]').length===1"));
+  await snap("models-optional-"+theme);
+  await evalJS("document.querySelector('.hub-similarity-slot input[value=\"1\"]').click();document.querySelector('footer .language-jump').click();true");
+  await waitJS("document.documentElement.lang==='en' && document.querySelector('main h1').textContent==='Models'");
+  check("Changing language retains comparison mode",await evalJS("document.querySelector('.hub-similarity-slot input[value=\"1\"]').checked"));
+  await evalJS("document.querySelector('footer .language-jump').click();location.hash='home';true");await waitJS("!!document.querySelector('.hub-prompt-input')");
+ }
+ if(mode==="field" || mode==="all"){
+  const pixelID=()=>evalJS(`(async()=>{const c=document.querySelector("#hub-field"),d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;return [...new Uint8Array(await crypto.subtle.digest("SHA-256",d))].join(",")})()`);
+  for(const scale of [1,1.25,1.5,2]){
+   await c("Emulation.setDeviceMetricsOverride",{width:1360,height:850,deviceScaleFactor:scale,mobile:false});
+   await c("Input.dispatchMouseEvent",{type:"mouseMoved",x:30,y:100});
+   await evalJS("dispatchEvent(new Event('resize'));true");await sleep(180);
+   check("Canvas matches display scale "+scale+"×",await evalJS("Math.abs(document.querySelector('#hub-field').width/document.querySelector('#hub-field').getBoundingClientRect().width - "+scale+")<0.01"));
+   const start=await pixelID();
+  let i=0;for(const [x,y] of [[270,60],[1260,680],[410,340],[770,517],[280,640],[1280,80],[500,453],[1160,651],[655,460]]){
+   await c("Input.dispatchMouseEvent",{type:"mouseMoved",x,y});if(++i%3===0)await sleep(28)
+  }
+  await sleep(100);check("Dots displace at "+scale+"×",start!==await pixelID());
+  await c("Input.dispatchMouseEvent",{type:"mouseMoved",x:30,y:100});await sleep(100);
+  check("No stale pixels after fast moves at "+scale+"×",start===await pixelID());
+  }
+  await size(1360,850);
+ }
+ if(mode==="modules" || mode==="all"){
+  await evalJS("location.hash='modules';true");await waitJS("!!document.querySelector('.module-card .module-info')");
+  check("Compact module cards with real version and state",await evalJS("[...document.querySelectorAll('.module-card')].every(x=>x.querySelector('.module-info small')?.textContent.includes('v') && x.querySelector('.module-status') && x.querySelector('.module-actions button'))"));
+  await snap("modules-compact-"+theme);
+  await evalJS("document.querySelector('.module-actions .text').click();true");await waitJS("document.querySelector('dialog').open && !!document.querySelector('.module-slot-list span')");
+  check("Module detail drawer is right-aligned",await evalJS("Math.abs(document.querySelector('dialog').getBoundingClientRect().right-innerWidth)<2"));
+  await snap("module-details-"+theme);
+  await c("Page.bringToFront");await c("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});await c("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+  await waitJS("!document.querySelector('dialog').open");check("Drawer closes with Escape",true);
+  await evalJS("document.querySelector('.remote-summary').click();true");await waitJS("!!document.querySelector('.remote-catalog[open] .remote-body p') && document.querySelector('.remote-body').childElementCount>=2");
+  check("Remote panel avoids browser credentials",await evalJS("document.querySelectorAll('.remote-catalog input').length===0 && !document.querySelector('.remote-catalog').textContent.includes('Bearer ')"));
+  await evalJS("location.hash='home';true");await waitJS("!!document.querySelector('.hub-prompt-input')");
+ }
  if(mode==="all"){
   await evalJS("document.querySelector('.hub-prompt-input').value='Зберегти чернетку';document.querySelector('.hub-prompt-input').dispatchEvent(new Event('input'));true");
   check("Draft control enabled",await evalJS("!document.querySelector('.hub-send').disabled"));

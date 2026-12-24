@@ -62,6 +62,29 @@ def guard(p):
         check(stat.S_ISDIR(s.st_mode) or (stat.S_ISREG(s.st_mode) and s.st_nlink == 1), "nonstandard-path")
     return p
 
+
+def _publish_new_directory(source, target, managed_root, category):
+    """Bounded Windows share retry, only for unpublished private stage/profile -> expected store dir."""
+    import time
+    source, target, managed_root = guard(source), guard(target), guard(managed_root)
+    check(category in ("slots","profiles") and target.parent == managed_root/category
+          and source.parent.parent == managed_root/"scratch"
+          and ((category=="slots" and source.name=="bundle" and source.parent.name.startswith("stage-")
+                and SEMVER.fullmatch(target.name))
+               or (category=="profiles" and source.name=="profile" and source.parent.name.startswith("migration-")
+                   and GEN.fullmatch(target.name))), "invalid-publication-path")
+    delays=(.04,.09,.18,.30,.50,.80)
+    for attempt in range(len(delays)+1):
+        check(guard(source).is_dir() and not guard(target).exists(), "publication-conflict")
+        try:
+            source.rename(target)
+            return
+        except OSError as exc:
+            if (os.name!="nt" or getattr(exc,"winerror",None) not in (5,32,33)
+                or attempt==len(delays) or guard(target).exists() or not guard(source).is_dir()):
+                raise
+            time.sleep(delays[attempt])
+
 def compact(obj):
     return json.dumps(obj, ensure_ascii=True, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
 
@@ -318,12 +341,16 @@ class UpdateStore:
                     with z.open(zi) as src_exe, exe.open("xb") as dst_exe:
                         exe_sha = stream(src_exe, dst_exe, zi.file_size, MAX_EXE)
                 check(self.publisher(exe) is True, "publisher-not-verified")
-                self._probe(exe, rel.version)
                 receipt = {"format":1, "release":dataclasses.asdict(rel),
                            "exe_bytes":zi.file_size, "exe_sha256":exe_sha}
+                # Unpublished receipt enables the same signed launcher to verify its held files.
                 atomic(bundle/"receipt.json", compact(receipt))
+                self._probe(exe, rel.version)
+                check(load_record(bundle/"receipt.json")==receipt and
+                      file_hash(exe,zi.file_size,MAX_EXE)==exe_sha and
+                      file_hash(archive,rel.size,MAX_ARCHIVE)==rel.sha256,"canary-files-changed")
                 # No overwrite: an existing published slot is never rewritten.
-                bundle.rename(guard(dest))
+                _publish_new_directory(bundle, dest, self.root, "slots")
             return rel.version
 
     def stage_local(self, rel, archive):
@@ -368,7 +395,7 @@ class UpdateStore:
         atomic(self.root/"active.json", compact(new))
         return self.status()
 
-    def activate(self, rel, *, revision, migrate=None):
+    def activate(self, rel, *, revision, migrate=None, initialize=None):
         """Switch only when idle. A nonempty active profile requires a trusted, version-aware migrator.
         migrate(read_only_source_dir, new_empty_dir, old_version, new_version) must return exactly True
         after independently verifying its snapshot. Old/new profiles are never shared.
@@ -394,13 +421,17 @@ class UpdateStore:
             with tempfile.TemporaryDirectory(dir=guard(self.root/"scratch"), prefix="migration-") as tmp:
                 fresh = Path(tmp)/"profile"
                 fresh.mkdir()
+                if initialize is not None:
+                    check(prev is None and callable(initialize) and initialize(fresh) is True, "initial-profile-not-verified")
+                    check(next(fresh.iterdir(),None) is not None,"profile-empty")
                 if needs_migration:
                     check(migrate(old, fresh, prev["version"], rel.version) is True, "profile-not-verified")
                     check(next(fresh.iterdir(), None) is not None, "profile-empty")
+                if initialize is not None or needs_migration:
                     for parent, directories, files in os.walk(fresh, followlinks=False):
                         for name in [*directories, *files]:
                             guard(Path(parent)/name)
-                fresh.rename(profile)
+                _publish_new_directory(fresh, profile, self.root, "profiles")
             # A crash at this boundary leaves only an unreferenced, never selected generation.
             return self._commit(s, {"version":rel.version, "profile":generation})
 

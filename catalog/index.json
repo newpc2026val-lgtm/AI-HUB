@@ -15,5 +15,12 @@
     "file": "model-similarity-1.0.0.zip",
     "size": 935,
     "sha256": "e7243ea725874dbacd116c3479a19990e72495406fe8807f50b49c9faa74165b"
+  },
+  {
+    "id": "hub.temperatures",
+    "version": "1.0.0",
+    "file": "temperatures-1.0.0.zip",
+    "size": 789,
+    "sha256": "c99c2665fe02c3d1fd00966cda4e476a8e2b9060a26d26bcc4427d1ba493bbb7"
   }
 ]

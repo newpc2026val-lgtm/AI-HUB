@@ -136,7 +136,7 @@ class Module(unittest.TestCase):
         for f in ("model-similarity-1.0.0.zip","pulse-0.zip","pulse-1.zip","index.json"):copyfile(CAT/f,c/f)
         raw=json.dumps(dict(json.loads(RAW),version="1.1.0"),ensure_ascii=False).encode()
         blob=pack(raw);name="model-similarity-1.1.0.zip";(c/name).write_bytes(blob)
-        idx=json.loads((c/"index.json").read_bytes());idx.append({"file":name,"id":SIM_ID,"size":len(blob),"sha256":digest(blob),"version":"1.1.0"})
+        idx=[r for r in json.loads((c/"index.json").read_bytes()) if r.get("id") in (None,SIM_ID)];idx.append({"file":name,"id":SIM_ID,"size":len(blob),"sha256":digest(blob),"version":"1.1.0"})
         (c/"index.json").write_text(json.dumps(idx))
         with patch("core.registry.CAT",c):
             self.prep();up=self.act("update")

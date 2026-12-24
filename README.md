@@ -1,9 +1,42 @@
 # AI Sync Hub Core
 
-Private Windows development checkpoint. This is an early, independently tested source snapshot, not the complete Hub or an installer. The active 7.4.x application and its personal profiles are not part of this repository.
+**0.4.0-dev · Windows x64 · приватна розробка**
 
-## Windows x64: build and test
+Нове ядро AI Sync Hub має власне вікно, чат і розділ **«Модулі»**. Вигляд і взаємодії перенесено з попереднього Hub, але це окрема програма: вона не замінює встановлений Hub і не імпортує його профілі, чати чи ключі. Код проєкту, версія рушія OpenCode і версії модулів оновлюються окремо.
 
-From a fresh source checkout in Windows PowerShell, run ` .\tools\bootstrap.ps1 -Download -Verify ` (omit the surrounding spaces). This explicitly fetches pinned public CPython and Microsoft WebView2 SDK packages plus four pinned Inter font files, generates an original source-defined development icon and the exact catalog envelopes, verifies file fingerprints, builds the local launcher, and runs checks. An installed Microsoft Edge WebView2 Runtime is required for native smoke tests. To use independently verified packages offline, pass `-PythonArchive`, `-WebViewPackage`, and `-FontDirectory` instead of `-Download`. The script never installs system-wide packages or signs into a provider.
+## Швидкий старт
 
-The pilot separates the host, OpenCode adapter, catalog manifests and test fixtures. The interactive fixture is a simulation, not a paid model response. An engine binary, user modules, credentials, chat databases, generated executables and real private assets are not shipped. See desktop/README.md and docs/release-seed.md for runtime pins and source provenance.
+**Готова локальна збірка:** відкрийте `Start.cmd`. **Свіжий приватний клон:** на Windows x64 з WebView2 Runtime та компілятором .NET Framework 4.x відкрийте PowerShell у корені репозиторію:
+
+```powershell
+.\tools\bootstrap.ps1 -Download -Verify
+.\Start.cmd
+```
+
+Bootstrap не встановлює нічого глобально. Він завантажує два закріплені публічні пакети та чотири шрифти Inter, перевіряє їх і збирає програму в `bin/`. Уже наявні `bin/` чи `runtime/` не перезаписує. Для перевірки без завантаження передайте `-PythonArchive` та `-WebViewPackage` із точними локальними пакетами й `-FontDirectory` з чотирма відповідними файлами Inter. GitHub не містить EXE, Python, рушія OpenCode, профілів браузера чи особистих налаштувань. [Точні залежності та SHA-256](docs/release-seed.md).
+
+## Що можна спробувати
+
+| Розділ | Що відбувається |
+|---|---|
+| **Головна** | Поле повідомлення, компактні елементи керування, навігація, крапковий фон та анімації в стилі старого Hub. Інтерфейс підтримує українську й англійську, світлу й темну теми. |
+| **Чат** | Тестовий режим працює без акаунта. Створюйте й перемикайте сесії, перевіряйте потік тексту, чергу, зупинку та явні дозволи. Відповідь локального імітатора не є відповіддю моделі. |
+| **Локальний OpenCode** | Окремий режим для офіційного підписаного рушія. Звіряються версія, контрольні суми, підпис та власник локального процесу. Непідключена модель не показується як готова. Підтверджено локальний запуск 2.6.7; це не обіцянка доступу до всіх провайдерів або генерації на реальному акаунті. |
+| **Модулі** | Установіть демонстраційний «Пульс», увімкніть його, змініть лічильник, оновіть і відкотіть версію зі збереженням даних. Для модуля схожості є власний тип інтерфейсу та окремий закріплений робочий процес. Це оцінка схожості відповіді, не доказ ідентичності моделі. |
+| **Локальні модулі** | [Інструкція для автора або ШІ](modules/local/AGENTS.md) пояснює формат маніфесту і дозволені точки розширення. Локальні модулі не додаються до Git автоматично. |
+
+Кнопка, пункт каталогу або синтетичний тест самі по собі не підтверджують роботу реального провайдера. Підключення сторонніх акаунтів, платні запити, робота зі справжніми чатами та повний паритет з OpenCode не входять до перевірки чистої збірки. Для «Температур» є окремий новий початковий модуль без автоматичного підвищення прав. Модулі старого Hub, зокрема повний моніторинг апаратних датчиків, MistralEmber і «Чат-бот Telegram», не вважаються перенесеними, доки не пройдуть окремі перевірки.
+
+## Де що знаходиться
+
+- `core/` — оболонка, UI, контракти, адаптер OpenCode й реєстр модулів.
+- `catalog/` — каталог і перевірені декларативні пакети; `modules/local/` — місце для модулів користувача; `modules/installed/` — локальні встановлені версії.
+- `desktop/` — вихідний код хоста Windows, маніфест і два **окремі** профілі runtime. [Пояснення збірки](desktop/README.md).
+- `tools/`, `tests/` — складання, підготовка приватного source seed та автономні перевірки.
+- `bin/`, `runtime/`, `engines/` та `out/` — локальні бінарники, стан, кеш і результати перевірок. Їх не публікуємо.
+
+## Перевірка
+
+`Verify.cmd --quiet` запускає локальні сценарії перевірки. Історична [перевірка інтеграції OpenCode 0.3.0](OPENCODE-PILOT.md) відрізняє реальний запуск від тестового чату. [Контракт незалежних оновлень](docs/engine-update-contract.md) описує кандидата, перевірки сумісності та відкат. [Правила підготовки приватного репозиторію](docs/release-seed.md) перелічують точні межі публікації й ліцензії. Приватний коміт із джерелами не є публічним релізом або підписаним інсталятором.
+
+[Перші модулі та їхні залежності](docs/first-party-modules.md). Пакети каталогу збираються з перевірених текстових маніфестів. Для чистої збірки генерується власний векторний значок; персональна графіка з установленого Hub не публікується.

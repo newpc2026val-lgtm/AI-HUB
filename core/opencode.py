@@ -25,21 +25,38 @@ def ident(value):
     return value
 
 
+def safe_id(v):
+    return isinstance(v,str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,100}",v) is not None
+
+
 def fields(obj, *keys):
     return {k: obj[k] for k in keys if k in obj}
+
+
+def relative_label(value):
+    from pathlib import PurePosixPath
+    if not isinstance(value,str) or not value or len(value)>200:return None
+    value=value.replace(chr(92),"/")
+    if value.startswith("/") or ":" in value or any(ord(c)<32 for c in value):return None
+    path=PurePosixPath(value)
+    if str(path)!=value or any(p.startswith(".") or p.lower() in ("credentials","secrets","tokens") for p in path.parts):return None
+    if path.suffix.lower() in (".key",".pem",".pfx",".p12",".db",".sqlite"):return None
+    return value
 
 
 class OpenCode:
     api = ADAPTER_API
 
-    def __init__(self, port, password, pid, directory, timeout=3, expected_version=VERSION):
+    def __init__(self, port, password, pid, directory, timeout=3, expected_version=VERSION, owner_alive=None):
         check(type(port) is int and 0<port<65536 and pid>0 and len(password)>=32)
         self.port, self.pid, self.directory, self.timeout = port, pid, directory, timeout
         self._auth = "Basic "+base64.b64encode(("opencode:"+password).encode()).decode()
+        self.owner_alive=owner_alive
         self.expected_version = expected_version
         self.verified = False
 
     def _open(self, method, path, payload=None, stream=False):
+        check(self.owner_alive is None or self.owner_alive(),"engine-stopped")
         check(self.verified or path=="/info", "offline")
         conn = http.client.HTTPConnection("127.0.0.1",self.port,timeout=self.timeout)
         headers = {"Authorization":self._auth, "Accept":"text/event-stream" if stream else "application/json"}
@@ -68,7 +85,8 @@ class OpenCode:
                 raw=res.read(limit+1)
                 check(len(raw)<=limit,"size")
                 value=json.loads(raw)
-                check(isinstance(value,dict))
+                top_list=method=="GET" and path.partition("?")[0] in ("/project","/worktree")
+                check(isinstance(value,list if top_list else dict))
                 return value
             finally:
                 res.close()
@@ -90,7 +108,7 @@ class OpenCode:
     # A field allowlist: no source content, auth settings, headers, commands,
     # provider secrets or MCP connection configuration can cross the bridge.
     SECTIONS = {
-        "providers": ("provider", ("id", "name", "activation")),
+        "providers": ("provider", ("id", "name", "activation","integrationID")),
         "models": ("model", ("id", "modelID", "providerID", "name", "enabled", "status")),
         "agents": ("agent", ("id", "name", "mode", "hidden", "description")),
         "commands": ("command", ("name", "description")),
@@ -116,6 +134,15 @@ class OpenCode:
                             clean[name] = val[:(600 if name == "description" else 200)]
                         elif isinstance(val, bool):
                             clean[name] = val
+                    if key == "models":
+                        vs=row.get("variants",[])
+                        clean["variants"]=[v["id"] for v in vs if isinstance(v,dict) and safe_id(v.get("id"))][:100] if isinstance(vs,list) else []
+                    if key == "integrations":
+                        entries=row.get("connections",[])
+                        if not isinstance(entries,list): entries=[]
+                        clean["connectedCount"]=sum(isinstance(x,dict) and x.get("type") in ("credential","env") and
+                            not (isinstance(x.get("status"),dict) and x["status"].get("status")=="needs_auth")
+                            for x in entries)
                     if clean.get("name") or clean.get("id"):
                         rows.append(clean)
                 catalog[key] = rows
@@ -139,6 +166,7 @@ class OpenCode:
             # Text exchange only until native tool containment is independently verified.
             body["permissions"]=[{"action":"*","resource":"*","effect":"deny"}]
             body["metadata"]={"hub.session":"interactive-v1"}
+        if model is None:body.pop("model")
         return self.call("POST","/session",body)["data"]
 
     def integration(self,method,iid,path="",body=None):
@@ -169,11 +197,67 @@ class OpenCode:
                     continue
                 text=msg.get("text","") if role=="user" else "".join(
                     part["text"] for part in msg["content"] if part.get("type")=="text")
-                rows.append(dict(id=msg["id"],type=role,text=text))
+                record=dict(id=msg["id"],type=role,text=text)
+                toolrows=[]
+                for part in msg.get("content",[]) if role=="assistant" else ():
+                    if not isinstance(part,dict) or part.get("type")!="tool":continue
+                    key=part.get("name")
+                    label=key if key in ("read","glob","grep","edit","write","bash","apply_patch","webfetch","task") else "tool"
+                    state=part.get("state")
+                    state=state.get("status") if isinstance(state,dict) else part.get("status")
+                    status={"error":"failed","canceled":"cancelled","streaming":"pending"}.get(state,state)
+                    if status not in ("pending","running","completed","failed","cancelled"):status="unknown"
+                    toolrows.append({"type":"tool","label":label,"status":status})
+                if toolrows:record["parts"]=toolrows[:128]
+                rows.append(record)
             cursor=result["cursor"].get("next")
             if not cursor:
                 return rows
         raise EngineError("history-limit")
+
+    def diff(self,sid):
+        raw=self.session(sid,suffix="/diff?context=0").get("data")
+        check(isinstance(raw,list) and len(raw)<=5000,"diff-shape")
+        rows=[]
+        for item in raw:
+            if not isinstance(item,dict):continue
+            name=relative_label(item.get("file"))
+            if name is None:continue
+            n=lambda k:max(0,min(item[k],10000000)) if type(item.get(k)) is int else 0
+            status=item.get("status")
+            rows.append(dict(file=name,additions=n("additions"),deletions=n("deletions"),
+                             status=status if status in ("added","deleted","modified","renamed") else "changed"))
+        return rows[:200]
+
+    def project_info(self,sid=None):
+        # Upstream /project has no directory filter. Never request its global list.
+        from pathlib import Path
+        root=Path(self.directory)
+        result={"state":"ready","name":root.name,"vcs":None,"worktrees":[],"registered":False}
+        if not sid:return result
+        row=self.session(sid)["data"]
+        location=row.get("location") or {}
+        check(isinstance(location,dict) and isinstance(location.get("directory"),str) and
+              Path(location["directory"])==root,"project-scope")
+        pid=row.get("projectID")
+        if not pid or pid=="global":return result
+        if not safe_id(pid):raise EngineError("project-id")
+        data=self.call("GET","/worktree?"+urlencode({"projectID":pid}))
+        check(isinstance(data,list) and len(data)<=5000,"worktree-shape")
+        result["registered"]=True
+        for raw in data:
+            if not isinstance(raw,str):continue
+            try:label=relative_label(Path(raw).relative_to(root).as_posix())
+            except ValueError:continue
+            if label:result["worktrees"].append(label)
+        result["worktrees"]=result["worktrees"][:50]
+        return result
+
+    def set_model(self,sid,model):
+        self.session(sid,"POST",{"model":model},"/model")
+
+    def set_agent(self,sid,agent):
+        self.session(sid,"POST",{"agent":agent},"/agent")
 
     def session_state(self,sid):
         info=self.session(sid)["data"]
@@ -360,14 +444,7 @@ class SignedOfflineRuntime:
         self.client=None
         try:
             from pathlib import Path
-            import winreg
-            # An organization may enforce settings; do not load them, do not override.
-            check(not (Path(os.environ["ProgramData"])/"opencode").exists(),"machine-policy")
-            try:
-                with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r"SOFTWARE\Policies\opencode"):
-                    raise EngineError("machine-policy")
-            except FileNotFoundError:
-                pass
+            self._check_policy()
             if managed is not None and managed.status()["active"] is not None:
                 lease=managed.lease()
                 self.managed=lease.__enter__()
@@ -388,6 +465,58 @@ class SignedOfflineRuntime:
         except BaseException:
             self.close()
             raise
+
+    @staticmethod
+    def _check_policy():
+        from pathlib import Path
+        import os, winreg
+        check(not (Path(os.environ["ProgramData"])/"opencode").exists(),"machine-policy")
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r"SOFTWARE\Policies\opencode"):
+                raise EngineError("machine-policy")
+        except FileNotFoundError:
+            pass
+
+    @classmethod
+    def probe_candidate(cls,exe,blank_dir,expected_version):
+        """No renderer arguments; invoked only by the native fixed-release UpdateStore."""
+        from pathlib import Path
+        from types import SimpleNamespace
+        from core.registry import guard
+        from core.engine_updates import Proof,version
+        import os
+        version(expected_version)
+        check(os.name=="nt","platform")
+        base=guard(Path(blank_dir))
+        exe=guard(Path(exe))
+        managed=base.parent.parent
+        check(base.name.startswith("blank-") and base.parent.name=="scratch"
+              and tuple(managed.parts[-3:])==("runtime","engines","managed"),"canary-scope")
+        check(base.is_dir() and next(base.iterdir(),None) is None,"canary-not-blank")
+        check(exe.name=="opencode.exe" and
+              (exe.parent==managed/"slots"/expected_version or
+               (exe.parent.name=="bundle" and exe.parent.parent.name.startswith("stage-") and
+                exe.parent.parent.parent==managed/"scratch")),"canary-binary-scope")
+        cls._check_policy()
+        engine=cls.__new__(cls)
+        engine.proc=engine.profile=engine.lease=engine.workspace=engine.client=None
+        engine.managed=SimpleNamespace(executable=exe,version=expected_version)
+        engine.version=expected_version
+        engine.base=base
+        engine.interactive=False
+        try:
+            engine._start()  # enforces publisher, bytes, loopback owner, unauth refusal, handshake, isolated tmp.
+            api=engine.client
+            info=api.call("GET","/info")
+            rows=api.sessions()
+            check(info["version"]==expected_version and info["pid"]==engine.proc.pid,"canary-identity")
+            check(rows.get("data")==[] and isinstance(rows.get("cursor"),dict),"canary-session")
+            catalog,errors=api.discover()
+            check(not errors and catalog["agents"],"canary-contract")
+            proof=Proof(info["version"],api.api,info["pid"]==engine.proc.pid,True,True,rows["data"]==[])
+        finally:
+            engine.close()
+        return proof
 
     def _start(self):
         from contextlib import contextmanager
@@ -503,7 +632,8 @@ class SignedOfflineRuntime:
             check(plain.getresponse().status in (401,403),"engine-unprotected")
         finally:
             plain.close()
-        client=OpenCode(self.port,self.password,self.proc.pid,self.directory,timeout=8,expected_version=self.version)
+        client=OpenCode(self.port,self.password,self.proc.pid,self.directory,timeout=8,expected_version=self.version,
+                        owner_alive=lambda:self.proc is not None and self.proc.poll() is None)
         client.handshake()
         info=client.call("GET","/info")
         check(Path(info["paths"]["tmp"]).resolve().is_relative_to(self.base.resolve()),"engine-profile")

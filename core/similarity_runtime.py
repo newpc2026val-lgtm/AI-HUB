@@ -27,7 +27,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def public_get(path,limit,deadline):
     if path!="bundle.json" and (not path.startswith("chunks/") or not PART.fullmatch(path[7:])):raise RefError()
     req=urllib.request.Request(SOURCE+path,headers={"Cache-Control":"no-cache, no-store","Pragma":"no-cache",
-        "Accept-Encoding":"identity"},method="GET")
+        "Accept-Encoding":"identity","User-Agent":"AI-Sync-Hub/0.3 (model-similarity reference client)", "Accept":"application/json" if path=="bundle.json" else "application/octet-stream"},method="GET")
     op=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect)
     try:
         with op.open(req,timeout=max(.1,min(8,deadline-time.monotonic()))) as r:

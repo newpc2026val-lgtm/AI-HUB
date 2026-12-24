@@ -10,14 +10,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.append(str(ROOT))
+from core.catalog_host import CatalogHost
 from core.chat import Bridge
+from core.thermal import asset as thermal_asset
+from core.engine_update_control import EngineUpdateControl
 from core.similarity import SimilarityBridge, asset as similarity_asset
 from core.opencode import EngineError
 from core.registry import Registry, bounded, digest, guard, manifest, pack, require, read_json
 
 ASSETS = {"/chat.js":"chat.js","/chat.css":"chat.css","/":"index.html", "/ui.js":"ui.js", "/hub.css":"hub.css", "/pilot.css":"pilot.css",
           "/app-icon.png":"app-icon.png"}
-ASSETS.update({"/visual/home.js":"visual/home.js","/chat-actions.css":"chat-actions.css"})
+ASSETS.update({"/visual/home.js":"visual/home.js","/chat-actions.css":"chat-actions.css","/chat-connection.js":"chat-connection.js","/chat-content.js":"chat-content.js"})
 for font in ("lat","latext","cyr","cyrext"):
     name = "fonts/inter-" + font + ".woff2"
     ASSETS["/"+name] = name
@@ -54,9 +57,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return self.respond(403, b"{}")
+        if self.path in ("/thermal/host.mjs","/thermal/thermal.css"):
+            item=thermal_asset(self.path)
+            return self.respond(200,*item) if item else self.respond(404,b"{}")
+        if self.path == "/engine-updates":
+            return self.respond(200,json.dumps(self.server.engine_updates.status()).encode())
         if self.path.startswith("/similarity/"):
             item=similarity_asset(self.path)
             return self.respond(200,*item) if item else self.respond(404,b"{}")
+        if self.path == "/module-catalog":
+            return self.respond(200,json.dumps(self.server.catalog_host.status()).encode())
         if self.path == "/state":
             try:
                 data = self.server.store.snapshot()
@@ -74,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(200, data, MIME[file.split(".")[-1]])
 
     def do_POST(self):
-        if (not self.allowed() or self.path not in ("/action","/ready","/smoke","/engine","/similarity") or
+        if (not self.allowed() or self.path not in ("/action","/ready","/smoke","/engine","/similarity","/module-catalog","/engine-updates") or
             self.headers.get("Origin") != "http://" + self.server.address or
             self.headers.get("Content-Type") != "application/json" or self.headers.get("X-Hub") != "pilot"):
             return self.respond(403, b"{}")
@@ -82,6 +92,10 @@ class Handler(BaseHTTPRequestHandler):
             size = int(self.headers.get("Content-Length", -1))
             require(0 < size <= (192*1024 if self.path=="/similarity" else 16384 if self.path=="/engine" else 8192))
             event = read_json(self.rfile.read(size))
+            if self.path == "/engine-updates":
+                return self.respond(200,json.dumps(self.server.engine_updates.action(event)).encode())
+            if self.path == "/module-catalog":
+                return self.respond(200,json.dumps(self.server.catalog_host.action(event)).encode())
             if self.path == "/similarity":
                 return self.respond(200,json.dumps(self.server.similarity.request(event)).encode())
             if self.path == "/engine":
@@ -102,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             with self.server.writer:
                 data = self.server.store.act(event)
-                if event.get("id")=="hub.model-similarity" and event.get("op")=="disable":
+                if event.get("id")=="hub.model-similarity" and event.get("op") in ("disable","uninstall"):
                     self.server.similarity.reset()
         except Exception:
             return self.respond(409, b'{"error":"rejected"}')
@@ -127,7 +141,8 @@ def run():
         require(args.test and args.desktop_stdin)
     if args.desktop_stdin:
         guard(root/"runtime/WebView2").mkdir(parents=True,exist_ok=True)
-    store = Registry(root)
+    catalog_host=CatalogHost(root)
+    store=Registry(root,catalog_provider=catalog_host.registry_source)
     name = args.check or args.pack
     if name:
         require(re.fullmatch("[a-z][a-z0-9-]*[.][a-z][a-z0-9-]*", name))
@@ -154,8 +169,11 @@ def run():
     guard(root/"runtime").mkdir(exist_ok=True)
     with guard(root/"runtime/pilot.lock").open("a+b") as lock, ThreadingHTTPServer(("127.0.0.1",0), Handler) as server:
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        server.catalog_host=catalog_host
         server.store = store
         server.engine=Bridge(root)
+        server.engine_updates=EngineUpdateControl(root,idle_guard=server.engine.update_idle_guard)
+        server.engine_updates.start_scheduler()
         server.similarity=SimilarityBridge(store)
         server.writer = threading.Lock()
         server.launch_key=launch_key
@@ -174,7 +192,9 @@ def run():
             pass
         finally:
             try: server.similarity.reset()
-            finally: server.engine.close()
+            finally:
+                try: server.engine_updates.close()
+                finally: server.engine.close()
 
 
 if __name__ == "__main__":

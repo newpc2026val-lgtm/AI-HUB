@@ -31,6 +31,8 @@ class Fixture:
         self.listeners=set()
         self.serial=itertools.count(1)
         self.submissions=0
+        self.attempts={}
+        self.authenticated=False
         self.decisions=[]
         self.closed=threading.Event()
         self.http=ThreadingHTTPServer(("127.0.0.1",0),Handler)
@@ -93,6 +95,11 @@ class Fixture:
         if text!="/fail":
             entry["history"].append(dict(type="assistant",id=mid,content=[content]))
         answer=str(len(text)) if entry["info"]["model"]["id"]==MODELS[1] else text
+        if text=="/format":
+            fence=chr(96)*3
+            answer="Example:"+chr(10)+fence+"js"+chr(10)+"const ok = true;"+chr(10)+fence+chr(10)+fence+"diff"+chr(10)+"-old"+chr(10)+"+new"+chr(10)+fence
+            entry["history"][-1]["content"].append(dict(type="tool",name="read",state={"status":"completed","output":"INTERNAL-FIXTURE-CONTENT"}))
+            entry["diff"]=[dict(file="sample.md",additions=1,deletions=1,status="modified",patch="INTERNAL-FIXTURE-CONTENT")]
         def run():
             for n,chunk in enumerate(("Synthetic"," · ",answer)):
                 if self.closed.wait(self.delay):
@@ -125,9 +132,40 @@ class Fixture:
             "/api/skill": [dict(id="fixture-check",name="Test skill",description="Fixture",
                                 content="INTERNAL-FIXTURE-CONTENT",path="INTERNAL-FIXTURE-PATH")],
             "/api/mcp": [],
-            "/api/integration": [dict(id="synthetic",name="Local simulator",methods=[],
-                                     connections=["INTERNAL-FIXTURE-CONTENT"])]
+            "/api/integration": [dict(id="synthetic",name="Local simulator",
+                methods=[dict(id="device",type="oauth",label="Simulated device sign-in"),
+                         dict(id="never-execute",type="command",label="Disabled command",command=["INTERNAL-FIXTURE-CONTENT"])],
+                metadata={"private":"INTERNAL-FIXTURE-CONTENT"},connections=[
+                    {"type":"credential","id":"INTERNAL-FIXTURE-CONTENT","label":"Fixture only","method":"oauth"}
+                ] if self.authenticated else [])]
         }
+        if path.startswith("/api/integration/synthetic"):
+            if query.get("location[directory]") != [self.directory]: raise Fault(400)
+            suffix=path[len("/api/integration/synthetic"):]
+            if not suffix:
+                only("GET"); return {"data":local_assets["/api/integration"][0]}
+            if suffix=="/connect/oauth":
+                only("POST")
+                if body!={"methodID":"device"}: raise Fault(400)
+                aid="attempt_"+str(next(self.serial))
+                self.attempts[aid]="pending"
+                return {"data":{"attemptID":aid,"url":"https://hub-fixture.invalid/device",
+                    "instructions":"Simulation only; no browser or account.","mode":"auto","time":{"created":0,"expires":60000}}}
+            prefix="/connect/oauth/"
+            if suffix.startswith(prefix):
+                aid,_,tail=suffix[len(prefix):].partition("/")
+                if aid not in self.attempts: raise Fault(404)
+                if method=="DELETE" and not tail:
+                    del self.attempts[aid]; return None
+                if method=="GET" and not tail:
+                    return {"data":{"status":self.attempts[aid],"time":{"created":0,"expires":60000}}}
+                if method=="POST" and tail=="complete" and body=={} and self.attempts[aid]=="pending":
+                    self.attempts[aid]="complete"; self.authenticated=True; return None
+            raise Fault(400)
+        if path=="/api/worktree":
+            only("GET")
+            if query.get("projectID")!=["fixture-project"]:raise Fault(400)
+            return [os.path.join(self.directory,"worktrees","demo"),os.path.join(os.path.dirname(self.directory),"other","private")]
         if path in local_assets:
             only("GET")
             if query.get("location[directory]") != [self.directory]:
@@ -139,7 +177,7 @@ class Fixture:
                 raise Fault(400)
             rows=[dict(id=PROVIDER,name="Synthetic",activation="enabled",package="fixture")]
             if path.endswith("/model"):
-                rows=[dict(id=k,modelID=k,providerID=PROVIDER,name=k,enabled=True,status="active") for k in MODELS]
+                rows=[dict(id=k,modelID=k,providerID=PROVIDER,name=k,enabled=True,status="active",variants=[{"id":"fixture-low","headers":{"private":"INTERNAL-FIXTURE-CONTENT"}}]) for k in MODELS]
             return dict(location={"directory":self.directory},data=rows)
         if path=="/api/session/active":
             return {"data":{sid:{"type":"running"} for sid,e in self.data.items() if e["active"]}}
@@ -147,10 +185,13 @@ class Fixture:
             if method=="GET":
                 return dict(data=[e["info"] for e in self.data.values()],cursor={})
             only("POST")
-            if body["model"] not in ({"id":k,"providerID":PROVIDER} for k in MODELS) or body["location"]!={"directory":self.directory}:
+            model=body["model"]
+            if model.get("id") not in MODELS or model.get("providerID")!=PROVIDER or body["location"]!={"directory":self.directory}:
                 raise Fault(400)
             sid="ses_"+str(next(self.serial))
-            info=dict(id=sid,title=body["title"],model=body["model"],location=body["location"])
+            info=dict(id=sid,title=body["title"],model=body["model"],location=body["location"],projectID="fixture-project")
+            for k in ("agent","permissions","metadata"):
+                if k in body: info[k]=body[k]
             self.data[sid]=dict(info=info,history=[],pending=[],queue=[],active=None)
             return {"data":info}
         if not path.startswith("/api/session/"):
@@ -169,6 +210,11 @@ class Fixture:
             else:
                 raise Fault(409)
             return None
+        if suffix=="diff":
+            only("GET")
+            return {"data":entry.get("diff",[])}
+        if suffix in ("model","agent"):
+            only("POST");entry["info"][suffix]=body[suffix];return None
         if suffix=="message":
             return {"data":entry["history"],"cursor":{}}
         if suffix=="inbox":
