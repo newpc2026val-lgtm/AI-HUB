@@ -1,0 +1,43 @@
+.chat {display:flex;flex-direction:column;gap:14px;max-width:1050px;height:100%;min-height:480px;padding-block:28px}
+.chat header {margin:0}
+.chat-start {display:grid;justify-items:center;text-align:center;align-content:center;gap:16px;margin:auto;max-width:480px;padding:24px 0;line-height:1.65}
+.chat-tools,.queued {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chat-tools {border-bottom:1px solid var(--border);padding-bottom:14px}
+.chat-tools .primary {margin-left:auto}
+.chat-select,.session-name {background:var(--surface);border:1px solid var(--border-2);border-radius:9px;padding:7px 10px;font-size:13px;max-width:100%;min-width:0}
+.chat-tools select {flex:1;min-width:120px}
+.transcript {flex:1 0 120px;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:0;padding-right:4px;scrollbar-width:thin}
+.bubble {display:grid;gap:4px;max-width:88%;overflow-wrap:anywhere;padding:11px 16px;border-radius:16px;animation:fadeIn .18s var(--ease)}
+.bubble.user {align-self:flex-end;background:var(--accent-soft)}
+.bubble .body {white-space:pre-wrap;line-height:1.65}
+.composer {border-radius:18px;padding:12px;border:1px solid var(--border-2);box-shadow:var(--shadow-2);display:grid;gap:8px;background:var(--surface)}
+.composer:focus-within {border-color:var(--accent-line);box-shadow:var(--focus)}
+.composer textarea {font:inherit;border:0;color:inherit;outline:none;resize:vertical;min-height:45px;max-height:160px;background:transparent;padding:4px 6px}
+.composer select {border:0;background:var(--surface-2);color:var(--text-2)}
+.phase {font-weight:600}
+.permission {display:grid;gap:8px;border-radius:14px;border:1px solid var(--accent-line);padding:14px;background:var(--surface-2)}
+.queued small {overflow-wrap:anywhere;flex:1}
+.chat-warning {color:var(--bad);font-size:13px}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none}}
+@container (max-width:540px){.chat{padding:18px 14px;gap:10px}.chat-tools{gap:4px}.chat-tools select{flex-basis:100%}.bubble{max-width:96%}}
+
+/* Keep engine controls distinct from the conversation and usable at narrow sizes. */
+.chat{max-width:990px;padding:clamp(18px,3.4vw,42px) clamp(16px,4.3vw,50px);gap:12px}
+.chat>header h1{letter-spacing:-.045em}.chat-tools{padding:9px 0 12px;gap:6px}
+.chat-tools select{flex:0 1 245px;max-width:min(100%,290px)}
+.chat-start{border-radius:17px;padding:22px 24px;gap:11px;background:var(--surface);box-shadow:0 0 0 1px var(--border),var(--shadow-1)}
+.chat-start .icon{background:var(--surface-2);color:var(--text-2);width:39px;height:39px;border:1px solid var(--border)}
+.chat-start h2{font-size:20px}.chat-start p{font-size:13px}
+.transcript .chat-start{max-width:100%;background:transparent;box-shadow:none}
+.bubble{background:var(--surface);border:1px solid var(--border);border-radius:14px;line-height:1.55}
+.bubble.user{background:var(--surface-2);border-color:var(--border-2)}.bubble .body{font-size:14px}
+.chat .composer{border-radius:18px;padding:10px 12px;box-shadow:var(--shadow-1);background:var(--surface)}
+.chat .composer .btn{height:30px;font-size:12.5px}
+.session-finder,.discovery-list,.access-summary{min-width:0}
+.session-results,.discovery-list{display:grid;gap:3px;max-height:min(48vh,360px);overflow:auto;scrollbar-width:thin}
+.session-result{display:flex;align-items:center;gap:9px;min-width:0;max-width:100%;width:100%;padding:8px 9px;border-radius:8px;background:transparent;text-align:left;word-break:break-word}
+.session-result:hover,.session-result[aria-selected=true],.session-result:focus-visible{background:var(--hover)}
+.chat-context,.access-summary{font-size:12.5px;line-height:1.5;color:var(--text-2)}
+.chat-search-clear,.chat-engine-switch{border-radius:8px;max-width:100%}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){.chat>header h1{animation:hubLeanIn .38s var(--ease) backwards}.chat-start{animation:hubDock .46s var(--ease) backwards;--from-y:20px}}
+@container(max-width:540px){.chat{padding:18px 13px}.chat-tools select{flex:1 1 120px}.chat-start{padding:16px}.chat .composer .actions{gap:5px}}

@@ -1,0 +1,30 @@
+{
+  "family": "Inter v18",
+  "license": "docs/legal/Inter-OFL.txt",
+  "files": [
+    {
+      "file": "inter-cyr.woff2",
+      "bytes": 18740,
+      "sha256": "62cc01daef72c3ea76a258445368d2f4ab8d05a91f91c53fd12f7c42e3325942",
+      "url": "https://fonts.gstatic.com/s/inter/v18/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2"
+    },
+    {
+      "file": "inter-cyrext.woff2",
+      "bytes": 25888,
+      "sha256": "c2963dc765a0e80acf26996e9eecae2445f33783d53c615dc014a8be72aac170",
+      "url": "https://fonts.gstatic.com/s/inter/v18/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2"
+    },
+    {
+      "file": "inter-lat.woff2",
+      "bytes": 48444,
+      "sha256": "f052ee44c3728dfd23aba8a4567150bc314d23903026fbb6ad089422c2df56af",
+      "url": "https://fonts.gstatic.com/s/inter/v18/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+    },
+    {
+      "file": "inter-latext.woff2",
+      "bytes": 74328,
+      "sha256": "48f540fb71166bf65a0fe187a71fad500c43143d3e2e42038f527e38c786e90f",
+      "url": "https://fonts.gstatic.com/s/inter/v18/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2"
+    }
+  ]
+}

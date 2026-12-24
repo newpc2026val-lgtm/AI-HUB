@@ -1,0 +1,19 @@
+[
+  {
+    "version": "1.0.0",
+    "size": 1007,
+    "sha256": "e39a6c924d736a0e3883663caf4df811f11b8186dc2114cf20e8d6a8b7e56a64"
+  },
+  {
+    "version": "1.1.0",
+    "size": 1024,
+    "sha256": "c03173c6945229ba9a772542cdf67936c3c12c3ec5c4d5b7f9467037b2fc8e4a"
+  },
+  {
+    "id": "hub.model-similarity",
+    "version": "1.0.0",
+    "file": "model-similarity-1.0.0.zip",
+    "size": 935,
+    "sha256": "e7243ea725874dbacd116c3479a19990e72495406fe8807f50b49c9faa74165b"
+  }
+]

@@ -1,0 +1,355 @@
+"use strict";
+const chatHost=(()=>{
+ let page,view,poll,writing=false,reading=false,revision=0,last="",drafts=new Map(),notice="",chosenProvider="",chosenModel="",busyText="",lastPaintSid=null;
+ const uncertain=new Map();let wake=null;
+ const title=()=>t("Чат","Chat");
+ const synthetic=()=>t("Синтетичний режим","Synthetic mode");
+ const message=()=>t("Відповіді створює локальний імітатор. Сесії зникають після закриття вікна. Використовуйте лише тестовий текст.","A local simulator generates replies. Sessions disappear when you close the window. Use test text only.");
+ const phases={
+  stopped:["Зупинений рушій","Engine stopped"],disconnected:["Не підключено","Disconnected"],ready:["Готово","Ready"],reconnecting:["Відновлення з’єднання","Reconnecting"],
+  idle:["Нова сесія","New session"],ack:["Прийнято в чергу","Accepted into queue"],running:["Виконується","Running"],
+  streaming:["Надходить відповідь","Streaming"],permission:["Потрібен дозвіл","Permission needed"],
+  interrupted:["Зупинено","Stopped"],succeeded:["Завершено","Completed"],failed:["Помилка виконання","Execution failed"]
+ };
+ const phase=key=>t(...(phases[key]||phases.disconnected));
+ const controls=(...xs)=>div("actions",...xs);
+ const link=(label,fn)=>btn(label,fn,"btn ghost sm");
+ const select=(label,items,value,change)=>{
+  const field=el("select","chat-select");
+  field.setAttribute("aria-label",label);
+  for(const [id,label] of items)field.append(new Option(label,id,false,id===value));
+  field.onchange=()=>change(field.value);
+  return field;
+ };
+ // Only an acknowledged mutation may clear its own draft. Polls have at most one
+ // in-flight request; a late read must not overwrite a newer user action.
+ const real=()=>view?.engine==="opencode-offline";
+ const can=(name)=>view?.connected===true && (typeof view.capabilities?.[name]==="boolean"?view.capabilities[name]:!real());
+ const arr=v=>Array.isArray(v)?v:[];
+ const mode=()=>real()?t("Локальний OpenCode","Local OpenCode"):synthetic();
+ const workspace=()=>real()?t("Ізольована робоча папка","Isolated workspace"):t("Тестова робоча папка","Test workspace");
+ const serviceName=()=>t("Локальний OpenCode","Local OpenCode");
+ const sectionNames=()=>({providers:t("Провайдери","Providers"),models:t("Моделі","Models"),agents:t("Агенти","Agents"),commands:t("Команди","Commands"),skills:t("Навички","Skills"),mcp:"MCP",tools:t("Інструменти","Tools"),integrations:t("Описи інтеграцій","Integration directory")});
+ const labels=(rows)=>rows.map(o=>[o.id,o.name||o.id]);
+ const norm=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().trim();
+ const matches=(q,...values)=>norm(q).split(/\s+/u).every(term=>values.some(v=>norm(v).includes(term)));
+ const scrollBySession=new Map();
+ function setBusy(text){
+  busyText=text;
+  if(!page?.isConnected)return;
+  page.setAttribute("aria-busy",String(Boolean(text)));
+  const status=page.querySelector(".chat-pending");if(status){status.textContent=text;status.hidden=!text}
+ }
+ function disconnectDialog(){
+  const count=arr(view.sessions).length;
+  openPanel(t("Від’єднати рушій?","Disconnect engine?"),p(real()?t("Ізольований локальний процес буде зупинено.","The isolated local process will stop."):
+   count?t("Тестові сесії та їхні чернетки буде очищено.","Test sessions and their drafts will be cleared."):t("Імітатор буде зупинено.","The simulator will stop.")),
+   controls(link(t("Назад","Back"),()=>dialog.close()),btn(t("Від’єднати","Disconnect"),()=>call("disconnect"),"btn danger")));
+ }
+ async function call(op,args={}){
+  const write=op!=="state";
+  if(writing||(!write&&reading))return false;
+  const ticket=++revision, ownerDialog=dialog.open?dialog.firstChild:null;
+  if(write){
+   writing=true;notice="";
+   setBusy(op==="connect"&&args.engine==="opencode-offline"?t("Перевіряю підпис і запускаю OpenCode…","Verifying the signature and starting OpenCode…"):t("Виконується дія…","Working…"));
+  }else reading=true;
+  try{
+   const r=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},
+    body:JSON.stringify({op,...args}),signal:AbortSignal.timeout(op==="connect"&&args.engine==="opencode-offline"?80000:op==="discover"?30000:5500)});
+   const body=await r.json();
+   if(ticket!==revision)return false;
+   if(!r.ok)throw Error(body.error||"request");
+   if(op==="prompt"&&drafts.get(args.sid)===args.text)drafts.delete(args.sid);
+   if(op==="delete"){drafts.delete(args.sid);uncertain.delete(args.sid);scrollBySession.delete(args.sid)}
+   if(op==="disconnect"){drafts.clear();uncertain.clear();scrollBySession.clear();lastPaintSid=null}
+   view=body;
+   if(write&&dialog.open&&dialog.firstChild===ownerDialog)dialog.close();
+   if(write||last!==JSON.stringify(body))paint();
+   return true;
+  }catch(e){
+   if(ticket!==revision)return false;
+   if(op==="prompt")uncertain.set(args.sid,args.text);
+   notice=op==="prompt"?t("Немає підтвердження. Перевірте історію. Повторного надсилання не було.","No acknowledgment. Check the history. Nothing was resent."):
+    op==="connect"&&args.engine==="opencode-offline"?t("Не вдалося підтвердити запуск OpenCode. Перевірте стан; повторного запуску не було.","OpenCode startup was not confirmed. Check its state; it was not launched again."):
+    t("Дія не вдалася. Перевірте підключення.","Action failed. Check the connection.");
+   if(dialog.open&&dialog.firstChild===ownerDialog)dialog.close();
+   paint();
+   if(write)setTimeout(()=>{if(page?.isConnected)call("state")},180);
+   return false;
+  }finally{if(write){writing=false;setBusy("");if(wake)wake(90)}else reading=false}
+ }
+ const connect=()=>call("connect",{engine:"synthetic"});
+ const connectReal=()=>call("connect",{engine:"opencode-offline"});
+ function settingsPanel(){
+  if(!view)return;
+  const on=view.status!=="disconnected", version=t("Версія контракту","Contract version");
+  openPanel(t("Підключення","Connection"),div("tag"+(view.connected?" live":""),on?mode():phase("disconnected")),
+   p(on?workspace()+" · "+phase(view.status):t("Оберіть, у якому режимі працювати.","Choose how to work.")),
+   p(version+" · "+view.contract+" / API "+view.api),
+   p(real()?t("Список можливостей надходить із локального рушія. Провайдери не викликаються.","Capabilities are reported by the local engine. Providers are not called."):t("Справжній рушій вимкнено в режимі імітатора. Повідомлення не надсилаються провайдерам.","The real engine is off in simulator mode. No messages are sent to providers.")),
+   !on?controls(btn(serviceName(),()=>{dialog.close();connectReal()},"btn primary"),link(t("Підключити імітатор","Connect simulator"),()=>{dialog.close();connect()})):
+    controls(link(t("Межі доступу","Access and workspace"),accessPanel),can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null,link(t("Від’єднати","Disconnect"),disconnectDialog)));
+ }
+ function searchable(title,placeholder,getRows,renderRow,empty,tabs=null,describeCount=null){
+  const input=el("input","session-name session-finder");input.type="search";input.placeholder=placeholder;input.maxLength=160;
+  input.setAttribute("aria-label",placeholder);
+  const results=div("stack session-results"),count=el("small","");count.setAttribute("role","status");
+  let limit=40;
+  const fill=()=>{
+   const rows=getRows(input.value);
+   results.replaceChildren();count.textContent=describeCount?describeCount(input.value,rows):t("Знайдено: ","Matches: ")+rows.length;
+   for(const item of rows.slice(0,limit))results.append(renderRow(item));
+   if(!rows.length)results.append(p(typeof empty==="function"?empty(input.value):empty));
+   if(rows.length>limit)results.append(link(t("Показати ще","Show more"),()=>{limit+=40;fill()}));
+  };
+  input.oninput=()=>{limit=40;fill()};
+  input.onkeydown=e=>{
+   if((e.key==="Enter"||e.key==="ArrowDown")&&!e.isComposing){
+    const first=results.querySelector("summary,button.session-result:not(:disabled)");if(!first)return;
+    e.preventDefault();if(e.key==="Enter")first.click();else first.focus();
+   }
+  };
+  const tabbar=tabs?tabs(()=>{limit=40;fill()}):null;
+  openPanel(title,tabbar,input,count,results);fill();input.focus({preventScroll:true});
+ }
+ function sessionFinder(){
+  searchable(t("Пошук сесій","Find a session"),t("Назва сесії або модель…","Session name or model…"),
+   q=>arr(view.sessions).filter(s=>matches(q,s.title,s.model?.id,s.model?.providerID)),
+   s=>{const selected=s.id===view.current?.id;
+    const row=btn(div("stack",el("strong","",s.title),el("small","",s.model?.id||phase(s.status))),()=>{
+     if(selected)dialog.close();else call("select",{sid:s.id});
+    },"btn ghost session-result");
+    if(selected)row.setAttribute("aria-current","true");return row;
+   },t("Сесію не знайдено. Спробуйте іншу назву.","No sessions found. Try another name."));
+ }
+ // Treat an inaccessible section, unsupported endpoint and a genuinely empty
+ // list as three different states. Catalog entries are descriptions, not grants.
+ function catalogState(key){
+  if(Object.hasOwn(view?.discovery?.errors||{},key))return "error";
+  if(!Array.isArray(view?.catalog?.[key]))return "unavailable";
+  return "reported";
+ }
+ function catalogHelp(key){
+  const notes={
+   all:t("Каталог поточного профілю. Перегляд запису нічого не запускає.","This profile’s catalog. Opening an entry does not run it."),
+   providers:t("Провайдери цього профілю. Опис не підтверджує квоту або вхід.","Providers in this profile. A listing does not verify sign-in or quota."),
+   models:t("Моделі, про які повідомив рушій. Доступ до генерації перевіряється окремо.","Models reported by the engine. Listing a model does not confirm inference access."),
+   agents:t("Режим кожного агента показано так, як його повернув рушій. Це не запущені процеси.","Agent modes are reported by the engine. These are definitions, not running processes."),
+   commands:t("Описи команд. Натискання відкриває деталі, але не виконує команду.","Command definitions. Open a row for details; no command runs."),
+   skills:t("Імена й описи навичок без завантаження їхніх інструкцій.","Skill names and descriptions. Their instructions are not loaded."),
+   mcp:t("Лише сервери, які назвав поточний профіль; фонових підключень немає.","Only servers reported by this profile. Browsing does not open connections."),
+   integrations:t("Довідник можливих інтеграцій. Це не кількість підключених акаунтів.","A directory of possible integrations, not a count of connected accounts."),
+   tools:t("Окремого списку інструментів цей API не надає. Hub не запускає інструменти для перевірки.","This API does not provide a separate tool list. Hub does not run tools to check.")
+  };
+  return notes[key]||notes.all;
+ }
+ function sectionCount(key){
+  if(catalogState(key)!=="reported")return "—";
+  return String(view.catalog[key].length);
+ }
+ function listRows(key){
+  const keys=key==="all"?Object.keys(sectionNames()):[key];
+  return keys.flatMap(k=>catalogState(k)==="reported"?view.catalog[k].map(o=>({key:k,row:typeof o==="string"?{name:o}:o})):[]);
+ }
+ function catalogDetail(kind,o){
+  const name=o.name||o.id||o.title||t("Без назви","Untitled");
+  const record=el("details","discovery-record");
+  const summary=el("summary","session-result discovery-row",el("strong","",name));
+  const groups=sectionNames();
+  const compact=[groups[kind],o.providerID,kind==="agents"?o.mode:null].filter(Boolean).join(" · ");
+  if(compact)summary.append(el("small","",compact));
+  const facts=div("stack access-summary");
+  const detail=(label,value)=>{
+   if(typeof value==="string"&&value.length)facts.append(div("row wrap",el("small","",label),el("span","",value)));
+  };
+  detail("ID",o.id);if(o.modelID!==o.id)detail(t("ID моделі","Model ID"),o.modelID);
+  detail(t("Провайдер","Provider"),o.providerID);detail(t("Режим","Mode"),o.mode);
+  detail(t("Стан","Status"),o.status);detail(t("Активація","Activation"),o.activation);
+  if(typeof o.enabled==="boolean")detail(t("У каталозі","Catalog flag"),o.enabled?t("Увімкнено","Enabled"):t("Вимкнено","Disabled"));
+  if(o.hidden===true)detail(t("Видимість","Visibility"),t("Прихований агент","Hidden agent"));
+  if(o.title&&o.title!==name)detail(t("Назва","Title"),o.title);
+  if(o.description)facts.append(p(o.description));
+  if(!facts.childNodes.length)facts.append(p(t("Рушій надав лише назву.","Only a name was reported by the engine.")));
+  record.append(summary,facts);
+  return record;
+ }
+ function discoveryDialog(first="all"){
+  const groups={all:t("Усі розділи","All sections"),...sectionNames()};let key=Object.hasOwn(groups,first)?first:"all";
+  // API data is normalized to text by the native bridge. Never display or
+  // run commands, configs, credentials, headers, file paths or prompt bodies.
+  const coll=new Intl.Collator(lang,{numeric:true,sensitivity:"base"});
+  const index=listRows("all").map(({key,row})=>({key,row,search:norm([groups[key],row.name,row.id,row.title,row.providerID,row.description,row.mode].filter(Boolean).join(" "))}));
+  index.sort((a,b)=>coll.compare(a.row.name||a.row.id||"",b.row.name||b.row.id||""));
+  const unavailable=()=>key==="all"?false:catalogState(key)!=="reported";
+  const guidance=el("small","catalog-guidance");
+  function help(){
+   const state=key==="all"?"reported":catalogState(key);
+   guidance.textContent=state==="error"?t("Рушій не повернув цей розділ. Це не означає, що він порожній.","The section could not be read. It is not known to be empty."):
+    state==="unavailable"&&key!=="tools"?t("Рушій не надав списку для цього розділу.","This engine did not provide a list for this section."):catalogHelp(key);
+  }
+  searchable(t("Каталог рушія","Engine catalog"),t("Назва, ID або опис…","Name, ID or description…"),
+   q=>{const words=norm(q).split(/\s+/u).filter(Boolean);return index.filter(x=>(key==="all"||key===x.key)&&words.every(w=>x.search.includes(w)))},
+   x=>catalogDetail(x.key,x.row),
+   q=>unavailable()?t("Список недоступний.","List unavailable."):q?t("Немає записів за цим запитом.","No matching entries."):
+    t("Немає записів у поточному профілі.","No entries in this profile."),
+   update=>{const opts=Object.entries(groups).map(([id,name])=>[id,id==="all"?name:name+" · "+sectionCount(id)]);
+    const sections=select(t("Розділ каталогу","Catalog section"),opts,key,id=>{key=id;help();update()});
+    help();return div("stack",el("label","stack",t("Перегляд без виконання","Browse without executing"),sections),guidance);
+   },(q,rows)=>unavailable()?t("Кількість невідома","Count unavailable"):t("Знайдено: ","Matches: ")+rows.length);
+ }
+ function accessPanel(){
+  const d=view.discovery||{},realMode=real(),on=view.connected===true;
+  const row=(label,value)=>div("row between",el("small","",label),el("strong","",value));
+  const yes=t("Доступно","Available"),no=t("Вимкнено","Off");
+  openPanel(t("Межі доступу","Access and workspace"),
+   div("stack access-summary",
+    row(t("Рушій","Engine"),mode()),row(t("Робоча папка","Workspace"),workspace()),row(t("Стан","State"),phase(view.status)),
+    row(t("Перегляд каталогу","Browse catalog"),on&&can("discover")?yes:no),
+    row(t("Нові сесії","New sessions"),can("canCreate")?yes:no),
+    row(t("Повідомлення","Prompts"),can("canPrompt")?t("Лише імітатор","Simulator only"):no)),
+   p(realMode?t("Цей ізольований профіль не використовує особисті ключі або підключення. Перегляд опису інтеграції не активує її.","This isolated profile does not use personal keys or connections. Opening an integration description does not activate it."):message()),
+   typeof d.sessionCount==="number"?p(t("Сесії профілю: ","Sessions in this profile: ")+d.sessionCount):null,
+   controls(link(t("Назад","Back"),settingsPanel),can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null));
+ }
+ function sessionDialog(edit=false){
+  const current=view.current;
+  if(edit&&!can("canManageSessions")||!edit&&!can("canCreate"))return;
+  const name=el("input","session-name");name.maxLength=80;
+  name.value=edit?current.title:t("Сесія ","Session ")+(arr(view.sessions).length+1);
+  name.setAttribute("aria-label",t("Назва сесії","Session name"));
+  const providers=arr(view.catalog?.providers).filter(p=>p.activation!=="disabled");
+  const models=arr(view.catalog?.models).filter(m=>m.enabled&&providers.some(p=>p.id===m.providerID));
+  const allowed=providers.filter(p=>models.some(m=>m.providerID===p.id));
+  const provider=select(t("Провайдер","Provider"),labels(allowed),chosenProvider,id=>{chosenProvider=id;chosenModel="";fill()});
+  const model=select(t("Модель","Model"),[],chosenModel,id=>{chosenModel=id});
+  const available=()=>models.filter(m=>m.providerID===provider.value);
+  const submit=()=>{
+   if(!name.value.trim()){name.focus();return}
+   if(edit)return call("rename",{sid:current.id,title:name.value});
+   const found=available().find(m=>m.id===model.value);
+   if(found)return call("create",{title:name.value,model:{id:found.id,providerID:found.providerID}});
+  };
+  const save=btn(edit?t("Зберегти","Save"):t("Створити","Create"),submit,"btn primary");
+  const fill=()=>{model.replaceChildren();for(const m of available())model.append(new Option(m.name||m.id,m.id,false,m.id===chosenModel));save.disabled=!edit&&!available().length};
+  fill();name.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)submit()};
+  openPanel(edit?t("Перейменувати","Rename"):t("Нова сесія","New session"),
+   el("label","stack",t("Назва","Name"),name),edit?null:el("label","stack",t("Провайдер","Provider"),provider),
+   edit?null:el("label","stack",t("Модель","Model"),model),!edit&&!models.length?p(t("Немає доступних моделей.","No available models.")):null,save);
+  name.select();
+ }
+ function showDiscovery(){
+  const d=view.discovery||{},groups=sectionNames(),err=Object.keys(d.errors||{}).filter(s=>Object.hasOwn(groups,s));
+  const browse=k=>link(groups[k]+" · "+sectionCount(k),()=>discoveryDialog(k));
+  page.append(div("chat-start engine-workbench",div("icon",icon("modules",24)),el("h2","",t("Можливості локального рушія","Local engine capabilities")),
+   p(t("Ізольований профіль · без викликів моделей та інструментів.","Isolated profile · no model or tool calls.")),
+   div("actions discovery-list",...["providers","models","agents","commands","skills","mcp","integrations"].map(browse)),
+   el("small","",!view.connected?t("Рушій зупинено. Показано останні отримані дані.","Engine stopped. Showing the last received snapshot."):
+    d.state==="partial"?t("Отримано не всі розділи: ","Some sections could not be read: ")+err.map(k=>groups[k]).join(", "):
+    d.state==="not-configured"?t("Налаштованих провайдерів для генерації в цьому профілі немає.","No generation provider is configured in this profile."):
+    t("Генерацію та виконання інструментів у цьому режимі вимкнено.","Generation and tool execution are disabled in this mode.")),
+   controls(link(t("Увесь каталог","Full catalog"),()=>discoveryDialog()),link(t("Межі доступу","Access and workspace"),accessPanel),
+    can("discover")?btn(t("Оновити каталог","Refresh catalog"),()=>call("discover"),"btn sm"):null)));
+ }
+ function paint(){
+  if(!page?.isConnected)return;
+  const previous=page.querySelector("textarea"),focused=previous && document.activeElement===previous;
+  const scroll=page.querySelector(".transcript");
+  const offset=scroll && scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop>20?scroll.scrollTop:null;
+  const caret=focused?[previous.selectionStart,previous.selectionEnd]:null;
+  if(scroll&&lastPaintSid)scrollBySession.set(lastPaintSid,offset);
+  const sameSession=lastPaintSid===view?.current?.id;
+  lastPaintSid=view?.current?.id??null;
+  last=JSON.stringify(view);
+  page.replaceChildren(el("header","",el("h1","",title()),btn(t("Підключення","Connection"),settingsPanel,"btn sm")));
+  const live=el("small","chat-pending",busyText);live.hidden=!busyText;live.setAttribute("role","status");live.setAttribute("aria-live","polite");page.append(live);
+  if(notice){const alert=div("chat-warning",notice);alert.setAttribute("role","alert");page.append(alert)}
+  if(!view){page.append(notice?btn(t("Повторити","Retry"),()=>call("state")):p(t("Завантаження стану…","Loading workspace state…")));return}
+  const current=view.current, offline=view.status==="disconnected";
+  if(offline){
+   page.append(div("chat-start",div("icon",icon("chat",24)),el("h2","",t("З чого почнемо?","Where shall we start?")),
+    p(t("Перегляньте можливості встановленого OpenCode або відкрийте чат із локальним імітатором.","Browse your installed OpenCode engine or try the chat with a local simulator.")),
+    controls(btn(serviceName(),connectReal,"btn primary"),btn(t("Підключити імітатор","Connect simulator"),connect,"btn")),
+    el("small","",t("Жоден із цих режимів не витрачає кредити провайдера.","Neither mode uses provider credits."))));return;
+  }
+  page.append(div("row between wrap chat-context",div("tag"+(view.connected?" live":""),mode()+" · OpenCode "+view.contract),
+   el("small","",workspace()+" · "+phase(view.status)+(view.reconnects?" · "+t("Відновлено","Reconnected")+" ×"+view.reconnects:""))));
+  if(real()){showDiscovery();return}
+  const tools=div("chat-tools");
+  if(current){
+   tools.append(select(t("Сесії","Sessions"),arr(view.sessions).map(s=>[s.id,s.title]),current.id,id=>call("select",{sid:id})),
+    link(t("Знайти сесію","Find session"),sessionFinder));
+   if(can("canManageSessions")){
+    const del=link(t("Видалити","Delete"),()=>openPanel(t("Видалити тестову сесію?","Delete test session?"),p(current.title),
+     btn(t("Видалити сесію","Delete session"),()=>call("delete",{sid:current.id}),"btn danger")));
+    del.disabled=Boolean(current.active||arr(current.queue).length);
+    if(del.disabled)del.title=t("Завершіть поточну відповідь і чергу.","Finish the current reply and queue first.");
+    tools.append(link(t("Перейменувати","Rename"),()=>sessionDialog(true)),del);
+   }
+  }
+  const add=btn(t("Нова сесія","New session"),()=>sessionDialog(),"btn primary sm");add.disabled=!can("canCreate");
+  tools.append(add);page.append(tools);
+  if(!current){page.append(div("chat-start",el("h2","",t("Створіть тестову сесію","Create a test session")),p(message())));return}
+  const sid=current.id;
+  const row=div("row between wrap",el("small","",current.model.providerID+" / "+current.model.id),el("small","phase",phase(current.status)));
+  row.setAttribute("role","status");page.append(row);
+  const transcript=div("transcript");
+  if(!current.messages.length)transcript.append(div("chat-start",p(t("Введіть приклад або оберіть тестовий сценарій.","Send a sample or choose a test scenario."))));
+  for(const m of current.messages){
+   transcript.append(div("bubble "+m.type,el("small","",m.type==="user"?t("Ви","You"):t("Імітатор","Simulator")),div("body",m.text)));
+  }
+  page.append(transcript);
+  if(current.queue.length){page.append(el("small","",t("У черзі: ","Queued: ")+current.queue.length+" / 8"))}
+  for(const item of current.queue)page.append(div("row between queued",el("small","",t("У черзі · ","Queued · ")+item.text),
+   link(t("Скасувати в черзі","Cancel queued"),()=>call("cancel",{sid,mid:item.id}))));
+  for(const req of current.pending){
+   const decide=decision=>call("reply",{decision,sid,rid:req.id});
+   page.append(div("permission",el("h3","",t("Тестовий запит дозволу","Simulated permission request")),
+    div("access-summary",el("strong","",req.action),p(arr(req.resources).join(", "))),p(t("Дозвіл стосується лише цього запиту. Імітатор не відкриває файли.","This decision applies only to this request. The simulator does not open files.")),
+    controls(btn(t("Відхилити","Reject"),()=>decide("reject")),btn(t("Дозволити раз","Allow once"),()=>decide("once")))));
+  }
+  const box=el("textarea","");box.maxLength=1600;box.rows=2;
+  box.placeholder=t("Тестове повідомлення…","Test message…");
+  box.setAttribute("aria-label",box.placeholder);
+  box.value=drafts.get(sid)??(globalThis.hubHome?.takeDraft?.()??"");
+  const canSend=()=>can("canPrompt")&&view.current?.id===sid&&current.queue.length<8&&box.value.trim()&&uncertain.get(sid)!==box.value;
+  const count=el("small","chat-count");
+  const unlock=link(t("Я перевірив історію · розблокувати повтор","I checked the history · unlock resend"),()=>{
+   uncertain.delete(sid);notice="";paint();
+  });
+  const blocked=uncertain.get(sid)===box.value;
+  if(blocked)page.append(unlock);
+  const send=async()=>{
+   if(writing||!canSend())return;
+   const text=box.value;
+   if(await call("prompt",{sid,text}))page.querySelector("textarea")?.focus();
+  };
+  const button=btn(current.active?t("У чергу","Queue"):t("Надіслати","Send"),send,"btn primary");
+  box.oninput=()=>{drafts.set(sid,box.value);button.disabled=!canSend();count.textContent=box.value.length+" / 1600";unlock.hidden=uncertain.get(sid)!==box.value};
+  box.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+  box.oninput();
+  const presets=select(t("Сценарій","Scenario"),[["",t("Тестові сценарії","Test scenarios")],
+    ["/permission",t("Дозвіл","Permission")],["/slow",t("Очікування","Wait")],["/reconnect",t("Обрив SSE","SSE disconnect")],
+    ["/fail",t("Помилка","Error")],["/timeout",t("Втрата ACK","Lost ACK")]],"",value=>{if(value){box.value=value;box.oninput();box.focus()}presets.value=""});
+  page.append(div("composer",box,div("row between wrap",presets,controls(count,current.active?
+    btn(t("Зупинити","Stop"),()=>call("interrupt",{sid}),"btn danger"):null,button))));
+  const saved=scrollBySession.get(sid);
+  transcript.scrollTop=saved==null?transcript.scrollHeight:saved;
+  if(focused&&sameSession){box.focus({preventScroll:true});box.setSelectionRange(...caret)}
+ }
+ return {
+  mount(section){
+   clearTimeout(poll);page=section;page.className="chat";last="";paint();
+   call("state");
+   // Back off while idle and stop polling entirely once we leave the page.
+   const tick=async()=>{
+    if(page!==section||!section.isConnected)return;
+    if(!document.hidden&&!writing&&(!view||view.status!=="disconnected"))await call("state");
+    if(page===section&&section.isConnected)poll=setTimeout(tick,
+      document.hidden?2000:view?.current?.active?160:view?.status==="reconnecting"?350:1000);
+   };
+   wake=(delay)=>{if(page===section&&section.isConnected){clearTimeout(poll);poll=setTimeout(tick,delay)}};
+   wake(400);
+  }
+ };
+})();

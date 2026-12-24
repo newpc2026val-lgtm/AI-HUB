@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hub Module API 1.0",
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uk",
+        "en"
+      ],
+      "properties": {
+        "uk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "id",
+    "version",
+    "hubApi",
+    "name",
+    "summary",
+    "permissions",
+    "contributes",
+    "view",
+    "command"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 52,
+      "pattern": "^[a-z][a-z0-9-]{0,22}\\.[a-z][a-z0-9-]{0,22}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,3})\\.(0|[1-9][0-9]{0,3})\\.(0|[1-9][0-9]{0,3})$"
+    },
+    "hubApi": {
+      "const": "1.0"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "summary": {
+      "$ref": "#/$defs/text"
+    },
+    "permissions": {
+      "const": [
+        "module.storage"
+      ]
+    },
+    "contributes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "sidebar.items@1",
+          "navigation.routes@1",
+          "home.cards@1",
+          "commands.palette@1"
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "sidebar.items@1"
+          }
+        },
+        {
+          "contains": {
+            "const": "navigation.routes@1"
+          }
+        }
+      ]
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "label",
+        "icon"
+      ],
+      "properties": {
+        "type": {
+          "const": "counter"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "icon": {
+          "enum": [
+            "activity",
+            "check",
+            "star"
+          ]
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "step"
+      ],
+      "properties": {
+        "id": {
+          "const": "increment"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "attachTo": {
+      "const": "demo.pulse"
+    }
+  }
+}
