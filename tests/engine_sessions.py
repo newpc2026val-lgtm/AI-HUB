@@ -1,7 +1,7 @@
 """Bounded session views; signed offline cases never send any prompt or start a tool."""
 from pathlib import Path
 import json,sys,tempfile,threading,time,unittest
-ROOT=Path(__file__).resolve().parents[1];sys.path.append(str(ROOT))
+ROOT=Path(__file__).resolve().parents[1];sys.path.append(str(ROOT));sys.path.append(str(ROOT/"tests"))
 from core.chat import Bridge
 from core.opencode import EngineError,SignedOfflineRuntime,relative_label
 SIGNED="--signed" in sys.argv
@@ -57,6 +57,22 @@ class Views(unittest.TestCase):
         ui=self.req("state")["current"]["pending"][0]
         self.assertEqual(ui["resources"],[]);self.assertFalse(ui["canAllowOnce"]);self.assertNotIn("DO-NOT-SHOW",json.dumps(ui))
         with self.assertRaisesRegex(EngineError,"tools-disabled"):self.req("reply",sid=self.sid,rid="fake",decision="once")
+
+    def test_older_pages_stay_local_to_granted_workspace(self):
+        from engine_workflows import MockRuntime
+        work=self.root/"Second";work.mkdir();b=Bridge(self.root,_picker=lambda:work,_runtime_factory=MockRuntime)
+        self.addCleanup(b.close);ws=b.request({"op":"chooseWorkspace"})["workspace"]
+        b.request(dict(op="connect",engine="opencode-workspace",workspaceId=ws["id"],confirm=True))
+        for i in range(22):b.client.create("old "+str(i),MODEL,"fixture-build",True)
+        outside=b.client.create("must not list",MODEL,"fixture-build",True)
+        b.backend.fixture.data[outside["id"]]["info"]["location"]={"directory":str(self.root)}
+        d=b.request({"op":"discover"});self.assertTrue(d["sessionPage"]["hasMore"]);self.assertEqual(len(d["sessions"]),19)
+        self.assertNotIn("must not list",str(d["sessions"]))
+        with self.assertRaisesRegex(EngineError,"session-page"):
+            b.request(dict(op="loadMoreSessions",workspaceId=ws["id"],cursor="do-not-accept-frontend-cursor"))
+        d=b.request(dict(op="loadMoreSessions",workspaceId=ws["id"]))
+        self.assertFalse(d["sessionPage"]["hasMore"]);self.assertEqual(len(d["sessions"]),22)
+        self.assertEqual(len(b.request({"op":"discover"})["sessions"]),22)
 
     @unittest.skipUnless(SIGNED,"explicit genuine offline engine CRUD test")
     def test_genuine_no_inference_session(self):

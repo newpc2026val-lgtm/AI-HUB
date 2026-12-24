@@ -1,7 +1,7 @@
 /* Home uses the host's real module and engine snapshots. It never connects a provider or sends a prompt. */
 "use strict";
 globalThis.hubHome = (() => {
-  let draft="",handoff="",initialized=false,version=0,settled=0,restoreJob=null,ready=false,initialOK=false,
+  let draft="",handoff="",awaitingAck=null,initialized=false,version=0,settled=0,restoreJob=null,ready=false,initialOK=false,
     saveTimer=0,saving=false,saveState="";
   const draftApi=async (op,text,keepalive=false)=>{
     const data=op==="readHomeDraft"?{op}:{op,text};
@@ -19,7 +19,7 @@ globalThis.hubHome = (() => {
       const r=await draftApi("readHomeDraft");if(typeof r.text!=="string"||r.text.length>1600)throw Error();
       initialOK=true;
       if(!version&&before===version){draft=r.text;const box=document.querySelector(".hub-prompt-input");
-       if(box){box.value=draft;const send=document.querySelector(".hub-send");if(send)send.disabled=!draft.trim()}}
+       if(box){box.value=draft;box.dispatchEvent(new Event("hub-draft-restored"));const send=document.querySelector(".hub-send");if(send)send.disabled=!draft.trim()}}
      }catch{initialOK=false}
      finally{ready=true;if(version>settled)void flushDraft()}
     })();return restoreJob;
@@ -59,6 +59,33 @@ globalThis.hubHome = (() => {
     add(b,ico?glyph(ico):null,node("span","",label),arrow?glyph("chev",13):null);b.onclick=fn;return b;
   }
   const open=id=>{location.hash=id};
+  let cachedOverview=null,overviewAt=0,sideCollapsed=false,sidebarSeq=0;
+  const overview=()=>{
+    if(cachedOverview&&performance.now()-overviewAt<650)return cachedOverview;
+    overviewAt=performance.now();
+    const promise=fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:'{"op":"overview"}',signal:AbortSignal.timeout(3500)})
+     .then(r=>{if(!r.ok)throw Error();return r.json()});cachedOverview=promise;return promise;
+  };
+  async function selectLocalSession(row,onFail){
+    try{const r=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify({op:"select",sid:row.id}),signal:AbortSignal.timeout(4000)});
+      if(!r.ok)throw Error();cachedOverview=null;open("chat");
+    }catch{onFail()}
+  }
+  function sidebar(){
+    const wrap=document.getElementById("side-workspace");if(!wrap)return;
+    const uid=++sidebarSeq,head=node("div","side-work-head"),label=txt("Робочий простір","Workspace"),
+     toggle=button("side-work-toggle",label,()=>{sideCollapsed=!sideCollapsed;sidebar()},"chev"),jump=node("button","side-work-open");
+    jump.type="button";jump.title=txt("Відкрити чат","Open chat");jump.setAttribute("aria-label",jump.title);jump.append(glyph("chat",15));jump.onclick=()=>open("chat");
+    toggle.setAttribute("aria-expanded",String(!sideCollapsed));toggle.setAttribute("aria-controls","sidebar-sessions");head.append(toggle,jump);
+    const list=node("div","side-sessions");list.id="sidebar-sessions";list.hidden=sideCollapsed;
+    wrap.replaceChildren(head,list);if(sideCollapsed)return;
+    overview().then(v=>{if(uid!==sidebarSeq||sideCollapsed)return;
+      const rows=Array.isArray(v.sessions)?v.sessions.slice(-4).reverse():[];
+      if(!rows.length){list.append(node("small","side-empty",txt("Ще немає чатів","No chats yet")));return}
+      for(const row of rows){const title=String(row.title||txt("Без назви","Untitled"));
+        list.append(button("side-session",title,()=>void selectLocalSession(row,()=>{list.replaceChildren(node("small","side-empty",txt("Не вдалося відкрити чат.","Chat could not be opened.")))}),"chat"))}
+    }).catch(()=>{if(uid===sidebarSeq&&!sideCollapsed)list.append(node("small","side-empty",txt("Історія недоступна","History unavailable")))});
+  }
   const sectionHeading=(label)=>node("h2","home-section-label",label);
   const pill=(text)=>node("span","home-meta-pill",text);
   function availability(section,state,sim){
@@ -73,7 +100,7 @@ globalThis.hubHome = (() => {
   function mount(s,state){
     const sim=state.items.some(m=>m.enabled && m.view?.type==="model-similarity");
     s.classList.add("home-page");const top=s.querySelector("header");top?.remove();
-    const hour=new Date().getHours(),g=hour<6?txt("Доброї ночі","Good evening"):hour<12?txt("Доброго ранку","Good morning"):hour<18?txt("Добрий день","Good afternoon"):txt("Доброго вечора","Good evening");
+    const hour=new Date().getHours(),g=hour<6?txt("Доброї ночі","Good night"):hour<12?txt("Доброго ранку","Good morning"):hour<18?txt("Добрий день","Good afternoon"):txt("Доброго вечора","Good evening");
     const hero=node("div","hub-hero"),title=node("h1","",g+txt(", із чого почнемо?",", where shall we start?"));
     const subtitle=node("p","hub-hero-sub",txt("Опишіть задачу або продовжте роботу в чаті.","Describe a task or pick up where you left off."));
     add(hero,title,subtitle);
@@ -83,12 +110,23 @@ globalThis.hubHome = (() => {
     const bar=node("div","hub-prompt-bar"),hint=node("span","hub-draft-hint",txt("Чернетка","Draft"));
     const choice=button("hub-engine-pill","OpenCode",()=>open("chat"),"chat");
     const label=txt("Продовжити в чаті","Continue in chat"),send=node("button","hub-send");send.type="button";send.title=label;send.setAttribute("aria-label",label);send.append(glyph("arrow",18));
-    const sync=()=>{edited(box.value);send.disabled=!box.value.trim()};
+    const grow=()=>{box.style.height="auto";box.style.height=Math.min(150,Math.max(56,box.scrollHeight))+"px"};
+    box.addEventListener("hub-draft-restored",grow);
+    const sync=()=>{edited(box.value);send.disabled=!box.value.trim();grow()};
     const transfer=()=>{if(!box.value.trim())return;handoff=box.value;edited(box.value);void flushDraft();open("chat")};
     box.addEventListener("input",sync);box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();transfer()}});send.onclick=transfer;send.disabled=!box.value.trim();box.addEventListener("blur",()=>void flushDraft());
     add(bar,hint,choice,send);add(prompt,box,bar);
-    const strip=node("div","hub-prompt-strip");strip.append(button("hub-strip-btn",txt("Модулі","Modules"),()=>open("modules"),"modules"));
-    if(sim)strip.append(button("hub-strip-btn",txt("Тест схожості моделі","Model similarity test"),()=>open("models"),"models"));
+    const strip=node("div","hub-prompt-strip"),folder=button("hub-strip-btn",txt("Робоча папка","Workspace folder"),()=>{if(typeof chatHost!=="undefined"&&typeof chatHost.openWorkspace==="function")chatHost.openWorkspace();else open("chat")},"book",true);
+    folder.title=txt("Відкрити налаштування робочої папки в чаті","Open workspace settings in Chat");
+    const opts=node("details","home-options"),optTitle=node("summary","hub-strip-btn"), menu=node("div","home-option-menu");
+    optTitle.append(glyph("layers",15),node("span","",txt("Опції","Options")),glyph("chev",12));opts.append(optTitle,menu);
+    const similarityOption=button("home-option-item",txt("Тест схожості моделі","Model similarity test"),()=>{
+      opts.open=false;if(sim)open("models");else if(globalThis.hubModuleUI?.details)globalThis.hubModuleUI.details("hub.model-similarity");else open("modules");
+    },"models");
+    if(!sim)similarityOption.title=txt("Відкрити картку необов’язкового модуля","Open this optional module in the catalog");menu.append(similarityOption);
+    const exit=e=>{if(e.key==="Escape"&&opts.open){e.preventDefault();e.stopPropagation();opts.open=false;optTitle.focus()}};opts.addEventListener("keydown",exit);
+    opts.addEventListener("focusout",()=>queueMicrotask(()=>{if(opts.open&&!opts.contains(document.activeElement))opts.open=false}));
+    strip.append(folder,opts);
     add(composer,prompt,strip);
     const below=node("div","hub-home-panels"),history=node("article","home-history hub-panel"),head=sectionHeading(txt("Останні чати","Recent chats"));
     const list=node("div","home-history-list");list.setAttribute("aria-live","polite");
@@ -96,19 +134,18 @@ globalThis.hubHome = (() => {
     empty();add(history,head,list);add(below,history,availability(s,state,sim));
     add(s,hero,composer,below);status();void restore();
     // Read-only local state, not a provider or model call. Never copy message bodies into Home.
-    fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:'{"op":"overview"}',signal:AbortSignal.timeout(3000)})
-      .then(async r=>{if(!r.ok)throw Error();return r.json()}).then(view=>{
+    overview().then(view=>{
         if(!s.isConnected||!Array.isArray(view.sessions)||!view.sessions.length)return;
-        list.replaceChildren(...view.sessions.slice(-3).reverse().map(row=>button("home-session-row",String(row.title||txt("Без назви","Untitled")),async()=>{
-          try {const r=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},body:JSON.stringify({op:"select",sid:row.id}),signal:AbortSignal.timeout(3000)});if(r.ok)open("chat");else throw Error()}catch{if(s.isConnected)list.replaceChildren(node("p","home-read-error",txt("Не вдалося відкрити сесію. Перейдіть у чат.","Session could not be opened. Go to Chat.")))}
-        },"chat",true)));
+        list.replaceChildren(...view.sessions.slice(-3).reverse().map(row=>button("home-session-row",String(row.title||txt("Без назви","Untitled")),()=>void selectLocalSession(row,()=>{if(s.isConnected)list.replaceChildren(node("p","home-read-error",txt("Не вдалося відкрити сесію. Перейдіть у чат.","Session could not be opened. Go to Chat.")))}),"chat",true)));
       }).catch(()=>{if(s.isConnected)list.replaceChildren(node("p","home-read-error",txt("Історія зараз недоступна.","History is unavailable.")))});
+    requestAnimationFrame(()=>{if(s.isConnected)grow()});
   }
   // Single canvas. Only dirty grid cells are redrawn on pointer activity; no idle animation.
   function setup(){
     if(initialized)return;initialized=true;
     const canvas=document.getElementById("hub-field");if(!canvas)return;
     const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
+    document.addEventListener("pointerdown",e=>{for(const menu of document.querySelectorAll(".home-options[open]"))if(!menu.contains(e.target))menu.open=false},{capture:true,passive:true});
     const motion=matchMedia("(prefers-reduced-motion: reduce)"),contrast=matchMedia("(forced-colors: active)");
     let w=0,h=0,dpr=1,col="",raf=0,p=null,last=null,all=false,gx=0,gy=0,bounds;
     const step=24,radius=80;
@@ -175,5 +212,11 @@ globalThis.hubHome = (() => {
     motion.addEventListener("change",size);contrast.addEventListener("change",size);size();
   }
   document.addEventListener("DOMContentLoaded",setup,{once:true});
-  return {mount,takeDraft(){const x=handoff;if(x){handoff="";if(draft===x){edited("");void flushDraft()}}return x}};
+  return {mount,sidebar,
+    takeDraft(){const x=handoff;if(x){handoff="";awaitingAck={text:x,version}}return x},
+    ackDraft(text){const a=awaitingAck;if(!a||a.text!==text||draft!==text||a.version!==version)return false;
+      awaitingAck=null;edited("");const box=document.querySelector(".hub-prompt-input");if(box&&box.value===text){box.value="";box.dispatchEvent(new Event("hub-draft-restored"));const send=document.querySelector(".hub-send");if(send)send.disabled=true}
+      void flushDraft();return true;
+    }
+  };
 })();

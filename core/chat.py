@@ -17,9 +17,10 @@ def short(value,limit):
 
 
 class Bridge:
-    def __init__(self,root,*,_picker=None,_runtime_factory=None):
+    def __init__(self,root,*,_picker=None,_runtime_factory=None,_file_picker=None):
         self.root=root
         self._picker=_picker or _pick_folder
+        self._file_picker=_file_picker or _pick_document
         self._runtime_factory=_runtime_factory
         self._workspace_path=None
         self.workspace=None
@@ -39,14 +40,21 @@ class Bridge:
         self.sessions={}
         self._local_draft_cache=None
         self.project={"state":"not-requested"}
+        self.read_grant=None
+        self._grant_path=None
+        self._session_files={}
+        self._grant_signature=None
+        self._session_file_signatures={}
+        self._read_pins={}
         self.catalog={key:[] for key in OpenCode.SECTIONS}
         self.discovery_errors={}
-        self.tool_caps={"mode":"text-only","default":"deny","externalFiles":False,"shell":False,"autoApprove":False}
+        self.tool_caps={"mode":"text-only-default","default":"deny","externalFiles":False,"shell":False,"autoApprove":False}
         self.connection=dict(integrationID=None,methods=[],connectedCount=0,attempt=None)
         self._method_args={}
         self._pending_oauth=None
         self._ready_models=set()
         self.session_count=0
+        self._page_count=0;self._next_page=None;self._page_seen=set()
         self.recent=deque(maxlen=1000)
         self.trace=deque(maxlen=60)
 
@@ -61,32 +69,73 @@ class Bridge:
             for m in self.catalog["models"]:
                 m["readyForHub"]=(m.get("providerID"),m.get("id")) in self._ready_models
         try:
-            rows=self.client.sessions().get("data")
-            check(isinstance(rows,list),"session-shape")
-            # First (newest 50) page, not a claim about all possible sessions.
-            self.session_count=len(rows)
             if self.engine=="opencode-workspace":
-                # Reconcile only Hub-created sessions for the confirmed active workspace.
-                allowed=set()
-                for data in rows:
-                    if not isinstance(data,dict) or not isinstance(data.get("metadata"),dict) or data["metadata"].get("hub.session")!="interactive-v1": continue
-                    loc=data.get("location")
-                    if not isinstance(loc,dict) or not isinstance(loc.get("directory"),str):continue
-                    from pathlib import Path
-                    if Path(loc["directory"])!=self._workspace_path:continue
-                    sid=ident(data.get("id"))
-                    model=data.get("model") or {}
-                    if not isinstance(model,dict) or not model.get("id") or not model.get("providerID"): continue
-                    allowed.add(sid)
-                    if sid not in self.sessions:
-                        self.sessions[sid]=dict(id=sid,title=str(data.get("title",""))[:80],model=fields(model,"id","providerID","variant"),
-                            agent=data.get("agent"),active=False,messages=[],queue=[],pending=[],status="idle",filesState="not-requested",files=[],toolPolicy="none",recovered=[],ack=None)
-                for sid in list(self.sessions):
-                    if sid not in allowed: del self.sessions[sid]
-                if self.selected not in self.sessions: self.selected=None
+                target=max(1,self._page_count)
+                seen=set();self._page_count=0;self._page_seen=set();self._next_page=None
+                for _ in range(target):
+                    seen.update(self._session_page(self._next_page))
+                    if self._next_page is None:break
+                if self._next_page is None:
+                    for sid in list(self.sessions):
+                        if sid not in seen:
+                            self.sessions.pop(sid);self._session_files.pop(sid,None)
+                            self._release_read_pin(sid)
+                if self.selected not in self.sessions:self.selected=None
+                self.session_count=len(self.sessions)
+            else:
+                rows=self.client.sessions().get("data")
+                check(isinstance(rows,list),"session-shape")
+                self.session_count=len(rows)
         except EngineError as exc:
-            self.session_count=0
             self.discovery_errors["sessions"]=str(exc)
+
+    def _session_page(self,cursor):
+        from pathlib import Path
+        check(self.engine=="opencode-workspace" and self._page_count<100,"session-page-limit")
+        page=self.client.sessions(cursor)
+        rows=page.get("data");cursor_obj=page.get("cursor")
+        check(isinstance(rows,list) and len(rows)<=500 and isinstance(cursor_obj,dict),"session-shape")
+        nxt=cursor_obj.get("next")
+        check(nxt is None or isinstance(nxt,str) and 0<len(nxt)<=4096 and nxt not in self._page_seen,"session-cursor")
+        clean={}
+        for data in rows:
+            if not isinstance(data,dict) or not isinstance(data.get("metadata"),dict) or data["metadata"].get("hub.session")!="interactive-v1":continue
+            loc=data.get("location")
+            if not isinstance(loc,dict) or not isinstance(loc.get("directory"),str) or Path(loc["directory"])!=self._workspace_path:continue
+            sid=ident(data.get("id"));model=data.get("model") or {}
+            if not isinstance(model,dict) or not model.get("id") or not model.get("providerID"):continue
+            clean[sid]=dict(id=sid,title=str(data.get("title",""))[:80],model=fields(model,"id","providerID","variant"),
+                agent=data.get("agent"),active=False,messages=[],queue=[],pending=[],status="idle",filesState="not-requested",
+                files=[],toolPolicy="none",recovered=[],ack=None)
+        for k,row in clean.items():
+            if k not in self.sessions:self.sessions[k]=row
+            else:self.sessions[k].update({f:row[f] for f in ("title","model","agent")})
+        self._page_count+=1;self._next_page=nxt
+        if nxt is not None:self._page_seen.add(nxt)
+        return set(clean)
+
+    def _remote_scope(self,sid):
+        # Re-check native state before any account/permission-affecting operation.
+        # Never rely only on the renderer or a saved list after a restart.
+        from pathlib import Path
+        row=self.client.session(sid).get("data")
+        check(isinstance(row,dict) and row.get("id")==sid and
+              isinstance(row.get("metadata"),dict) and row["metadata"].get("hub.session")=="interactive-v1" and
+              isinstance(row.get("location"),dict) and isinstance(row["location"].get("directory"),str) and
+              Path(row["location"]["directory"])==self._workspace_path,"session-scope")
+        rules=row.get("permissions")
+        check(isinstance(rules,list) and len(rules) in (1,2) and
+              rules[0]==dict(action="*",resource="*",effect="deny"),"session-policy-changed")
+        if len(rules)==2:
+            ask=rules[1]
+            check(isinstance(ask,dict) and set(ask)=={"action","resource","effect"} and ask["action"]=="read" and
+                  ask["effect"]=="ask" and isinstance(ask["resource"],str) and len(ask["resource"])<=1024 and
+                  not any(x in ask["resource"] for x in "*?[]{}") and
+                  Path(ask["resource"]).is_relative_to(self._workspace_path),"session-policy-changed")
+            grant=self._session_files.get(sid)
+            if grant:check(grant.as_posix()==ask["resource"],"session-policy-changed")
+        return row
+
 
     def connect(self,engine):
         check(self.backend is None and not self._shutdown_uncertain,"connected")
@@ -113,10 +162,18 @@ class Bridge:
             if self.worker:
                 self.worker.start()
         except Exception:
-            if self.backend:
-                self.backend.close()
+            try:
+                if self.backend:self.backend.close()
+            except BaseException:
+                self._shutdown_uncertain=True
+                self.connected=False;self.status="stop-failed"
+                raise
             self._blank()
             raise
+
+    def _release_read_pin(self,sid):
+        ctx=self._read_pins.pop(sid,None)
+        if ctx:ctx.__exit__(None,None,None)
 
     def _disconnect(self):
         with self.lock:
@@ -139,6 +196,7 @@ class Bridge:
             raise
         else:
             with self.lock:
+                for sid in list(self._read_pins):self._release_read_pin(sid)
                 self._blank()
                 self._shutdown_uncertain=False
 
@@ -232,6 +290,7 @@ class Bridge:
         row["recovered"]=[m["id"] for m in row["messages"] if m["type"]=="assistant"]
         row["status"]="permission" if row["pending"] else "running" if row["active"] else row.pop("outcome","idle")
         row.pop("outcome",None)
+        if not row["active"]:self._release_read_pin(sid)
 
     def _usable(self,model):
         if isinstance(model,dict) and "variant" in model:
@@ -338,12 +397,15 @@ class Bridge:
                     modelCount=len(self.catalog["models"]),providerCount=len(self.catalog["providers"]),
                     agentCount=len(self.catalog["agents"]))
         ready_model=(not live or bool(self._ready_models))
-        capabilities=dict(discover=ok, canChooseWorkspace=not ok, canOAuth=ok and not offline,
+        capabilities=dict(discover=ok, canChooseWorkspace=self.backend is None and self.worker is None and not self._shutdown_uncertain, canOAuth=ok and not offline,
             canCreate=ok and not offline and ready_model, canPrompt=ok and not offline and ready_model,
-            canManageSessions=ok and not offline, canAllowTools=ok and self.engine=="synthetic")
+            canManageSessions=ok and not offline,canChooseReadFile=ok and live,
+            canAllowTools=ok and (self.engine=="synthetic" or live and self.selected in self._session_files))
         return copy.deepcopy(dict(engine=self.engine,api=ADAPTER_API,contract=VERSION,
             serviceVersion=getattr(self.backend,"version",VERSION) if ok else None,
-            toolCapabilities={**self.tool_caps,"canReviewFixture":ok and self.engine=="synthetic"},
+            sessionPage={"hasMore":ok and live and self._next_page is not None and self._page_count<100,
+                         "loaded":len(self.sessions),"limitReached":self._page_count>=100 and self._next_page is not None},
+            toolCapabilities={**self.tool_caps,"canReviewFixture":ok and self.engine=="synthetic"},readGrant=self.read_grant,
             capabilities=capabilities,discovery=discovery,connection=self.connection,workspace=self.workspace,project=self.project,
             connected=self.connected,status=self.status,reconnects=self.reconnects,
             catalog=self.catalog,selected=self.selected,
@@ -357,18 +419,44 @@ class Bridge:
         for p in row.get("pending",[]):
             if not isinstance(p,dict):continue
             action=p.get("action")
-            allowed=(can_fixture and action=="read" and p.get("resources")==["synthetic/example.txt"])
+            fixture_allowed=can_fixture and action=="read" and p.get("resources")==["synthetic/example.txt"]
+            grant=self._session_files.get(row["id"])
+            chosen=not can_fixture and grant is not None and self._exact_read(p,grant)
+            allowed=fixture_allowed or chosen
             out.append(dict(id=p.get("id"),sessionID=row["id"],action=action if action in ("read","edit","write") else "unknown",
-                            resources=["synthetic/example.txt"] if allowed else [],canAllowOnce=allowed))
+                            resources=(["synthetic/example.txt"] if fixture_allowed else [grant.name] if chosen else []),canAllowOnce=allowed))
         clean["pending"]=out
         return clean
 
+    @staticmethod
+    def _exact_read(request,grant):
+        # The official policy uses one forward-slash, absolute resource. No glob,
+        # file:// URI, other action, sibling or second resource is interchangeable.
+        return request.get("action")=="read" and request.get("resources")==[grant.as_posix()]
+
     def request(self,event):
         op=event["op"]
+        if op=="chooseReadFile":
+            check(set(event)=={"op","workspaceId","confirm"} and event["confirm"] is True,"read-file-confirm")
+            with self.lifecycle:
+                with self.lock:
+                    check(self.connected and self.engine=="opencode-workspace" and self.workspace and
+                          event["workspaceId"]==self.workspace["id"],"read-file-scope")
+                    workspace=self._workspace_path
+                chosen=self._file_picker(workspace)
+                with self.lock:
+                    if chosen is None:self.read_grant=self._grant_path=self._grant_signature=None
+                    else:
+                        import secrets
+                        path=_safe_document(chosen,workspace)
+                        self._grant_path=path
+                        self._grant_signature=_signature(path)
+                        self.read_grant={"id":secrets.token_urlsafe(18),"label":path.name}
+                    return self.snapshot()
         if op=="chooseWorkspace":
             check(set(event)=={"op"},"workspace-input")
             with self.lifecycle:
-                with self.lock: check(not self.connected,"disconnect-first")
+                with self.lock: check(self.backend is None and self.worker is None and not self._shutdown_uncertain,"disconnect-first")
                 chosen=self._picker()
                 if chosen is not None:
                     import secrets
@@ -409,6 +497,11 @@ class Bridge:
             if op in ("connectionMethods","beginOAuth","pollOAuth","cancelOAuth","openOAuth"):
                 self._oauth(op,event)
                 return self.snapshot()
+            if op=="loadMoreSessions":
+                check(set(event)=={"op","workspaceId"} and self.engine=="opencode-workspace" and self.workspace and
+                      event["workspaceId"]==self.workspace["id"] and self._next_page is not None,"session-page")
+                self._session_page(self._next_page);self.session_count=len(self.sessions)
+                return self.snapshot()
             if op=="discover" or (op=="list" and self.engine!="synthetic"):
                 self._discover()
                 return self.snapshot()
@@ -417,6 +510,7 @@ class Bridge:
             check(self.engine!="opencode-offline","inspection-only")
             api=self.client
             if op=="projectInfo":
+                if self.selected and self.engine=="opencode-workspace":self._remote_scope(self.selected)
                 try:self.project=api.project_info(self.selected)
                 except EngineError:self.project={"state":"unavailable"}
             elif op=="create":
@@ -429,10 +523,21 @@ class Bridge:
                               for a in self.catalog["agents"]),"agent")
                 if live: check(event.get("workspaceId")==self.workspace["id"],"workspace-confirm")
                 title=short(event["title"],80)
-                record=api.create(title,model,agent,live)
+                path=None
+                if "readGrantId" in event or "confirmTools" in event:
+                    check(live and self.read_grant and event.get("readGrantId")==self.read_grant["id"] and
+                          event.get("confirmTools") is True,"read-file-confirm")
+                    path=_safe_document(self._grant_path,self._workspace_path)
+                    check(_signature(path)==self._grant_signature,"read-file-changed")
+                record=api.create(title,model,agent,live,path)
                 sid=record["id"]
                 self.sessions[sid]=dict(id=sid,title=title,model=model,agent=agent,active=False,messages=[],queue=[],
                                         pending=[],status="idle",filesState="not-requested",files=[],toolPolicy="none",recovered=[],ack=None)
+                if path is not None:
+                    self._session_files[sid]=path
+                    self._session_file_signatures[sid]=self._grant_signature
+                    self.sessions[sid].update(toolPolicy="chosen-file",readFileLabel=path.name)
+                    self.read_grant=self._grant_path=self._grant_signature=None
                 self.selected=sid
                 self.project={"state":"not-requested"}
             elif op=="list":
@@ -444,7 +549,16 @@ class Bridge:
                 sid=event["sid"]
                 check(sid in self.sessions,"session")
                 row=self.sessions[sid]
-                if op=="sessionDiff":
+                if self.engine=="opencode-workspace" and op in ("prompt","reply","delete","rename","sessionDiff","select","switchModel","switchAgent"):
+                    self._remote_scope(sid)
+                if op=="revokeReadFile":
+                    check(self.engine=="opencode-workspace" and sid==self.selected and self.workspace and
+                          event.get("workspaceId")==self.workspace["id"] and event.get("confirm") is True,"read-file-confirm")
+                    self._session_files.pop(sid,None)
+                    self._session_file_signatures.pop(sid,None)
+                    row.update(toolPolicy="none",readFileLabel=None)
+                    # Any already-granted read may finish; its protected handle is released on completion.
+                elif op=="sessionDiff":
                     check(self.selected==sid,"session")
                     try:row.update(files=api.diff(sid),filesState="ready")
                     except EngineError:row.update(files=[],filesState="unavailable")
@@ -470,6 +584,16 @@ class Bridge:
                 elif op=="delete":
                     check(not row["active"] and not row["queue"],"busy")
                     api.delete(sid)
+                    self._session_files.pop(sid,None)
+                    self._session_file_signatures.pop(sid,None)
+                    self._release_read_pin(sid)
+                    if self.engine=="opencode-workspace":
+                        try:
+                            from core.chat_drafts import handle_draft
+                            handle_draft(self,dict(op="dropDraft",workspaceId=self.workspace["id"],sid=sid))
+                        except (EngineError,OSError,ValueError):
+                            # Upstream deletion succeeded. Never repeat it for a local cache error.
+                            self.trace.append("draft-cleanup-unavailable")
                     del self.sessions[sid]
                     if self.selected==sid:
                         self.selected=next(iter(self.sessions),None)
@@ -502,11 +626,26 @@ class Bridge:
                     api.cancel_queue(sid,event["mid"])
                     self.refresh(sid)
                 elif op=="reply":
-                    if self.engine=="opencode-workspace": check(event.get("decision")=="reject","tools-disabled")
                     check(sid==self.selected and any(x["id"]==event["rid"] for x in row["pending"]),"stale-permission")
-                    if event["decision"]=="once":
+                    decision=event.get("decision")
+                    if decision=="once":
                         check(any(p["id"]==event["rid"] and p["canAllowOnce"] for p in self._current(row)["pending"]),"tools-disabled")
-                    api.reply(sid,event["rid"],event["decision"])
+                        if self.engine=="opencode-workspace":
+                            check(event.get("confirm") is True and self.workspace and event.get("workspaceId")==self.workspace["id"],"read-file-confirm")
+                            grant=self._session_files.get(sid)
+                            fresh=next((p for p in api.pending(sid) if p["id"]==event["rid"]),None)
+                            check(grant and fresh and self._exact_read(fresh,grant),"tools-disabled")
+                            check(_signature(grant)==self._session_file_signatures.get(sid),"read-file-changed")
+                            if sid not in self._read_pins:
+                                try:
+                                    ctx=_pin_document(grant,self._workspace_path);ctx.__enter__()
+                                    if _signature(grant)!=self._session_file_signatures.get(sid):
+                                        ctx.__exit__(None,None,None)
+                                        raise EngineError("read-file-changed")
+                                except (OSError,EngineError):
+                                    raise EngineError("read-file-unavailable") from None
+                                self._read_pins[sid]=ctx
+                    api.reply(sid,event["rid"],decision)
                     row["pending"]=api.pending(sid)
                 else:
                     raise EngineError("operation")
@@ -532,8 +671,9 @@ def _pick_folder():
             "[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($d.SelectedPath)))}}"
             "finally{$d.Dispose()}")
     # GUI is deliberate here: only its native confirmation chooses a folder.
+    clean={k:os.environ[k] for k in ("SystemRoot","WINDIR","TEMP","TMP","LOCALAPPDATA","APPDATA","ProgramData") if k in os.environ}
     proc=subprocess.run([exe,"-STA","-NoProfile","-NonInteractive","-Command",script],
-        stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+        env=clean,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW,timeout=180)
     check(proc.returncode==0 and len(proc.stdout)<8192,"workspace-picker")
     if not proc.stdout:
@@ -602,3 +742,67 @@ def _auth_host(url,iid,method):
     except ValueError:
         raise EngineError("oauth-origin") from None
     return u.hostname
+
+# An exact document and an exact temporary read handle. No directory grants/globs.
+def _signature(path):
+    # Private memory only: identity, length and last edit of the chosen regular file.
+    try:st=path.stat()
+    except OSError:raise EngineError("read-file-unavailable") from None
+    return (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)
+
+def _safe_document(raw,workspace):
+    from pathlib import Path
+    import stat
+    root=_safe_folder(workspace)
+    path=Path(raw)
+    check(path.is_absolute() and path.is_relative_to(root) and path!=root and root==root.resolve(),"read-file-scope")
+    check(path.suffix.lower() in (".txt",".md") and not any(x.startswith(".") for x in path.relative_to(root).parts)
+          and not any(c in str(path.relative_to(root)) for c in '*?:"<>|[]{}') and
+          not any(t in str(path.relative_to(root)).lower() for t in ("password","credential","secret","token","private-key")),"read-file-type")
+    for p in [path,*path.parents]:
+        st=p.lstat()
+        check(not (getattr(st,"st_file_attributes",0)&1024),"read-file-link")
+        if p==path:
+            check(stat.S_ISREG(st.st_mode) and st.st_nlink==1 and 0<=st.st_size<=1024*1024 and
+                  not (getattr(st,"st_file_attributes",0)&(2|4)),"read-file-type")
+        else:check(stat.S_ISDIR(st.st_mode),"read-file-scope")
+        if p==root:break
+    check(path.resolve()==path,"read-file-scope")
+    return path
+
+@contextmanager
+def _pin_document(path,workspace):
+    """Block pathname replacement/modification only during the approved read."""
+    import _winapi as w
+    path=_safe_document(path,workspace)
+    handles=[]
+    try:
+        # The drive root is intrinsic. Each non-root directory is held without delete sharing.
+        for p in list(reversed(path.parents)):
+            if p==p.parent:continue
+            handles.append(w.CreateFile(str(p),0x80,3,0,3,0x02000000,0))
+        handles.append(w.CreateFile(str(path),0x80000000,1,0,3,0x80,0))
+        check(_safe_document(path,workspace)==path,"read-file-scope")
+        yield
+    finally:
+        for handle in reversed(handles):w.CloseHandle(handle)
+
+def _pick_document(initial):
+    import base64,subprocess
+    from pathlib import Path
+    exe=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+    script=("$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Windows.Forms;"
+            "$d=New-Object System.Windows.Forms.OpenFileDialog;$d.Multiselect=$false;$d.CheckFileExists=$true;"
+            "$d.Filter='Text documents (*.txt;*.md)|*.txt;*.md';$d.InitialDirectory=$env:HUB_SELECTED_FOLDER;"
+            "$d.Title='Choose one text file for explicit read requests';"
+            "try{if($d.ShowDialog() -eq 'OK'){"
+            "[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($d.FileName)))}}finally{$d.Dispose()}")
+    env={k:os.environ[k] for k in ("SystemRoot","WINDIR","TEMP","TMP","LOCALAPPDATA","APPDATA","ProgramData") if k in os.environ}
+    env["HUB_SELECTED_FOLDER"]=str(initial)
+    proc=subprocess.run([exe,"-STA","-NoProfile","-NonInteractive","-Command",script],
+        env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+        creationflags=subprocess.CREATE_NO_WINDOW,timeout=180)
+    check(proc.returncode==0 and len(proc.stdout)<8192,"read-file-picker")
+    if not proc.stdout:return None
+    try:return Path(base64.b64decode(proc.stdout,validate=True).decode("utf-8"))
+    except (ValueError,UnicodeError):raise EngineError("read-file-picker") from None

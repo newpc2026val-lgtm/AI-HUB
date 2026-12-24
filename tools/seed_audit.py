@@ -5,14 +5,12 @@ bounded path/content lint, not proof that arbitrary code contains no secrets.
 """
 import argparse
 import hashlib
-import io
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
-import zipfile
 
 ROOT = Path(__file__).absolute().parents[1]
 PATHS = tuple(sorted("""
@@ -71,6 +69,23 @@ tests/chat_drafts.py
 docs/engine-capabilities.md
 tests/test_engine_update_control.py
 tests/engine_sessions.py
+tests/release_source.py
+core/engine_migration.py
+tests/engine_permissions.py
+tests/engine_surface.py
+tests/test_engine_profile.py
+core/telegram_preview.py
+core/telegram-preview.schema.json
+core/views/telegram_preview/host.mjs
+core/views/telegram_preview/telegram.css
+catalog/telegram-preview-1.0.0.json
+tests/telegram_preview.py
+core/workspace.py
+core/workspace.schema.json
+core/views/local_workspace/host.mjs
+core/views/local_workspace/workspace.css
+docs/examples/local-focus-panel.json
+tests/local_workspace.py
 tests/engine_managed.py
 tests/engine_workflows.py
 tests/thermal_module.py
@@ -107,6 +122,7 @@ docs/legal/Inter-OFL.txt
 docs/release-seed.md
 docs/engine-update-contract.md
 modules/local/AGENTS.md
+modules/README.md
 tests/engine_contract.py
 tests/test_engine_updates.py
 tests/signed_engine.py
@@ -125,15 +141,6 @@ tools/seed_audit.py
 tools/source_assets.py
 """.split()))
 FIXED = {
-    "catalog/model-similarity-1.0.0.zip": "e7243ea725874dbacd116c3479a19990e72495406fe8807f50b49c9faa74165b",
-    "catalog/pulse-0.zip": "e39a6c924d736a0e3883663caf4df811f11b8186dc2114cf20e8d6a8b7e56a64",
-    "catalog/pulse-1.zip": "c03173c6945229ba9a772542cdf67936c3c12c3ec5c4d5b7f9467037b2fc8e4a",
-    "core/app-icon.png": "50526100f655cdd5751b46046e756e6880e7d5ef07ff188aec3a32b1f93dc0c6",
-    "desktop/hub.ico": "35b657cb37a87b1f4dcbff86766eb5a4eda6649ad78f5c144a273e740f501393",
-    "core/fonts/inter-cyr.woff2": "62cc01daef72c3ea76a258445368d2f4ab8d05a91f91c53fd12f7c42e3325942",
-    "core/fonts/inter-cyrext.woff2": "c2963dc765a0e80acf26996e9eecae2445f33783d53c615dc014a8be72aac170",
-    "core/fonts/inter-lat.woff2": "f052ee44c3728dfd23aba8a4567150bc314d23903026fbb6ad089422c2df56af",
-    "core/fonts/inter-latext.woff2": "48f540fb71166bf65a0fe187a71fad500c43143d3e2e42038f527e38c786e90f",
     "docs/legal/Inter-OFL.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
 }
 FIXED.update({
@@ -218,15 +225,9 @@ def read_checked(root, name):
     digest=sha(data)
     if name in FIXED and digest != FIXED[name]:
         raise AuditError("asset/notice fingerprint mismatch: "+name)
-    if p.suffix in TEXT_EXT or name==".gitignore" or name==".gitattributes":
-        scan_text(name,data)
-    elif name not in FIXED:
-        raise AuditError("undeclared binary: "+name)
-    if p.suffix == ".zip":
-        with zipfile.ZipFile(io.BytesIO(data)) as z:
-            if z.namelist() != ["module.json"] or z.getinfo("module.json").file_size > 64*1024:
-                raise AuditError("unexpected declarative package: "+name)
-            scan_text(name+":module.json", z.read("module.json"))
+    if p.suffix not in TEXT_EXT and name not in {".gitignore",".gitattributes"}:
+        raise AuditError("opaque/non-source file refused: "+name)
+    scan_text(name, data)
     return data
 
 def snapshot(root):
@@ -323,5 +324,5 @@ def main():
         print("Verified separate source snapshot:",dest.relative_to(ROOT))
 if __name__=="__main__":
     try: main()
-    except (AuditError,OSError,ValueError,zipfile.BadZipFile) as ex:
+    except (AuditError,OSError,ValueError) as ex:
         print(f"Audit stopped: {ex}",file=sys.stderr); sys.exit(1)

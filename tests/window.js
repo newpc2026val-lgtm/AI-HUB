@@ -104,6 +104,16 @@
   await wait("interrupted",()=>progress("Зупинено"));
   await sendText("/format");
   await wait("typed-code-diff",()=>progress("Завершено")&&main.querySelector(".chat-code pre>code")&&main.querySelector(".chat-diff-add")&&!main.textContent.includes("INTERNAL-FIXTURE-CONTENT"));
+  await click("session-options","Параметри сесії",main);
+  await click("read-changes","Змінені файли",dialog);
+  await wait("no-implicit-file-read",()=>dialog.innerText.includes("ще не запитували"));
+  await click("project-changes","Оновити список змін",dialog);
+  await wait("safe-relative-file",()=>dialog.innerText.includes("sample.md")&&!dialog.innerText.includes("INTERNAL-FIXTURE-CONTENT"));
+  await click("return-options","Назад",dialog);
+  const variant=dialog.querySelector('select[aria-label="Варіант моделі"]');
+  if(!variant||!Array.from(variant.options).some(o=>o.value==="fixture-low"))throw Error("variant catalog");
+  variant.value="fixture-low";await click("model-variant","Змінити модель",dialog);
+  await wait("variant-applied",()=>!dialog.open&&main.innerText.includes("fixture-low"));
   await sendText("/fail");
   await wait("failure",()=>progress("Помилка виконання"));
   await sendText("/timeout");

@@ -10,6 +10,7 @@ import tempfile
 import zipfile
 
 from core.contract import matches
+from core import workspace
 from core.engine import CORE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +20,10 @@ SIM_ID = "hub.model-similarity"
 SIM_SCHEMA = json.loads((ROOT/"core/similarity.schema.json").read_bytes())
 THERM_ID = "hub.temperatures"
 THERM_SCHEMA = json.loads((ROOT/"core/thermal.schema.json").read_bytes())
-TYPED_SCHEMAS = {SIM_ID: SIM_SCHEMA, THERM_ID: THERM_SCHEMA}
-TYPED_FILES = {SIM_ID:"model-similarity-", THERM_ID:"temperatures-"}
+TG_ID = "hub.telegram-preview"
+TG_SCHEMA = json.loads((ROOT/"core/telegram-preview.schema.json").read_bytes())
+TYPED_SCHEMAS = {SIM_ID: SIM_SCHEMA, THERM_ID: THERM_SCHEMA, TG_ID: TG_SCHEMA}
+TYPED_FILES = {SIM_ID:"model-similarity-", THERM_ID:"temperatures-", TG_ID:"telegram-preview-"}
 THERM_DEFAULT = {"unit":"C","refresh":"balanced","graph":"show"}
 THERM_VALUES = {"unit":("C","F"),"refresh":("quick","balanced","calm"),"graph":("show","hide")}
 def valid_thermal(value):
@@ -84,11 +87,15 @@ def manifest(raw):
     mid = m.get("id")
     require(type(mid) is str, "id")
     typed = mid in TYPED_SCHEMAS
-    require(matches(TYPED_SCHEMAS[mid] if typed else SCHEMA, m), "schema")
+    work = type(m.get("view")) is dict and m["view"].get("type")=="workspace"
+    if work:
+        require(not typed and workspace.validate(m), "workspace schema")
+    else:
+        require(matches(TYPED_SCHEMAS[mid] if typed else SCHEMA, m), "schema")
     require(not PureWindowsPath(m["id"]).is_reserved() and
             m["id"].split(".")[0] not in ("core", "system") and
             "\n" not in m["id"] + m["version"], "name")
-    if not typed:
+    if not typed and not work:
         require(type(m["command"]["step"]) is int)
     require(m.get("attachTo") != m["id"], "cycle")
     json.dumps(m, ensure_ascii=False).encode("utf8")
@@ -199,6 +206,8 @@ class Registry:
             version = current or history[0]
             pos = history.index(version)
             m = manifest(rows[version])
+            if m["view"]["type"]=="workspace":
+                issues.append("local-only"); continue
             valid = True
             if current:
                 try:
@@ -230,6 +239,9 @@ class Registry:
         for mid, item in items.items():
             if item["view"]["type"] == "counter":
                 item["value"] = state["values"].get(mid, 0)
+            elif item["view"]["type"]=="workspace":
+                saved = state.get("workspaceValues",{}).get(mid,{})
+                item["controls"] = workspace.controls(item,saved,item["pin"])
             elif mid == THERM_ID:
                 saved = state.get("moduleSettings",{}).get(mid)
                 item["settings"] = dict(saved) if valid_thermal(saved) else dict(THERM_DEFAULT)
@@ -287,6 +299,13 @@ class Registry:
                 require(set(event)=={"op","id","revision"} and not item["local"] and item["installed"], "uninstall")
                 rec.update(removedVersion=item["version"], enabled=False, previous=None)
                 rec.pop("version",None)  # lose no data or user-local files; allow intentional reinstall
+            elif op == "workspace-set":
+                require(set(event)=={"op","id","revision","pin","field","value"} and item["local"] and item["enabled"] and
+                        item["valid"] and item["view"]["type"]=="workspace" and event["pin"]==item["pin"], "workspace")
+                fields={f["id"]:f for f in item["view"]["fields"]}
+                fid=event["field"]; require(type(fid) is str and fid in fields and workspace.accepts(fields[fid],event["value"]), "field")
+                vals=dict(item["controls"]); vals[fid]=event["value"]
+                state.setdefault("workspaceValues",{})[mid]={"pin":item["pin"],"values":vals}
             elif op == "thermal-settings":
                 require(set(event)=={"op","id","revision","settings"} and mid==THERM_ID and
                         item["installed"] and item["enabled"] and item["valid"] and valid_thermal(event.get("settings")),"thermal settings")

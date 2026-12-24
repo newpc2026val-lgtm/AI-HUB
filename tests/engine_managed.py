@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import tempfile
+import shutil
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -54,6 +55,25 @@ class Managed(unittest.TestCase):
                 with self.assertRaises(Busy), b.update_idle_guard():pass
             finally:
                 b.close()
+            self.assertFalse((st.root/"running.json").exists())
+            # This is an OWNED disposable profile with exactly one synthetic empty session,
+            # no provider/auth. Copy the stopped DB plus any remaining SQLite WAL/SHM only.
+            with tempfile.TemporaryDirectory(dir=st.root/"scratch",prefix="migration-check-") as mig:
+                dest=Path(mig)/"profile/hub-workspace-profile";dest.mkdir(parents=True)
+                e=SignedOfflineRuntime(root)
+                try:
+                    sid=e.client.create("Migration sample",None,"build",True)["id"]
+                    self.assertEqual(e.client.session(sid)["data"]["title"],"Migration sample")
+                    e.proc.close()
+                    rel_db=Path("XDG_DATA_HOME/opencode")
+                    target=dest/rel_db;target.mkdir(parents=True)
+                    for name in ("opencode.db","opencode.db-wal","opencode.db-shm"):
+                        source=e.base/rel_db/name
+                        if source.is_file():shutil.copyfile(source,target/name)
+                    self.assertTrue((target/"opencode.db").is_file())
+                finally:e.close()
+                self.assertTrue(SignedOfflineRuntime.probe_migrated_profile(
+                    st.root/"slots"/rel.version/"opencode.exe",dest,rel.version))
             self.assertFalse((st.root/"running.json").exists())
             self.assertFalse(list((st.root/"scratch").iterdir()))
             self.assertEqual(st.status()["active"],rel.version)

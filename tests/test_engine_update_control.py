@@ -174,6 +174,17 @@ class Policy(unittest.TestCase):
             s=self.act("rollback");self.assertEqual((s["error"],s["active"]),("engine-busy","2.7.0"))
 
 
+    def test27_fresh_newer_after_rollback_retries_when_idle(self):
+        self.installed()
+        self.assertTrue(self.act("rollback")["ok"])
+        self.act("setPolicy",policy="auto");self.latest=self.d
+        self.busy=True;self.now[0]+=ctl.INTERVAL+2
+        waiting=self.control.tick();self.assertEqual((waiting["heldVersion"],waiting["status"]),("2.7.0","waiting-for-idle"))
+        looked=self.calls;self.busy=False;self.now[0]+=ctl.IDLE_RETRY+1
+        activated=self.control.tick()
+        self.assertEqual((activated["active"],activated["status"],self.calls),("2.8.0","activated",looked))
+
+
 class RealRoute(unittest.TestCase):
     def test26_live_host_manual_status_and_offline_policy_change(self):
         from http.client import HTTPConnection

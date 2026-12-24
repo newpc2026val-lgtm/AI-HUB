@@ -28,6 +28,7 @@ const chatHost=(()=>{
  const simulated=()=>!real()&&!project();
  const flow=()=>globalThis.hubChatConnection;
  const content=()=>globalThis.hubChatContent;
+ const homePending=new Map();
  const activeView=()=>Boolean(page?.isConnected&&location.hash==="#chat");
  const ctx=()=>({get:()=>view,call,settings:settingsPanel,active:activeView});
  const can=(name)=>view?.connected===true && (typeof view.capabilities?.[name]==="boolean"?view.capabilities[name]:simulated());
@@ -44,11 +45,13 @@ const chatHost=(()=>{
   };
   return {ws,sid,current:now,text:()=>drafts.get(sid)||"",files:()=>content()?.descriptors(sid)||[],status,
    restore:(text,files)=>{if(!same())return;const existing=drafts.get(sid)||"";if(text&&!existing)drafts.set(sid,text);
-    content()?.restoreFiles(sid,files);if(now())paint()}};
+    content()?.restoreFiles(sid,files);if(now())paint()},refresh:()=>{if(now())paint()}};
  }
- let requestedCatalog=null;
+ let requestedCatalog=null, requestedWorkspace=false;
  function openRequestedCatalog(){
-  if(!requestedCatalog||!view||!activeView())return;
+  if(!view||!activeView())return;
+  if(requestedWorkspace){requestedWorkspace=false;if(view.status==="disconnected")flow()?.choosePanel(ctx());else settingsPanel();return}
+  if(!requestedCatalog)return;
   const wanted=requestedCatalog;requestedCatalog=null;
   if(view.connected&&can("discover")&&!dialog.open)discoveryDialog(wanted);
  }
@@ -60,6 +63,39 @@ const chatHost=(()=>{
  const labels=(rows)=>rows.map(o=>[o.id,o.name||o.id]);
  const norm=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().trim();
  const matches=(q,...values)=>norm(q).split(/\s+/u).every(term=>values.some(v=>norm(v).includes(term)));
+ const windows=new Map(),memo=new Map();let anchor=null;
+ function dropTranscript(sid){
+  if(sid===undefined){windows.clear();memo.clear();anchor=null;return}
+  windows.delete(sid);memo.delete(sid);if(anchor?.sid===sid)anchor=null;
+ }
+ function appendHistory(transcript,current,sid){
+  const msgs=arr(current.messages),limit=windows.get(sid)||60,start=Math.max(0,msgs.length-limit);
+  let previous=memo.get(sid);if(!previous||msgs.length<previous.size){previous={size:0,nodes:new Map()};memo.set(sid,previous)}
+  for(const id of memo.keys())if(memo.size>8&&id!==sid)memo.delete(id);
+  const next=new Map(),seen=previous.size;
+  if(start){
+   const older=btn(t("Показати попередні повідомлення","Show earlier messages")+" · "+Math.min(start,60),()=>{
+    const node=transcript.querySelector(".bubble");
+    if(node)anchor={sid,index:Number(node.dataset.position),y:node.getBoundingClientRect().top};
+    windows.set(sid,limit+60);paint();
+   },"btn ghost sm chat-older");
+   transcript.append(older);
+  }
+  for(let i=start;i<msgs.length;i++){
+   const m=msgs[i],role=m.type==="user"?"user":"assistant",speaker=role==="user"?t("Ви","You"):project()?(typeof m.model?.id==="string"&&typeof m.model?.providerID==="string"?m.model.providerID+" / "+m.model.id:t("Асистент","Assistant")):t("Імітатор","Simulator");
+   const fp=JSON.stringify([role,speaker,m.text,m.parts,lang]),cached=previous.nodes.get(i);
+   let bubble;
+   if(cached&&cached.fp===fp)bubble=cached.bubble;
+   else{
+    const body=content()?.messageBody(m)??div("body",m.text);
+    bubble=div("bubble "+role,el("small","",speaker),body);bubble.dataset.position=String(i);
+   }
+   if(i<seen)bubble.classList.add("chat-seen");
+   next.set(i,{fp,bubble});transcript.append(bubble);
+  }
+  memo.set(sid,{size:msgs.length,nodes:next});
+ }
+ 
  const scrollBySession=new Map();
  function setBusy(text){
   busyText=text;
@@ -69,7 +105,7 @@ const chatHost=(()=>{
  }
  function disconnectDialog(){
   const count=arr(view.sessions).length;
-  openPanel(t("Від’єднати рушій?","Disconnect engine?"),p(project()?t("Процес OpenCode буде зупинено. Сесії проєкту й підключення у профілі Hub залишаться. Чернетки цього вікна буде очищено.","OpenCode will stop. Project sessions and connections in the Hub profile remain. This window’s drafts will be cleared."):real()?t("Ізольований локальний процес буде зупинено.","The isolated local process will stop."):
+  openPanel(t("Від’єднати рушій?","Disconnect engine?"),p(project()?t("Процес OpenCode буде зупинено. Сесії проєкту й підключення у профілі Hub залишаться. Чернетки, збережені локально, можна відновити після повторного вибору цієї папки.","OpenCode will stop. Project sessions and connections in the Hub profile remain. Locally saved drafts can be restored after choosing this folder again."):real()?t("Ізольований локальний процес буде зупинено.","The isolated local process will stop."):
    count?t("Тестові сесії та їхні чернетки буде очищено.","Test sessions and their drafts will be cleared."):t("Імітатор буде зупинено.","The simulator will stop.")),
    controls(link(t("Назад","Back"),()=>dialog.close()),btn(t("Від’єднати","Disconnect"),()=>call("disconnect"),"btn danger")));
  }
@@ -79,18 +115,18 @@ const chatHost=(()=>{
   const ticket=++revision, ownerDialog=dialog.open?dialog.firstChild:null;
   if(write){
    writing=true;notice="";
-   setBusy(op==="connect"&&args.engine!=="synthetic"?t("Перевіряю підпис і запускаю OpenCode…","Verifying the signature and starting OpenCode…"):op==="chooseWorkspace"?t("Очікую вибору папки у Windows…","Waiting for the Windows folder picker…"):t("Виконується дія…","Working…"));
+   setBusy(op==="connect"&&args.engine!=="synthetic"?t("Перевіряю підпис і запускаю OpenCode…","Verifying the signature and starting OpenCode…"):op==="chooseReadFile"?t("Очікую вибору одного файлу…","Waiting for one selected file…"):op==="chooseWorkspace"?t("Очікую вибору папки у Windows…","Waiting for the Windows folder picker…"):t("Виконується дія…","Working…"));
   }else reading=true;
   try{
    if(op==="disconnect"&&project()&&globalThis.hubChatDrafts&&!await hubChatDrafts.flushAll())throw Error("draft-private-storage");
    const r=await fetch("/engine",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},
-    body:JSON.stringify({op,...args}),signal:AbortSignal.timeout(op==="chooseWorkspace"?240000:op==="connect"&&args.engine!=="synthetic"?80000:op==="discover"||op.endsWith("OAuth")||op==="connectionMethods"?30000:op==="prompt"&&project()?30000:5500)});
+    body:JSON.stringify({op,...args}),signal:AbortSignal.timeout(op==="chooseWorkspace"||op==="chooseReadFile"?240000:op==="connect"&&args.engine!=="synthetic"?80000:op==="discover"||op.endsWith("OAuth")||op==="connectionMethods"?30000:op==="prompt"&&project()?30000:5500)});
    const body=await r.json();
    if(ticket!==revision)return false;
    if(!r.ok)throw Error(body.error||"request");
    if(op==="prompt"&&drafts.get(args.sid)===args.text){drafts.delete(args.sid);const c=privateContext(args.sid);if(c)hubChatDrafts.change(c,true)}
-   if(op==="delete"){content()?.clear(args.sid);drafts.delete(args.sid);uncertain.delete(args.sid);scrollBySession.delete(args.sid)}
-   if(op==="disconnect"){content()?.clear();drafts.clear();uncertain.clear();scrollBySession.clear();lastPaintSid=null}
+   if(op==="delete"){dropTranscript(args.sid);if(project()&&view.workspace?.id)hubChatDrafts?.forget(view.workspace.id,args.sid);content()?.clear(args.sid);drafts.delete(args.sid);uncertain.delete(args.sid);scrollBySession.delete(args.sid)}
+   if(op==="disconnect"){dropTranscript();if(project()&&view.workspace?.id)hubChatDrafts.reset(view.workspace.id);content()?.clear();drafts.clear();uncertain.clear();scrollBySession.clear();lastPaintSid=null}
    view=body;
    if(project()&&view.workspace?.id&&view.current?.id&&["select","create"].includes(op))void hubChatDrafts?.remember(view.workspace.id,view.current.id);
    if(write&&dialog.open&&dialog.firstChild===ownerDialog)dialog.close();
@@ -143,15 +179,24 @@ const chatHost=(()=>{
   const tabbar=tabs?tabs(()=>{limit=40;fill()}):null;
   openPanel(title,tabbar,input,count,results);fill();input.focus({preventScroll:true});
  }
- function sessionFinder(){
+ function sessionFinder(retain=""){
   searchable(t("Пошук сесій","Find a session"),t("Назва сесії або модель…","Session name or model…"),
    q=>arr(view.sessions).filter(s=>matches(q,s.title,s.model?.id,s.model?.providerID)),
    s=>{const selected=s.id===view.current?.id;
-    const row=btn(div("stack",el("strong","",s.title),el("small","",s.model?.id||phase(s.status))),()=>{
+    const row=btn(div("stack",el("strong","",s.title),el("small","",[s.model?.providerID,s.model?.id,phase(s.status)].filter(Boolean).join(" · "))),()=>{
      if(selected)dialog.close();else call("select",{sid:s.id});
     },"btn ghost session-result");
     if(selected)row.setAttribute("aria-current","true");return row;
-   },t("Сесію не знайдено. Спробуйте іншу назву.","No sessions found. Try another name."));
+   },t("Сесію не знайдено. Спробуйте іншу назву.","No sessions found. Try another name."),()=>{if(!project())return null;
+    const scope=view.workspace?.id,sp=view.sessionPage||{};
+    return div("stack",el("small","",t("Завантажені сесії цього проєкту: ","Loaded sessions in this project: ")+arr(view.sessions).length),
+     sp.limitReached?p(t("Рушій досяг межі цього перегляду. Це не повний список.","The listing limit was reached. This is not a complete list.")):null,
+     sp.hasMore?link(t("Завантажити давніші сесії","Load older sessions"),async()=>{
+      const query=dialog.querySelector("input[type=search]")?.value||"";
+      const ok=await call("loadMoreSessions",{workspaceId:scope});if(ok&&activeView()&&view.workspace?.id===scope&&!dialog.open)sessionFinder(query)
+     }):null);
+   });
+  if(typeof retain==="string"&&retain){const box=dialog.querySelector("input[type=search]");box.value=retain;box.oninput()}
  }
  // Treat an inaccessible section, unsupported endpoint and a genuinely empty
  // list as three different states. Catalog entries are descriptions, not grants.
@@ -238,23 +283,23 @@ const chatHost=(()=>{
     row(t("Перегляд каталогу","Browse catalog"),on&&can("discover")?yes:no),
     row(t("Нові сесії","New sessions"),can("canCreate")?yes:no),
     row(t("Повідомлення","Prompts"),can("canPrompt")?(project()?t("Після підтвердження","After confirmation"):t("Лише імітатор","Simulator only")):no)),
-   p(project()?t("Чат із провайдером використовує лише окремий профіль Hub. Інструменти заборонені; запит не запускається без підтвердження.","Provider chat uses the dedicated Hub profile. Tools are denied; no prompt starts without confirmation."):realMode?t("Цей ізольований профіль не використовує особисті ключі або підключення. Перегляд опису інтеграції не активує її.","This isolated profile does not use personal keys or connections. Opening an integration description does not activate it."):message()),
+   p(project()?t("Чат із провайдером використовує лише окремий профіль Hub. За замовчуванням інструменти заборонені. Читання одного вибраного файлу завжди потребує окремого дозволу.","Provider chat uses the dedicated Hub profile. Tools are denied by default. Reading one selected file always requires a separate decision."):realMode?t("Цей ізольований профіль не використовує особисті ключі або підключення. Перегляд опису інтеграції не активує її.","This isolated profile does not use personal keys or connections. Opening an integration description does not activate it."):message()),
    typeof d.sessionCount==="number"?p(t("Сесії профілю: ","Sessions in this profile: ")+d.sessionCount):null,
    controls(link(t("Назад","Back"),settingsPanel),can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null));
  }
- function sessionDialog(edit=false){
+ function sessionDialog(edit=false,choices={}){
   const current=view.current;
   if(edit&&!can("canManageSessions")||!edit&&!can("canCreate"))return;
   const name=el("input","session-name");name.maxLength=80;
-  name.value=edit?current.title:t("Сесія ","Session ")+(arr(view.sessions).length+1);
+  name.value=edit?current.title:(choices.name??t("Сесія ","Session ")+(arr(view.sessions).length+1));
   name.setAttribute("aria-label",t("Назва сесії","Session name"));
   const providers=arr(view.catalog?.providers).filter(p=>p.activation!=="disabled");
-  const models=arr(view.catalog?.models).filter(m=>m.enabled&&providers.some(p=>p.id===m.providerID));
+  const models=arr(view.catalog?.models).filter(m=>m.enabled&&(!project()||m.readyForHub===true)&&providers.some(p=>p.id===m.providerID));
   const allowed=providers.filter(p=>models.some(m=>m.providerID===p.id));
-  const provider=select(t("Провайдер","Provider"),labels(allowed),chosenProvider,id=>{chosenProvider=id;chosenModel="";fill()});
+  const provider=select(t("Провайдер","Provider"),labels(allowed),choices.provider||chosenProvider,id=>{chosenProvider=id;chosenModel="";fill()});
   const model=select(t("Модель","Model"),[],chosenModel,id=>{chosenModel=id});
   const agents=arr(view.catalog?.agents).filter(a=>a.hidden!==true&&["all","primary"].includes(a.mode)&&typeof(a.id||a.name)==="string");
-  const agent=select(t("Агент сесії","Session agent"),agents.map(a=>[a.id||a.name,a.name||a.id]),"",()=>{});
+  const agent=select(t("Агент сесії","Session agent"),agents.map(a=>[a.id||a.name,a.name||a.id]),choices.agent||"",()=>{});
   const available=()=>models.filter(m=>m.providerID===provider.value);
   const submit=()=>{
    if(!name.value.trim()){name.focus();return}
@@ -264,17 +309,35 @@ const chatHost=(()=>{
    const params={title:name.value,model:{id:found.id,providerID:found.providerID}};
    if(project()){
     if(!view.workspace?.id||!agents.some(a=>(a.id||a.name)===agent.value))return;
-    Object.assign(params,{workspaceId:view.workspace.id,agent:agent.value});
+    Object.assign(params,{workspaceId:view.workspace.id,agent:agent.value});if(grantId&&view.readGrant?.id===grantId)Object.assign(params,{readGrantId:grantId,confirmTools:true});
    }
    return call("create",params);
   };
   const save=btn(edit?t("Зберегти","Save"):t("Створити","Create"),submit,"btn primary");
   const fill=()=>{model.replaceChildren();for(const m of available())model.append(new Option(m.name||m.id,m.id,false,m.id===chosenModel));save.disabled=!edit&&(!available().length||(project()&&!agents.length))};
-  fill();name.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)submit()};
+    const grantId=choices.grantId&&choices.grantId===view.readGrant?.id?choices.grantId:null;
+  const grant=grantId?view.readGrant:null;
+  function retainInputs(){return {name:name.value,provider:provider.value,model:model.value,agent:agent.value}}
+  const readGate=()=>{
+   const choice=retainInputs(),ws=view.workspace?.id;
+   if(!project()||!ws||!view.capabilities?.canChooseReadFile)return;
+   openPanel(t("Обрати файл для можливого читання?","Choose a file for possible reading?"),
+    p(t("Лише один текстовий файл цього проєкту. Вибір не читає вмісту. Якщо модель попросить прочитати файл, Hub окремо спитає дозвіл і покаже провайдера. Запис та запуск команд залишаться заблокованими.","Only one text file in this project. Choosing it does not read its contents. If the model asks to read it, Hub will show the provider and ask separately. Writing and commands remain blocked.")),
+    controls(link(t("Назад","Back"),()=>sessionDialog(false,choice)),btn(t("Вибрати текстовий файл","Choose text file"),async()=>{
+     if(!activeView()||!project()||view.workspace?.id!==ws)return;
+     dialog.close();const ok=await call("chooseReadFile",{workspaceId:ws,confirm:true});
+     if(ok&&activeView()&&!dialog.open&&view.workspace?.id===ws)sessionDialog(false,{...choice,grantId:view.readGrant?.id||null});
+    },"btn primary")));
+  };
+  const gate=!edit&&project()&&view.capabilities?.canChooseReadFile?div("stack access-summary",
+   el("small","",t("Доступ до файлів","File access")),el("strong","",grant?grant.label:t("Немає","None")),
+   grant?p(t("Лише читання після окремого запиту. Доступ діє тільки для майбутньої сесії.","Read only, with a separate prompt. This applies only to the new session.")):null,
+   grant?link(t("Без доступу до файлу","Remove file access"),()=>sessionDialog(false,retainInputs())):link(t("Обрати один файл…","Choose one file…"),readGate)):null;
+  fill();if(choices.model&&available().some(m=>m.id===choices.model))model.value=choices.model;name.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)submit()};
   openPanel(edit?t("Перейменувати","Rename"):t("Нова сесія","New session"),
    el("label","stack",t("Назва","Name"),name),edit?null:el("label","stack",t("Провайдер","Provider"),provider),
    edit?null:el("label","stack",t("Модель","Model"),model),!edit&&project()?el("label","stack",t("Агент сесії","Session agent"),agent):null,
-   !edit&&!models.length?p(t("Немає доступних моделей.","No available models.")):!edit&&project()&&!agents.length?p(t("Немає доступного основного агента.","No primary agent is available.")):null,save);
+   gate,!edit&&!models.length?p(t("Немає доступних моделей.","No available models.")):!edit&&project()&&!agents.length?p(t("Немає доступного основного агента.","No primary agent is available.")):null,save);
   name.select();
  }
  function showDiscovery(){
@@ -323,7 +386,7 @@ const chatHost=(()=>{
   if(!current&&arr(view.sessions).length)tools.append(link(t("Знайти сесію","Find session"),sessionFinder));
   if(current){
    tools.append(select(t("Сесії","Sessions"),arr(view.sessions).map(s=>[s.id,s.title]),current.id,id=>call("select",{sid:id})),
-    link(t("Знайти сесію","Find session"),sessionFinder));
+    link(t("Знайти сесію","Find session"),sessionFinder),link(t("Параметри сесії","Session options"),()=>globalThis.hubChatSession?.preferences(ctx())));
    if(can("canManageSessions")){
     const del=link(t("Видалити","Delete"),()=>openPanel(project()?t("Видалити сесію проєкту?","Delete project session?"):t("Видалити тестову сесію?","Delete test session?"),p(current.title),
      btn(t("Видалити сесію","Delete session"),()=>call("delete",{sid:current.id}),"btn danger")));
@@ -336,29 +399,56 @@ const chatHost=(()=>{
   tools.append(add);page.append(tools);
   if(!current){page.append(project()?div("chat-start",el("h2","",can("canCreate")?t("Проєкт готовий до чату","Project ready to chat"):t("Підключіть провайдера","Connect a provider")),p(can("canCreate")?t("Створіть сесію й оберіть провайдера, модель та агента.","Create a session and select its provider, model, and agent."):t("Поки у профілі Hub немає доступної моделі з активним провайдером, повідомлення не надсилаються.","Messages cannot be sent until the Hub profile reports an enabled model and active provider.")),controls(can("discover")?link(t("Каталог рушія","Engine catalog"),()=>discoveryDialog()):null,view.capabilities?.canOAuth&&flow()?btn(t("Підключити провайдера","Connect a provider"),()=>flow().providerPanel(ctx()),"btn primary"):null)):div("chat-start",el("h2","",t("Створіть тестову сесію","Create a test session")),p(message())));return}
   const sid=current.id,persist=privateContext(sid);
-  const row=div("row between wrap",el("small","",current.model.providerID+" / "+current.model.id+(project()&&current.agent?" · "+current.agent:"")),el("small","phase",phase(current.status)));
+  const row=div("row between wrap",el("small","",current.model.providerID+" / "+current.model.id+(current.model.variant?" · "+current.model.variant:"")+(current.agent?" · "+current.agent:"")),el("small","phase",phase(current.status)));
   row.setAttribute("role","status");page.append(row);
   const transcript=div("transcript");
   if(!current.messages.length)transcript.append(div("chat-start",p(project()?t("Напишіть запит. Перед надсиланням перевірте провайдера і текст.","Draft your prompt. Review the provider and text before sending."):t("Введіть приклад або оберіть тестовий сценарій.","Send a sample or choose a test scenario."))));
-  for(const m of current.messages){
-   const role=m.type==="user"?"user":"assistant";
-   transcript.append(div("bubble "+role,el("small","",role==="user"?t("Ви","You"):project()?(current.model?.id||t("Асистент","Assistant")):t("Імітатор","Simulator")),content()?.messageBody(m)??div("body",m.text)));
-  }
+  appendHistory(transcript,current,sid);
   page.append(transcript);
   if(current.queue.length){page.append(el("small","",t("У черзі: ","Queued: ")+current.queue.length+" / 8"))}
   for(const item of current.queue)page.append(div("row between queued",el("small","",t("У черзі · ","Queued · ")+item.text),
    link(t("Скасувати в черзі","Cancel queued"),()=>call("cancel",{sid,mid:item.id}))));
+  if(project()&&current.toolPolicy==="chosen-file"&&current.readFileLabel){
+   const granted=String(current.readFileLabel),ws=view.workspace?.id;
+   page.append(div("row between wrap",el("small","",t("Одноразові запити на читання: ","Ask to read: ")+granted),
+    link(t("Відкликати доступ","Revoke file access"),()=>{
+     openPanel(t("Заборонити читання цього файлу?","Disable reads of this file?"),el("strong","",granted),
+      p(t("Майбутні запити буде відхилено. Це не відкликає інформацію, яку вже отримала модель.","Future requests will be rejected. Information already received by the model cannot be recalled.")),
+      controls(link(t("Назад","Back"),()=>dialog.close()),btn(t("Заборонити читання","Disable reading"),()=>{
+       if(view.current?.id!==sid||view.workspace?.id!==ws||view.current?.readFileLabel!==granted){dialog.close();return}
+       return call("revokeReadFile",{sid,workspaceId:ws,confirm:true});
+      },"btn danger")));
+    })));
+  }
   for(const req of current.pending){
+   const allowed=project()&&req.canAllowOnce===true&&view.capabilities?.canAllowTools===true&&current.toolPolicy==="chosen-file"&&req.action==="read"&&arr(req.resources).length===1&&req.resources[0]===current.readFileLabel;
+   const requestOnce=()=>{
+    const ws=view.workspace?.id,file=current.readFileLabel,m=current.model;
+    if(!allowed||!ws)return;
+    openPanel(t("Дозволити одне читання?","Allow one read?"),
+     el("strong","",file),p(t("Вміст цього файлу зможе отримати модель ","The contents of this file may be received by ")+m.providerID+" / "+m.id+"."),
+     p(t("Цей дозвіл не поширюється на інші дії, файли або наступні запити.","This does not allow any other action, file, or future request.")),
+     controls(link(t("Назад","Back"),()=>dialog.close()),btn(t("Дозволити це читання","Allow this read"),()=>{
+      const v=view,match=arr(v.current?.pending).find(x=>x.id===req.id);
+      if(!activeView()||v.workspace?.id!==ws||v.current?.id!==sid||v.current?.readFileLabel!==file||match?.canAllowOnce!==true||v.current?.model?.providerID!==m.providerID||v.current?.model?.id!==m.id||v.current?.model?.variant!==m.variant){dialog.close();return}
+      return call("reply",{sid,rid:req.id,decision:"once",workspaceId:ws,confirm:true});
+     },"btn primary")));
+   };
    const decide=decision=>call("reply",{decision,sid,rid:req.id});
-   page.append(div("permission",el("h3","",project()?t("Запит інструмента заблоковано","Tool request blocked"):t("Тестовий запит дозволу","Simulated permission request")),
-    div("access-summary",el("strong","",req.action),p(arr(req.resources).join(", "))),p(project()?t("У робочому чаті інструменти вимкнені. Цей запит можна лише відхилити.","Tools are disabled in project chat. This request can only be rejected."):t("Дозвіл стосується лише цього запиту. Імітатор не відкриває файли.","This decision applies only to this request. The simulator does not open files.")),
-    controls(btn(t("Відхилити","Reject"),()=>decide("reject")),project()?null:btn(t("Дозволити раз","Allow once"),()=>decide("once")))));
+   page.append(div("permission",el("h3","",project()?(allowed?t("Запит на читання файлу","File read requested"):t("Запит інструмента заблоковано","Tool request blocked")):t("Тестовий запит дозволу","Simulated permission request")),
+    div("access-summary",el("strong","",req.action),p(arr(req.resources).join(", "))),p(project()?(allowed?t("Перевірте файл та одержувача перед дозволом.","Review the file and recipient before allowing."):t("Для цього запиту немає дозволу. Його можна лише відхилити.","This operation is outside the granted scope. It can only be rejected.")):t("Дозвіл стосується лише цього запиту. Імітатор не відкриває файли.","This decision applies only to this request. The simulator does not open files.")),
+    controls(btn(t("Відхилити","Reject"),()=>decide("reject")),project()?(allowed?btn(t("Переглянути запит","Review request"),requestOnce):null):req.canAllowOnce===false?null:btn(t("Дозволити раз","Allow once"),()=>decide("once")))));
   }
   const box=el("textarea","");box.maxLength=1600;box.rows=2;
   box.placeholder=project()?t("Запит до обраної моделі…","Message the selected model…"):t("Тестове повідомлення…","Test message…");
   box.setAttribute("aria-label",box.placeholder);
-  box.value=drafts.get(sid)??(globalThis.hubHome?.takeDraft?.()??"");
-  const canSend=()=>can("canPrompt")&&view.current?.id===sid&&current.queue.length<8&&box.value.trim()&&uncertain.get(sid)!==box.value;
+  const phaseStore=persist?hubChatDrafts.state(persist):null;
+  let fromHome="";
+  if(!drafts.get(sid)&&(!persist||phaseStore==="saved"))fromHome=globalThis.hubHome?.takeDraft?.()||"";
+  box.value=drafts.get(sid)||fromHome;
+  // An unacknowledged private read must never overwrite a previous draft or consume a Home handoff.
+  box.disabled=Boolean(persist&&phaseStore==="loading");
+  const canSend=()=>!box.disabled&&can("canPrompt")&&view.current?.id===sid&&current.queue.length<8&&box.value.trim()&&uncertain.get(sid)!==box.value;
   const count=el("small","chat-count");
   const unlock=link(t("Я перевірив історію · розблокувати повтор","I checked the history · unlock resend"),()=>{
    uncertain.delete(sid);notice="";paint();
@@ -379,16 +469,26 @@ const chatHost=(()=>{
   const presets=select(t("Сценарій","Scenario"),[["",t("Тестові сценарії","Test scenarios")],
     ["/permission",t("Дозвіл","Permission")],["/slow",t("Очікування","Wait")],["/reconnect",t("Обрив SSE","SSE disconnect")],
     ["/format",t("Код і зміни","Code and diff")],["/fail",t("Помилка","Error")],["/timeout",t("Втрата ACK","Lost ACK")]],"",value=>{if(value){box.value=value;box.oninput();box.focus()}presets.value=""});
-  const attachments=content()?.attachmentPanel({sid,persist,changed:()=>{if(persist)hubChatDrafts.change(persist)},isCurrent:()=>activeView()&&view?.current?.id===sid,getDraft:()=>drafts.get(sid)??"",apply:next=>{if(activeView()&&view?.current?.id===sid){drafts.set(sid,next);paint()}}});
+  const attachments=box.disabled?null:content()?.attachmentPanel({sid,persist,changed:()=>{if(persist)hubChatDrafts.change(persist)},isCurrent:()=>activeView()&&view?.current?.id===sid,getDraft:()=>drafts.get(sid)??"",apply:next=>{if(activeView()&&view?.current?.id===sid){drafts.set(sid,next);paint()}}});
   page.append(div("composer",box,attachments,div("row between wrap",project()?el("small","",t("Потрібне підтвердження","Confirmation required")):presets,controls(count,current.active?
     btn(t("Зупинити","Stop"),()=>call("interrupt",{sid}),"btn danger"):null,button))));
   if(persist){const info=el("small","chat-storage-status");info.setAttribute("role","status");page.querySelector(".composer").append(info);
-   persist.status(hubChatDrafts.state(persist));void hubChatDrafts.restore(persist)}
+   persist.status(hubChatDrafts.state(persist));void hubChatDrafts.restore(persist);
+   if(fromHome){
+    const k=persist.ws+"\n"+sid;homePending.set(k,fromHome);
+    Promise.resolve(hubChatDrafts.change(persist,true)).then(ok=>{
+     if(ok&&homePending.get(k)===fromHome&&drafts.get(sid)===fromHome)globalThis.hubHome?.ackDraft?.(fromHome);
+     if(homePending.get(k)===fromHome)homePending.delete(k);
+    });
+   }
+  }
   const saved=scrollBySession.get(sid);
   transcript.scrollTop=saved==null?transcript.scrollHeight:saved;
+  if(anchor?.sid===sid){const node=transcript.querySelector('.bubble[data-position="'+String(anchor.index)+'"]');if(node)transcript.scrollTop+=node.getBoundingClientRect().top-anchor.y;anchor=null}
   if(focused&&sameSession){box.focus({preventScroll:true});box.setSelectionRange(...caret)}
  }
  return {
+  openWorkspace(){requestedWorkspace=true;if(activeView()&&view)openRequestedCatalog();else go("chat")},
   openCatalog(kind="models"){requestedCatalog=Object.hasOwn(sectionNames(),kind)?kind:"models";if(activeView()&&view)openRequestedCatalog();else go("chat")},
   mount(section){
    clearTimeout(poll);page=section;page.className="chat";last="";paint();

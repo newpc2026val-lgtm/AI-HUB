@@ -81,7 +81,9 @@ class Fixture:
         entry["history"].append(dict(id=item["id"],type="user",text=text))
         self.emit("session.execution.started",sid)
         if text=="/permission":
-            request=dict(id="per_"+str(next(self.serial)),action="read",resources=["synthetic/example.txt"])
+            rules=entry["info"].get("permissions",[])
+            chosen=next((r["resource"] for r in rules if r.get("action")=="read" and r.get("effect")=="ask"),None)
+            request=dict(id="per_"+str(next(self.serial)),action="read",resources=[chosen or "synthetic/example.txt"])
             entry["pending"]=[dict(request,sessionID=sid)]
             self.emit("permission.asked",sid,**request)
         elif text!="/slow":
@@ -183,7 +185,11 @@ class Fixture:
             return {"data":{sid:{"type":"running"} for sid,e in self.data.items() if e["active"]}}
         if path=="/api/session":
             if method=="GET":
-                return dict(data=[e["info"] for e in self.data.values()],cursor={})
+                rows=[e["info"] for e in reversed(list(self.data.values()))]
+                start=query.get("cursor",["p-0"])[0]
+                if not start.startswith("p-") or not start[2:].isdigit():raise Fault(400)
+                n=int(start[2:]);end=n+20
+                return dict(data=rows[n:end],cursor={"next":"p-"+str(end)} if end<len(rows) else {})
             only("POST")
             model=body["model"]
             if model.get("id") not in MODELS or model.get("providerID")!=PROVIDER or body["location"]!={"directory":self.directory}:

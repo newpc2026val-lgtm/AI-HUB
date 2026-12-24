@@ -47,3 +47,16 @@ dist/
 /core/app-icon.png
 /desktop/hub.ico
 /catalog/*.zip
+
+# Local QA images, downloaded binaries and archives are never source seeds.
+/docs/research/
+/engines/
+*.woff2
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.zip
+*.tar.gz
+*.7z

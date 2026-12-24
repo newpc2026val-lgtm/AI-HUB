@@ -22,5 +22,12 @@
     "file": "temperatures-1.0.0.zip",
     "size": 789,
     "sha256": "c99c2665fe02c3d1fd00966cda4e476a8e2b9060a26d26bcc4427d1ba493bbb7"
+  },
+  {
+    "id": "hub.telegram-preview",
+    "version": "1.0.0",
+    "file": "telegram-preview-1.0.0.zip",
+    "size": 841,
+    "sha256": "102acee9462870f3df9c58308de458657d3c04944c8f5b99d61e6aa393831151"
   }
 ]

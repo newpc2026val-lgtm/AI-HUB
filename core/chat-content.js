@@ -74,7 +74,8 @@ globalThis.hubChatContent=(()=>{
   const input=el("input","attach-local-file");
   input.type="file";input.accept=".txt,.md,text/plain,text/markdown";input.multiple=true;input.hidden=true;
   const label=t("Додати текстовий файл","Add a text file");input.setAttribute("aria-label",label);
-  const choose=ghost(t("Прикріпити текст","Attach text"),()=>input.click());
+  let replacing=null;
+  const choose=ghost(t("Прикріпити текст","Attach text"),()=>{replacing=null;input.multiple=true;input.click()});
   const group=div("actions",choose,input), list=div("stack chat-attachment-list");
   const hint=el("small","attachment-status");hint.setAttribute("role","status");
   const rows=()=>staged.get(sid)||[];
@@ -123,7 +124,7 @@ globalThis.hubChatContent=(()=>{
    const items=rows();
    list.replaceChildren(...items.map(item=>div("row between wrap chat-attachment-item",
     el("span","",item.name+" · "+item.size+" B"+(!item.file&&!item.stored?t(" · виберіть файл знову"," · choose file again"):"")),div("actions",
-    item.file||item.stored?ghost(t("Переглянути локально","Preview locally"),()=>inspect(item)):null,
+    item.file||item.stored?ghost(t("Переглянути локально","Preview locally"),()=>inspect(item)):ghost(t("Вибрати файл знову","Choose file again"),()=>{replacing=item.id;input.multiple=false;input.click()}),
     ghost(t("Прибрати","Remove"),()=>{drop(item);refresh();changed()})))));
    choose.disabled=items.length>=maximumRows;
    if(items.length)hint.textContent=t("Вибрано локально. Вміст не додається до повідомлення автоматично.","Selected locally. Contents are not automatically included in messages.");
@@ -132,6 +133,10 @@ globalThis.hubChatContent=(()=>{
   input.onchange=()=>{
    if(!isCurrent())return;
    const items=[...rows()];let skipped=0;
+   if(replacing){const item=items.find(x=>x.id===replacing),file=input.files?.[0];replacing=null;input.multiple=true;
+    if(!item||!file||nameOf(file)!==item.name||file.size!==item.size){input.value="";hint.textContent=t("Назва й розмір не збігаються. Приберіть старий запис, щоб обрати інший файл.","Name and size differ. Remove the old entry to choose a different file.");return}
+    item.file=file;item.preview=null;input.value="";refresh();changed();return;
+   }
    for(const file of Array.from(input.files||[])){
     const name=nameOf(file);
     if(!name||!/\.(txt|md)$/i.test(name)||file.size>maxBytes||items.length>=maximumRows){skipped++;continue}
@@ -168,7 +173,7 @@ globalThis.hubChatDrafts=(()=>{
  }
  async function flush(r,exit=false){
   clearTimeout(r.timer);
-  if(r.flight){await r.flight;if(r.payload)return flush(r,exit);return r.phase!=="error"}
+  if(r.flight){const ok=await r.flight;if(!ok)return false;if(r.payload)return flush(r,exit);return r.phase!=="error"}
   if(!r.payload)return r.phase!=="error";
   const item=r.payload;r.payload=null;
   const task=(async()=>{
@@ -192,10 +197,10 @@ globalThis.hubChatDrafts=(()=>{
   try{
    const data=await api({op:"readDraft",workspaceId:ctx.ws,sid:ctx.sid});
    if(states.get(k)!==r)return;
-   if(!r.dirty)ctx.restore(typeof data.text==="string"?data.text:"",Array.isArray(data.files)?data.files:[]);
-   r.phase="ready";notifyState(ctx,"saved");
-   if(r.dirty){r.payload=snapshot(r.ctx);await flush(r)}
-  }catch{r.phase="unreadable";notifyState(ctx,"failed")}
+   const alreadyDirty=r.dirty;r.phase="ready";if(!alreadyDirty)ctx.restore(typeof data.text==="string"?data.text:"",Array.isArray(data.files)?data.files:[]);
+   notifyState(ctx,r.payload||r.flight?"saving":"saved");
+   if(alreadyDirty){r.payload=snapshot(r.ctx);await flush(r)}
+  }catch{r.phase="unreadable";ctx.refresh?.();notifyState(ctx,"failed")}
  }
  async function selection(ctx,onRestore){
   if(selected.has(ctx.ws))return;selected.add(ctx.ws);
@@ -223,11 +228,13 @@ globalThis.hubChatDrafts=(()=>{
   for(const r of states.values())if(r.phase!=="loading"&&r.phase!=="unreadable"&&(r.payload||r.flight))waits.push(flush(r,exit));
   return (await Promise.all(waits)).every(Boolean);
  }
+ function reset(ws){selected.delete(ws);for(const [k,r] of states){if(k.startsWith(ws+"\n")){clearTimeout(r.timer);states.delete(k)}}}
  function forget(ws,sid){
   const k=key(ws,sid),r=states.get(k);if(r)clearTimeout(r.timer);states.delete(k);
  }
  window.addEventListener("pagehide",()=>{void flushAll(true)});
  window.addEventListener("blur",()=>{void flushAll()});
- return Object.freeze({restore,change,selection,remember,copy,openCopy,state,flushAll,forget});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)void flushAll(true)});
+ return Object.freeze({restore,change,selection,remember,copy,openCopy,state,flushAll,forget,reset});
 })();
 

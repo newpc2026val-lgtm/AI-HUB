@@ -1,0 +1,78 @@
+{
+  "manifestVersion": 1,
+  "hubApi": "1.1",
+  "id": "local.focus-panel",
+  "version": "1.0.0",
+  "name": {
+    "uk": "Робочі налаштування",
+    "en": "Work preferences"
+  },
+  "summary": {
+    "uk": "Навчальний приклад: вибір способу роботи, збережений на цьому ПК.",
+    "en": "Author example: work preferences stored on this computer."
+  },
+  "permissions": [
+    "module.storage"
+  ],
+  "contributes": [
+    "sidebar.items@1",
+    "navigation.routes@1",
+    "home.cards@1"
+  ],
+  "view": {
+    "type": "workspace",
+    "label": {
+      "uk": "Мій робочий режим",
+      "en": "My work mode"
+    },
+    "icon": "check",
+    "fields": [
+      {
+        "id": "intro",
+        "type": "note",
+        "label": {
+          "uk": "Про приклад",
+          "en": "About this example"
+        },
+        "text": {
+          "uk": "Це локальні налаштування. Вони не запускають таймер, застосунки чи зовнішні дії.",
+          "en": "These local preferences do not start timers, applications or external actions."
+        }
+      },
+      {
+        "id": "summary",
+        "type": "toggle",
+        "label": {
+          "uk": "Підсумок сесії",
+          "en": "Session summary"
+        },
+        "default": false
+      },
+      {
+        "id": "duration",
+        "type": "choice",
+        "label": {
+          "uk": "Тривалість сесії",
+          "en": "Session length"
+        },
+        "options": [
+          {
+            "id": "short",
+            "label": {
+              "uk": "Коротка",
+              "en": "Short"
+            }
+          },
+          {
+            "id": "long",
+            "label": {
+              "uk": "Довга",
+              "en": "Long"
+            }
+          }
+        ],
+        "default": "short"
+      }
+    ]
+  }
+}

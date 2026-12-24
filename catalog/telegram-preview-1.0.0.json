@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 1,
+  "hubApi": "1.1",
+  "id": "hub.telegram-preview",
+  "version": "1.0.0",
+  "name": {
+    "uk": "Чат-бот Telegram",
+    "en": "Telegram Chatbot"
+  },
+  "summary": {
+    "uk": "Локальний макет: огляд, навчальна модерація та параметри. Без підключення до Telegram.",
+    "en": "Local preview: overview, training moderation and settings. No connection to Telegram."
+  },
+  "permissions": [],
+  "contributes": [
+    "sidebar.items@1",
+    "navigation.routes@1"
+  ],
+  "view": {
+    "type": "telegram-preview",
+    "icon": "activity",
+    "label": {
+      "uk": "Чат-бот Telegram",
+      "en": "Telegram Chatbot"
+    }
+  }
+}

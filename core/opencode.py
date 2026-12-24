@@ -159,15 +159,22 @@ class OpenCode:
             query["cursor"]=cursor
         return self.call("GET","/session?"+urlencode(query))
 
-    def create(self,title,model,agent=None,real=False):
+    def create(self,title,model,agent=None,real=False,read_path=None):
         body={"title":title,"location":{"directory":self.directory},"model":model}
         if agent is not None: body["agent"]=agent
         if real:
             # Text exchange only until native tool containment is independently verified.
             body["permissions"]=[{"action":"*","resource":"*","effect":"deny"}]
+            if read_path is not None:
+                # Exact canonical path from native file chooser, never supplied by a renderer.
+                body["permissions"].append({"action":"read","resource":read_path.as_posix(),"effect":"ask"})
             body["metadata"]={"hub.session":"interactive-v1"}
         if model is None:body.pop("model")
-        return self.call("POST","/session",body)["data"]
+        row=self.call("POST","/session",body)["data"]
+        if real and row.get("permissions")!=body["permissions"]:
+            self.delete(ident(row.get("id")))
+            raise EngineError("permission-contract")
+        return row
 
     def integration(self,method,iid,path="",body=None):
         from urllib.parse import quote
@@ -347,8 +354,8 @@ import os, subprocess, sys
 # pipe (including TerminateProcess); never signal an arbitrary PID.
 if sys.stdin.buffer.readline(8) != b"START\n":
     raise SystemExit(2)
-exe,port=sys.argv[1:]
-child=subprocess.Popen([exe,"serve","--hostname","127.0.0.1","--port",port],
+exe,port,directory=sys.argv[1:]
+child=subprocess.Popen([exe,"serve","--hostname","127.0.0.1","--port",port],cwd=directory,
     stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
     creationflags=subprocess.CREATE_NO_WINDOW)
 try:
@@ -370,8 +377,8 @@ class OwnedProcess:
         import _winapi as w, subprocess, sys, queue, threading
         self.proc=self.handle=None
         try:
-            self.proc=subprocess.Popen([sys.executable,"-I","-S","-B","-c",_WATCH,str(exe),str(port)],
-                env=env,cwd=directory,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+            self.proc=subprocess.Popen([sys.executable,"-I","-S","-B","-c",_WATCH,str(exe),str(port),directory],
+                env=env,cwd=exe.parent,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
             self.proc.stdin.write(b"START\n")
             self.proc.stdin.flush()
@@ -426,11 +433,10 @@ class OwnedProcess:
 
 
 class SignedOfflineRuntime:
-    """Starts only the immutable bundled engine. No ambient home, plugins or provider access.
-
-    This mode is restricted to catalog/session *listing*. The bridge refuses
-    generation, permissions, tool calls and arbitrary destinations. OS trust
-    verification is independent of the engine's network/API surface.
+    """Owns a checked bundled/managed engine and its restricted environment.
+    Inspection is offline/read-only. A user-granted project is a separate mode:
+    prompts/sign-in are opt-in and never borrow the caller's ambient home.
+    No OS-level filesystem or network sandbox is claimed.
     """
     def __init__(self, root, workspace=None, *, managed=None):
         import os, tempfile
@@ -517,6 +523,41 @@ class SignedOfflineRuntime:
         finally:
             engine.close()
         return proof
+
+    @classmethod
+    def probe_migrated_profile(cls,exe,profile_dir,expected_version):
+        # Internal only, for a not-yet-active offline migration copy. No active
+        # profile, personal directory or renderer-selected path may enter here.
+        from pathlib import Path
+        from types import SimpleNamespace
+        from core.engine_updates import version
+        from core.registry import guard
+        import os
+        version(expected_version)
+        check(os.name=="nt","platform")
+        base=guard(Path(profile_dir))
+        exe=guard(Path(exe))
+        stage=base.parent.parent
+        scratch=stage.parent
+        managed=scratch.parent
+        check(base.name=="hub-workspace-profile" and base.parent.name=="profile" and
+              stage.name.startswith("migration-") and scratch.name=="scratch" and managed.name=="managed" and
+              managed.parent.name=="engines" and managed.parent.parent.name=="runtime" and
+              exe==managed/"slots"/expected_version/"opencode.exe" and base.is_dir(),"migration-scope")
+        cls._check_policy()
+        e=cls.__new__(cls)
+        e.proc=e.profile=e.lease=e.workspace=e.client=None
+        e.managed=SimpleNamespace(executable=exe,version=expected_version)
+        e.version=expected_version;e.base=base;e.interactive=False
+        try:
+            e._start()
+            info=e.client.call("GET","/info")
+            check(e.client.verified and info.get("pid")==e.proc.pid and info.get("version")==expected_version,"migration-identity")
+            catalog,errors=e.client.discover()
+            check(not errors and catalog["agents"] and not catalog["mcp"],"migration-contract")
+            # Never open/read existing messages; no inference, tools, real user files or external destinations.
+            return True
+        finally:e.close()
 
     def _start(self):
         from contextlib import contextmanager

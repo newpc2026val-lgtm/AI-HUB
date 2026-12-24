@@ -1,3 +1,9 @@
+# Historical notes: OpenCode pilot 0.3.0
+
+This document records the earlier fixture-first pilot. It is **not** the current Core feature list. For the 0.4.0-dev Windows host, isolated signed-engine tests, workspace capabilities, and remaining gaps, see [the current capability matrix](docs/engine-capabilities.md) and [the project README](README.md). A real provider message using a personal account was not part of these tests.
+
+---
+
 # OpenCode у Hub Core 0.3.0
 
 ## Перевірка через вікно

@@ -4,6 +4,7 @@ const dialog = $("dialog"), main = $("main");
 let state, lang="uk", tab="catalog", query="", busy=false, timer;
 const t=(ua,en)=>lang==="uk"?ua:en;
 const paths={
+ navChevron:"m6 9 6 6 6-6",telegram:"m3 11 18-8-4 18-5.5-6-3.7 3 .5-5 8.5-6.6-10.2 5.5z",
  language:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-9 10h18M12 2c-4 4-4 16 0 20 4-4 4-16 0-20",palette:"M5.5 18.5A9 9 0 1 1 20 14H16a2 2 0 0 0-2 2l.5 2A2.8 2.8 0 0 1 12 21a9 9 0 0 1-6.5-2.5zM7 9h.01M10.5 6.5h.01M15 7h.01M17.5 10h.01",
  chat:"M4 4h16v13H9l-5 4zM8 9h8M8 13h5",
  models:"m12 3 8 4.5v9L12 21l-8-4.5v-9zm0 9 8-4.5M12 12 4 7.5m8 4.5v9",
@@ -60,12 +61,18 @@ async function request(event){
 }
 const act=(m,op)=>request({op,id:m.id,pin:m.pin});
 let similarityView=null,similaritySlot=null,similarityVersion=null,similarityLanguage=null,thermalView=null,thermalSaving=false;
+const TG="hub.telegram-preview",tgSections=["overview","moderation","settings"];
+const tgName=k=>({overview:t("Огляд","Overview"),moderation:t("Модерація","Moderation"),settings:t("Налаштування","Settings")})[k];
+const isTelegram=m=>m?.id===TG&&m.view?.type==="telegram-preview";
+let telegramView=null,telegramSlot=null,telegramVersion=null,telegramLanguage=null,telegramKey=null,telegramExpanded=null;
+const isWorkspace=m=>m?.local===true&&m.view?.type==="workspace";
+let workspaceView=null,workspaceSaving=false;
 const isThermal=m=>m?.id==="hub.temperatures" && m.view?.type==="temperatures";
 const isSimilarity=m=>m?.id==="hub.model-similarity" && m.view?.type==="model-similarity";
 const contributes=(m,slot)=>m.contributes.includes(slot+"@1");
 function nav(){
  let rows=[["home",t("Головна","Home"),"home"],["chat",t("Чат","Chat"),"chat"],["models",t("Моделі","Models"),"models"],["modules",t("Модулі","Modules"),"modules"],
- ...state.items.filter(m=>m.enabled&&!isSimilarity(m)).map(m=>[m.id,m.name[lang],m.view.icon])];
+ ...state.items.filter(m=>m.enabled&&!isSimilarity(m)).map(m=>[m.id,m.name[lang],isTelegram(m)?"telegram":m.view.icon])];
  const index=id=>state.order.includes(id)?state.order.indexOf(id):9999;
  return rows.sort((a,b)=>index(a[0])-index(b[0]));
 }
@@ -89,7 +96,7 @@ const accentOptions=[["blue","Синій","Blue"],["sky","Блакитний","S
 const languageOptions=[["uk","Українська","Українська"],["en","English","English"]];
 let prefTarget=null,prefWriting=false,prefFlight=null;
 function queuePrefs(){
- if(prefFlight||busy||thermalSaving||!prefTarget||!state)return;
+ if(prefFlight||busy||thermalSaving||workspaceSaving||!prefTarget||!state)return;
  prefFlight=flushPrefs().finally(()=>{prefFlight=null;if(prefTarget&&!busy)queuePrefs()});
 }
 const getPrefs=()=>({...prefDefaults,...state?.preferences,...prefTarget});
@@ -204,7 +211,8 @@ function engineUpdatePanel(){
   if(snap.staged)add(t("Застосувати","Apply"),"activate");
   if(snap.canRollback)add(t("Відкотити","Roll back"),"rollback");
   const msg=el("p","remote-msg",message||(snap.error?reason(snap.error):""));msg.setAttribute("role","status");
-  body.replaceChildren(ver,...(meta.children.length?[meta]:[]),lbl,acts,...(msg.textContent?[msg]:[]));
+  const migration=snap.profileMigration==="unavailable"?p(t("Якщо історію не можна безпечно перенести, Hub не перемикає версію.","Hub will not switch versions if session history cannot be safely migrated.")):null;
+  body.replaceChildren(ver,...(meta.children.length?[meta]:[]),lbl,acts,...(migration?[migration]:[]),...(msg.textContent?[msg]:[]));
  }
  async function send(op,extra={}){
   if(working||!snap)return;working=true;serial++;message="";draw();
@@ -232,13 +240,16 @@ function reorderDialog(){
  openPanel(t("Навігація","Navigation"),list,btn(t("Зберегти порядок","Save order"),()=>request({id:"",op:"order",order:order.map(x=>x[0])}),"btn primary"));
 }
 function preview(m,real=false){
+ if(isWorkspace(m))return div("preview preview-workspace",p(t("Локальна панель","Local panel")),div("row between",el("strong","",String(Array.isArray(m.view.fields)?m.view.fields.length:0)),icon(m.view.icon||"modules")),
+   el("small","",t("Полів у модулі","Module fields")));
+ if(isTelegram(m))return div("preview preview-telegram",p(t("Локальний попередній перегляд","Local preview")),div("row between",el("strong","",t("Чат-бот","Chatbot")),icon("telegram")),el("small","",t("Огляд · Модерація · Налаштування","Overview · Moderation · Settings")));
  if(isThermal(m))return div("preview preview-thermal",p(t("Процесор та відеокарта","CPU and GPU")),div("row between",el("strong","","CPU / GPU"),icon("activity")),el("small","",t("Огляд та налаштування","Overview and preferences")));
  if(isSimilarity(m))return div("preview preview-sim",div("row",icon("models"),el("strong","",t("1 або 3","1 or 3"))),el("small","",t("Запити для порівняння","Comparison prompts")));
  return div("preview",p(m.view.label[lang]),div("row between",el("strong","",String(real?m.value:12)),icon("wave")),
  el("small","",real?t("На цьому ПК","On this PC"):t("Приклад вигляду","Preview")));
 }
 function info(m){
- return div("module-info",div("icon",icon(m.view.icon,21)),div("",el("h3","",m.name[lang]),el("small","",(m.local?t("Локальний","Local"):t("Каталог","Catalog"))+" · v"+m.version)));
+ return div("module-info",div("icon",icon(isTelegram(m)?"telegram":m.view.icon,21)),div("",el("h3","",m.name[lang]),el("small","",(m.local?t("Локальний","Local"):t("Каталог","Catalog"))+" · v"+m.version)));
 }
 function primary(m){
  if(!m.valid)return btn(t("Перевірити","Check"),()=>request());
@@ -251,6 +262,10 @@ const slotName=slot=>({
  "home.cards@1":t("Картка на Головній","Home card"),"home.options@1":t("Опції на Головній","Home options"),
  "models.footer@1":t("На сторінці «Моделі»","Models page"),"commands.palette@1":t("Команди","Commands")
 })[slot]||slot;
+let pendingModuleDetails=null;
+globalThis.hubModuleUI=Object.freeze({details(id){
+ pendingModuleDetails=state?.items?.some(x=>x.id===id)?id:null;tab="catalog";query="";go("modules");
+}});
 function moduleStatus(m){
  const label=!m.valid?t("Пошкоджено","Damaged"):m.enabled?t("Увімкнено","Enabled"):m.installed?t("Вимкнено","Disabled"):t("Доступний","Available");
  return el("span","module-status"+(m.enabled&&m.valid?" live":""),label);
@@ -264,7 +279,7 @@ function details(m){
  openPanel(t("Про модуль","Module details"),div("module-details",
   div("module-head",info(m),moduleStatus(m)),p(m.summary[lang]),preview(m,!!m.installed),
   div("",el("h3","",t("Де з’явиться","Adds to")),div("module-slot-list",...m.contributes.map(x=>el("span","",slotName(x))))),
-  div("",el("h3","",t("Доступ","Access")),p(isThermal(m)?t("Параметри зберігаються на цьому ПК. Джерело датчиків підключається окремо.","Preferences stay on this PC. A sensor source is connected separately."):isSimilarity(m)?t("Еталони завантажуються з інтернету. Ваші відповіді залишаються на ПК.","Public references need internet. Your replies stay on this PC."):t("Власний лічильник. Без мережі й доступу до файлів.","Own counter only. No network or file access."))),
+  div("",el("h3","",t("Доступ","Access")),p(isWorkspace(m)?t("Кожне поле зберігається тільки для цього локального модуля. Код автора не виконується.","Field values are saved only for this local module. No author-supplied code is executed."):isTelegram(m)?t("Локальний макет на прикладах. Без токена, мережі та доступу до повідомлень Telegram.","Local sample preview only. No token, network, or access to Telegram messages."):isThermal(m)?t("Параметри зберігаються на цьому ПК. Джерело датчиків підключається окремо.","Preferences stay on this PC. A sensor source is connected separately."):isSimilarity(m)?t("Еталони завантажуються з інтернету. Ваші відповіді залишаються на ПК.","Public references need internet. Your replies stay on this PC."):t("Власний лічильник. Без мережі й доступу до файлів.","Own counter only. No network or file access."))),
   el("small","",m.id+" · API "+m.hubApi+" · "+(m.local?"modules/local":t("Перевірка пакета: SHA-256","Package integrity: SHA-256"))),buttons));
 }
 function card(m){
@@ -372,18 +387,38 @@ function modelsPage(s){
  void read();
 }
 function render(preserveModel=false){
+ const tgLive=state.items.find(m=>m.enabled&&m.valid&&isTelegram(m)),savedLang=getPrefs().language;
+ if(telegramView&&(!tgLive||tgLive.version!==telegramVersion||telegramLanguage!==savedLang)){
+   telegramView.dispose?.();telegramSlot=telegramView=telegramVersion=telegramLanguage=telegramKey=null;
+ }
+ if(workspaceView){workspaceView.dispose?.();workspaceView=null}
  if(thermalView){thermalView.dispose?.();thermalView=null}
  const selectedSimilarity=state.items.find(m=>isSimilarity(m)&&m.enabled&&m.valid);
  if(similarityView&&(!selectedSimilarity||selectedSimilarity.version!==similarityVersion)){similarityView.dispose?.();similarityView=similaritySlot=similarityVersion=similarityLanguage=null}
  applyAppearance(getPrefs());
- const route=location.hash.slice(1)||"home", rows=nav(), active=route==="settings"?["settings",t("Налаштування","Settings"),"settings"]:rows.find(r=>r[0]===route);
+ const hash=location.hash.slice(1)||"home",part=hash.startsWith(TG+"/")?hash.slice(TG.length+1):null,
+   tgSection=tgSections.includes(part)?part:"overview",route=tgSections.includes(part)?TG:hash,rows=nav(),active=route==="settings"?["settings",t("Налаштування","Settings"),"settings"]:rows.find(r=>r[0]===route);
  if(!active){location.replace("#modules");return}
  document.documentElement.lang=lang;
  $("nav").setAttribute("aria-label",t("Навігація","Navigation"));$("#core-version").textContent="Core "+state.core;
- $("nav").replaceChildren(...rows.map(([id,name,ic])=>{
-  const b=btn(el("span","nav-ic",icon(ic)),()=>go(id),"nav-item"+(id===route?" active":""),name);
-  b.append(el("span","",name));if(id===route)b.setAttribute("aria-current","page");return b;
- }));
+ const nodes=[];
+ for(const [id,name,ic] of rows){
+  const isTG=id===TG;
+  const b=btn(el("span","nav-ic",icon(ic)),()=>{if(isTG)telegramExpanded=true;go(id)},"nav-item"+(id===route?" active":"")+(isTG?" nav-telegram":""),name);
+  b.append(el("span","",name));if(id===route)b.setAttribute("aria-current","page");
+  if(!isTG){nodes.push(b);continue}
+  const expanded=telegramExpanded??route===TG,head=div("module-nav-head",b),sub=div("module-subnav");
+  sub.id="telegram-navigation";sub.hidden=!expanded;
+  const toggle=btn(icon("navChevron",12),()=>{telegramExpanded=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(telegramExpanded));sub.hidden=!telegramExpanded;
+    const hint=telegramExpanded?t("Згорнути розділи Telegram","Collapse Telegram sections"):t("Розгорнути розділи Telegram","Expand Telegram sections");toggle.title=hint;toggle.setAttribute("aria-label",hint)}, "module-nav-toggle",
+   expanded?t("Згорнути розділи Telegram","Collapse Telegram sections"):t("Розгорнути розділи Telegram","Expand Telegram sections"));
+  toggle.setAttribute("aria-expanded",String(expanded));toggle.setAttribute("aria-controls",sub.id);head.append(toggle);
+  for(const key of tgSections){const item=btn(tgName(key),()=>{telegramExpanded=true;go(TG+"/"+key)},"nav-sub-item");
+   item.dataset.tgKey=key;if(route===TG&&key===tgSection)item.setAttribute("aria-current","page");sub.append(item)}
+  nodes.push(head,sub);
+ }
+ $("nav").replaceChildren(...nodes);
+ globalThis.hubHome?.sidebar?.();
  const gear=btn(icon("settings"),()=>go("settings"),"btn ghost sm gear"+(route==="settings"?" active":""),t("Налаштування","Settings"));
  if(route==="settings")gear.setAttribute("aria-current","page");
  const isDark=["dark","graphite"].includes(getPrefs().theme);
@@ -403,13 +438,41 @@ function render(preserveModel=false){
  })[code]));
  if(route==="settings")return settingsPage(s);
  if(route==="chat")return chatHost.mount(s);
- if(route==="modules")return catalog(s);
+ if(route==="modules"){
+  catalog(s);if(pendingModuleDetails){const id=pendingModuleDetails;pendingModuleDetails=null;const m=state.items.find(x=>x.id===id);if(m)details(m)}return;
+ }
  if(route==="models"){
   modelsPage(s);
   const item=state.items.find(m=>isSimilarity(m)&&m.enabled&&m.valid);if(!item)return;
   if(similaritySlot&&similarityView){s.append(similaritySlot);if(similarityLanguage!==lang){similarityView.setLanguage?.(lang);similarityLanguage=lang}return}
   const slot=div("hub-similarity-slot");slot.dataset.slot="models.footer@1";s.append(slot);
   import("/similarity/host.mjs").then(({mount})=>{if(!slot.isConnected)return;similarityView=mount(slot,{language:lang});similaritySlot=slot;similarityVersion=item.version;similarityLanguage=lang;return similarityView.ready?.()}).catch(()=>{if(slot.isConnected)slot.replaceChildren(p(t("Не вдалося відкрити модуль.","Could not open module.")),btn(t("Повторити","Retry"),()=>render()))});return;
+ }
+ const telegram=state.items.find(m=>m.id===route&&m.enabled&&m.valid&&isTelegram(m));
+ if(telegram){
+  s.classList.add("telegram-page");s.querySelector(":scope>header")?.remove();
+  if(telegramSlot&&telegramView){s.append(telegramSlot);if(telegramKey!==tgSection){telegramKey=tgSection;telegramView.select?.(tgSection)}return}
+  const host=div("hub-telegram-slot");s.append(host);
+  const sync=key=>{if(!tgSections.includes(key)||!host.isConnected)return;telegramKey=key;
+   history.replaceState(null,"","#"+TG+"/"+key);for(const b of document.querySelectorAll(".nav-sub-item[data-tg-key]")){if(b.dataset.tgKey===key)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}};
+  import("/telegram-preview/host.mjs").then(({mount})=>{if(!host.isConnected)return;telegramView=mount(host,{language:lang,initialSection:tgSection,onSectionChange:sync});telegramSlot=host;telegramVersion=telegram.version;telegramLanguage=lang;telegramKey=tgSection})
+   .catch(()=>{if(host.isConnected)host.replaceChildren(p(t("Не вдалося відкрити модуль.","Could not open module.")),btn(t("Повторити","Retry"),()=>render()))});return;
+ }
+ const localSpace=state.items.find(m=>m.id===route&&m.enabled&&m.valid&&isWorkspace(m));
+ if(localSpace){
+  s.classList.add("local-workspace-page");s.querySelector(":scope>header")?.remove();
+  const host=div("hub-local-workspace");s.append(host);
+  const save=async (field,value)=>{
+    if(!host.isConnected||workspaceSaving||typeof field!=="string")throw Error("unavailable");
+    if(prefFlight)await prefFlight;if(busy||!host.isConnected)throw Error("unavailable");workspaceSaving=true;
+    try{const r=await fetch("/action",{method:"POST",headers:{"Content-Type":"application/json","X-Hub":"pilot"},
+       body:JSON.stringify({op:"workspace-set",id:localSpace.id,revision:state.revision,pin:localSpace.pin,field,value}),signal:AbortSignal.timeout(5000)});
+     if(!r.ok)throw Error("not committed");const d=await r.json();if(!Number.isSafeInteger(d.revision)||!Array.isArray(d.items))throw Error("unknown");
+     const row=d.items.find(m=>m.id===localSpace.id);if(!row?.controls)throw Error("missing");state=d;return row.controls;
+    }finally{workspaceSaving=false;queuePrefs()}
+  };
+  import("/workspace/host.mjs").then(({mount})=>{if(host.isConnected)workspaceView=mount(host,{module:localSpace,language:lang,save})}).catch(()=>{if(host.isConnected)host.replaceChildren(p(t("Не вдалося відкрити панель.","Could not open local panel.")),btn(t("Повторити","Retry"),()=>render()))});
+  return;
  }
  const thermal=state.items.find(m=>m.id===route&&m.enabled&&m.valid&&isThermal(m));
  if(thermal){
@@ -431,6 +494,16 @@ function render(preserveModel=false){
  const home=route==="home";if(home)globalThis.hubHome?.mount(s,state);
  const rowsHere=state.items.filter(m=>m.enabled&&m.command&&(home?contributes(m,"home.cards"):m.id===route));
  const grid=div("grid");s.append(grid);
+ if(home){
+  for(const m of state.items.filter(x=>x.enabled&&x.valid&&isWorkspace(x)&&contributes(x,"home.cards"))){
+   const fields=Array.isArray(m.view.fields)?m.view.fields:[],summary=div("local-home-values");
+   for(const f of fields.filter(f=>f.type==="toggle"||f.type==="choice").slice(0,2)){
+    const v=m.controls?.[f.id],text=f.type==="toggle"?(v===true?t("Увімкнено","On"):t("Вимкнено","Off")):(f.options?.find(o=>o.id===v)?.label?.[lang]||"—");
+    summary.append(div("local-home-value",el("span","",f.label?.[lang]||f.id),el("strong","",text)));
+   }
+   const b=btn(t("Відкрити","Open"),()=>go(m.id),"text");grid.append(div("card local-home-card",info(m),summary,b));
+  }
+ }
  for(const m of rowsHere){
   const action=btn(m.command.label[lang],()=>act(m,"increment"),"btn primary counter");
   action.dataset.owner=m.id;

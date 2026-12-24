@@ -13,6 +13,8 @@ sys.path.append(str(ROOT))
 from core.catalog_host import CatalogHost
 from core.chat import Bridge
 from core.thermal import asset as thermal_asset
+from core.workspace import asset as workspace_asset
+from core.telegram_preview import asset as telegram_asset
 from core.engine_update_control import EngineUpdateControl
 from core.similarity import SimilarityBridge, asset as similarity_asset
 from core.opencode import EngineError
@@ -57,6 +59,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return self.respond(403, b"{}")
+        if self.path in ("/workspace/host.mjs","/workspace/workspace.css"):
+            item=workspace_asset(self.path)
+            return self.respond(200,*item) if item else self.respond(404,b"{}")
+        if self.path in ("/telegram-preview/host.mjs","/telegram-preview/telegram.css"):
+            item=telegram_asset(self.path)
+            return self.respond(200,*item) if item else self.respond(404,b"{}")
         if self.path in ("/thermal/host.mjs","/thermal/thermal.css"):
             item=thermal_asset(self.path)
             return self.respond(200,*item) if item else self.respond(404,b"{}")

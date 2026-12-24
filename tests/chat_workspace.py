@@ -60,9 +60,10 @@ def build(scene):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scene", choices=["catalog", "chat", "workspace", "oauth", "formatted"], default="chat")
+    parser.add_argument("--scene", choices=["catalog", "chat", "workspace", "oauth", "formatted", "session", "picker", "history"], default="chat")
     parser.add_argument("--evidence", action="store_true")
     parser.add_argument("--compact", action="store_true")
+    parser.add_argument("--small", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="session-chat-workspace-", dir=TESTS,ignore_cleanup_errors=False) as temp:
         work = Path(temp)
@@ -72,8 +73,8 @@ def main():
         argv = [exe, "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                 "--disable-sync", "--disable-extensions", "--disable-background-networking", "--disable-component-update",
                 "--metrics-recording-only", "--host-resolver-rules=MAP * ~NOTFOUND", "--user-data-dir=" + str(work / "profile"),
-                "--window-size=" + ("720,700" if args.compact else "1220,800"), "--hide-scrollbars",
-                "--virtual-time-budget=13000", "--run-all-compositor-stages-before-draw", "--dump-dom"]
+                "--window-size=" + ("580,600" if args.small else "720,700" if args.compact else "1220,800"), "--hide-scrollbars",
+                "--virtual-time-budget=22000", "--run-all-compositor-stages-before-draw", "--dump-dom"]
         screenshot = work / "capture.png"
         if args.evidence:
             argv.append("--screenshot=" + str(screenshot))
@@ -85,7 +86,7 @@ def main():
         checks=re.search(r'<body[^>]* data-checks="([^"]+)"',dom)
         summary=html.unescape(result[1]) if result else "no-result"
         cases=json.loads(html.unescape(checks[1])) if checks else []
-        print("Browser:", Path(exe).name, "scene:",args.scene,"window:", "compact" if args.compact else "wide")
+        print("Browser:", Path(exe).name, "scene:",args.scene,"window:", "small" if args.small else "compact" if args.compact else "wide")
         for case in cases:
             print("PASS:", case)
         print("Verdict:",summary, "browser exit:",p.returncode, flush=True)
@@ -96,7 +97,7 @@ def main():
             assert data[:8]==b"\x89PNG\r\n\x1a\n" and len(data)>10_000
             dest=ROOT/"docs"/"research"/"visual"/"previews"
             dest.mkdir(parents=True,exist_ok=True)
-            out=dest/("chat-"+args.scene+("-compact" if args.compact else "")+".png")
+            out=dest/("chat-"+args.scene+("-small" if args.small else "-compact" if args.compact else "")+".png")
             out.write_bytes(data)
             print("Synthetic app-only preview:",out.name,len(data),"bytes")
 

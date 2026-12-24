@@ -64,6 +64,9 @@ class EngineUpdateControl:
         self.base_archive=Path(baseline_archive) if baseline_archive is not None else (
                           registry.ROOT/"engines"/"opencode"/"versions"/bootstrap.version/u.ASSET)
         self.legacy_profile=self.root/"runtime"/"engines"/"hub-workspace-profile"
+        if migrate is None and store is None:
+            from .engine_migration import default_for
+            migrate=default_for(self.root)
         self.migrate=migrate
         self.idle_guard=idle_guard
         self._mtx=threading.Lock()
@@ -97,6 +100,7 @@ class EngineUpdateControl:
                 "active":active,"bootstrap":self.bootstrap.version,"previous":managed["previous"],
                 "candidate":candidate,"staged":s["staged"],"heldVersion":s["hold"],
                 "status":s["status"],"lastChecked":_iso(s["checked"]),"nextCheck":_iso(s["next"]) if s["policy"]!="manual" else None,
+                "profileMigration":"verified-known-schema" if callable(self.migrate) else "unavailable",
                 "canRollback":managed["previous"] is not None and u.version(managed["previous"])<u.version(active)}
 
     def status(self):
@@ -105,7 +109,7 @@ class EngineUpdateControl:
         except Exception:
             return {"ok":False,"error":"update-failed","revision":0,"policy":"manual","active":None,
                     "bootstrap":self.bootstrap.version,"previous":None,"candidate":None,"staged":None,
-                    "heldVersion":None,"status":"error","lastChecked":None,"nextCheck":None,"canRollback":False}
+                    "heldVersion":None,"profileMigration":"unavailable","status":"error","lastChecked":None,"nextCheck":None,"canRollback":False}
 
     def _error(self,err):
         return {**self.status(),"ok":False,"error":err}
@@ -230,7 +234,7 @@ class EngineUpdateControl:
 
     def _due(self,s,now):
         if s["policy"]=="manual":return False
-        return s["next"]<=now or (s["policy"]=="auto" and 0<s["retryApply"]<=now and s["staged"] and not s["hold"])
+        return s["next"]<=now or (s["policy"]=="auto" and 0<s["retryApply"]<=now and s["staged"] and s["staged"]!=s["hold"])
 
     def tick(self):
         """A single unattended pass; disabled by default, six-hour stable check, bounded offline backoff.

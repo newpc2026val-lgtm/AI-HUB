@@ -3,6 +3,7 @@ import base64
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -18,6 +19,21 @@ def rejects(fn):
     try: fn()
     except (EngineError,ValueError):return
     raise AssertionError("invalid operation accepted")
+
+if len(sys.argv)>1:
+    assert sys.argv[1]=="--reopen" and len(sys.argv)==3
+    sand=Path(sys.argv[2]).resolve()
+    assert sand.parent==(ROOT/"tests").resolve() and sand.name.startswith("session-chat-drafts-")
+    b=SimpleNamespace(root=sand,connected=True,engine="opencode-workspace",_workspace_path=sand/"isolated-project",
+                      workspace={"id":"reopened-window"},sessions={"session-A":{}})
+    query={"op":"readDraft","workspaceId":"reopened-window"}
+    assert handle_draft(b,query)=={"selected":"session-A"}
+    d=handle_draft(b,{**query,"sid":"session-A"})
+    assert d["text"]=="SYNTHETIC-TEST-ONLY-86732" and "copy64" not in d and d["files"][0]["stored"]
+    assert handle_draft(b,{**query,"sid":"session-A","fileId":"file-1"})["copy64"]==base64.b64encode(b"hello world").decode()
+    assert handle_draft(b,{"op":"readHomeDraft"})=={"text":"SYNTHETIC HOME"}
+    print("New OS process: original project, selected session, saved draft, reviewed attachment and Home draft restored")
+    raise SystemExit(0)
 
 sandbox=Path(tempfile.mkdtemp(prefix="session-chat-drafts-",dir=ROOT/"tests"))
 try:
@@ -46,6 +62,7 @@ try:
     call(b,"saveDraft",sid=sid,kind="copy",fileId="file-1",copy64=body,confirm=True)
     disk=_loc(b);data=disk.read_bytes()
     assert plain.encode() not in data and b"fixture.md" not in data and b"hello world" not in data
+    subprocess.run([sys.executable,"-I","-S","-B",str(Path(__file__).resolve()),"--reopen",str(sandbox)],check=True,timeout=25)
     new=bridge("new-window")
     eq(call(new,"readDraft"),{"selected":sid})
     eq(call(new,"readDraft",sid=sid),{"text":plain,"files":[{**descriptor,"stored":True}]})

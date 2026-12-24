@@ -10,7 +10,9 @@ using System.Security.Cryptography;
 using System.Collections.Generic;
 
 [assembly: System.Reflection.AssemblyTitle("AI Sync Hub Core")]
-[assembly: System.Reflection.AssemblyVersion("0.3.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.4.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.4.0-dev")]
 [assembly: ComVisible(false)]
 
 [ComVisible(true), ClassInterface(ClassInterfaceType.None)]

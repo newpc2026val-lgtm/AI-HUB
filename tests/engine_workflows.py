@@ -168,20 +168,21 @@ class Lifecycle(unittest.TestCase):
         import _winapi as w
         run=('from pathlib import Path;import sys,time;sys.path.append(str(Path.cwd()));'
              'from core.opencode import SignedOfflineRuntime; eng=SignedOfflineRuntime(Path(sys.argv[1]));'
-             'print(eng.proc.pid,flush=True);sys.stdin.buffer.read(1)')
+             'print(eng.proc.pid,eng.proc.proc.pid,flush=True);sys.stdin.buffer.read(1)')
         with subprocess.Popen([sys.executable,"-I","-S","-B","-c",run,str(self.root)],cwd=ROOT,
                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as own:
             try:
-                line=own.stdout.readline(18)
-                self.assertTrue(line.strip().isdigit(),"No signed engine PID")
-                pid=int(line)
-                handle=w.OpenProcess(0x100000|0x1000,False,pid)
+                line=own.stdout.readline(48).strip().split()
+                self.assertEqual(len(line),2,"No signed engine and lifecycle watcher PIDs")
+                self.assertTrue(all(x.isdigit() for x in line))
+                handles=[]
                 try:
-                    self.assertEqual(w.WaitForSingleObject(handle,0),258)
-                    own.terminate()
-                    own.wait(timeout=8)
-                    self.assertEqual(w.WaitForSingleObject(handle,8000),0)
-                finally:w.CloseHandle(handle)
+                    for raw in line:handles.append(w.OpenProcess(0x100000|0x1000,False,int(raw)))
+                    self.assertTrue(all(w.WaitForSingleObject(h,0)==258 for h in handles))
+                    own.terminate();own.wait(timeout=8)
+                    for h in handles:self.assertEqual(w.WaitForSingleObject(h,8000),0)
+                finally:
+                    for h in handles:w.CloseHandle(h)
             finally:
                 own.stdin.close()
                 if own.poll() is None:own.terminate()
