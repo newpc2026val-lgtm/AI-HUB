@@ -1,0 +1,158 @@
+/* Edge interaction adapted from React Bits BorderGlow, MIT + Commons Clause.
+   https://reactbits.dev/r/BorderGlow-JS-CSS.json
+   The optional background fill is deliberately omitted: light stays at the edge. */
+/* Every theme uses the same local-light geometry. Conic masks are reserved
+   for the one focus sweep. The pointer itself owns a small radial field. */
+:is(.border-glow, .bg-surface) {
+  --b1: var(--hub-rim); --b2: var(--hub-lamp); --b3: var(--hub-sheen); --b4: var(--hub-tone);
+  --edge: 0; --ang: 45deg; --beam-x: 50%; --beam-y: 50%;
+  --beam: 146px; --spread: 24px; isolation: isolate;
+}
+.border-glow { position: relative; border-radius: 23px; }
+:is(.border-glow, .bg-surface) > :is(.bg-ring, .bg-edge) {
+  display:block; position:absolute; border-radius:inherit; pointer-events:none;
+  transition:opacity 90ms cubic-bezier(.18,.75,.26,1);
+}
+:is(.border-glow, .bg-surface) > .bg-ring {
+  inset:0; z-index:3; opacity:calc(var(--edge) / 100);
+  mask-image:radial-gradient(circle var(--beam) at var(--beam-x) var(--beam-y),
+     #000 12%, rgb(0 0 0 / .82) 39%, rgb(0 0 0 / .22) 71%, transparent 100%);
+}
+:is(.border-glow, .bg-surface) > .bg-ring::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:radial-gradient(circle var(--beam) at var(--beam-x) var(--beam-y),
+     color-mix(in srgb,var(--b3) 64%,white), var(--b2) 16%, var(--b1) 43%, var(--b4) 79%);
+  mask:linear-gradient(white,white) content-box,linear-gradient(white,white);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+:is(.border-glow, .bg-surface) > .bg-edge {
+  inset:calc(-1 * var(--spread)); z-index:2; opacity:calc(var(--edge) / 100);
+  mask-image:radial-gradient(circle calc(var(--beam) * .86) at
+   calc(var(--beam-x) + var(--spread)) calc(var(--beam-y) + var(--spread)),
+   #000, rgb(0 0 0 / .66) 32%, transparent 97%);
+}
+:is(.border-glow, .bg-surface) > .bg-edge::before {
+  content:""; position:absolute; inset:var(--spread); border-radius:inherit;
+  box-shadow:0 0 1px 1px color-mix(in srgb,var(--b1) 70%,transparent),
+    0 0 5px color-mix(in srgb,var(--b2) 64%,transparent),
+    0 0 13px 1px color-mix(in srgb,var(--b2) 33%,transparent),
+    0 0 24px 2px color-mix(in srgb,var(--b1) 16%,transparent);
+}
+:is(.border-glow, .bg-surface).sweep-active > :is(.bg-ring, .bg-edge) {
+  mask-image:conic-gradient(from var(--ang), #000, transparent 15%, transparent 85%, #000);
+  transition:none;
+}
+:is(.border-glow, .bg-surface).sweep-active > .bg-ring::after {
+  background:linear-gradient(125deg,var(--b2),var(--b3),var(--b1));
+}
+:is(.border-glow, .bg-surface):not(:hover):not(.sweep-active) > :is(.bg-ring, .bg-edge) {
+  opacity:0; transition-duration:260ms;
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active) {
+  :is(.border-glow, .bg-surface) > :is(.bg-ring,.bg-edge) {display:none}
+}
+.prompt-tray.border-glow-tray { position: relative; background: var(--tray); box-shadow: 0 0 0 1px var(--border), var(--shadow-1); }
+.prompt-tray.border-glow-tray .prompt-card, .prompt-tray.border-glow-tray:focus-within .prompt-card { box-shadow: 0 0 0 1px var(--border), var(--shadow-1); }
+.glow::after { display: none; }
+.bg-surface.glow { overflow: visible; }
+
+/* Slow accent lettering; the app icon is intentionally absent from this header. */
+.brand { padding-left: 23px; min-height: 64px; }
+.brand-name {
+  display: inline-block; font-size: 20px; font-weight: 740; letter-spacing: -.055em; line-height: 1.25;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 85%, var(--text)) 5%, var(--accent) 25%, color-mix(in srgb, var(--accent) 25%, var(--text)) 45%, var(--accent) 70%, color-mix(in srgb, var(--accent) 85%, var(--text)) 95%);
+  background-size: 260% 100%; background-clip: text; -webkit-background-clip: text; color: transparent;
+  animation: brandFlow 13s ease-in-out infinite; transition: letter-spacing .5s ease, filter .5s ease, transform .5s ease;
+}
+.brand-text:hover .brand-name { letter-spacing: -.025em; filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 28%, transparent)); transform: translateX(2px); }
+.brand-ver { font-size: 10px; margin-top: 2px; letter-spacing: .04em; opacity: .7; }
+@keyframes brandFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Keep running motion, but prohibit tweened ink/background during the
+   atomic palette frame. The single soft film supplies all theme motion. */
+html.theme-commit,html.theme-commit *,html.theme-commit *::before,html.theme-commit *::after {
+  transition-property:opacity,transform,translate,scale,rotate,filter,clip-path,grid-template-columns !important;
+}
+/* A short, real blur of the new scene; no element color transitions and no hit testing. */
+.theme-wash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:35;overflow:hidden;}
+.theme-wash[data-theme-lens]{backdrop-filter:blur(3.2px);will-change:opacity;}
+.theme-wash[data-theme-lens]::before{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 32% 16%,color-mix(in srgb,var(--theme-tint,#fff7e5) 16%,transparent),transparent 68%);}
+/* A transparent image keeps Blink from promoting the body's painted background
+   to the unclipped document canvas. The body, including its bottom pixels, is clipped. */
+html[data-hub-softcorners]{background:linear-gradient(transparent,transparent)!important;}
+html[data-hub-softcorners] body{clip-path:inset(0 round 0 0 12px 12px);}
+@media(prefers-reduced-motion:reduce), (forced-colors:active){.theme-wash{display:none}}
+/* Actual transparency with Fresnel rims and window reflections, instead of a
+   fully opaque blue gradient painted onto the avatar's face. Eyes remain opaque. */
+.mascot-zone .mascot svg > path { fill: none !important; }
+.mascot-zone { --glass-eye-top: #20364b; --glass-eye-bottom: #0c1a2b; }
+:root:is([data-theme="dark"], [data-theme="graphite"]) .mascot-zone { --glass-eye-top: #bbdef0; --glass-eye-bottom: #7bb5d4; }
+.mascot-zone .mascot svg g[clip-path] path { fill: url(#mzEye); }
+.mz-body { transform: translate(var(--tx), var(--ty)) rotate(calc(var(--rot, 0deg) + var(--tilt, 0deg))); transition: transform .4s cubic-bezier(.3,1.2,.5,1); }
+.mz-body .mascot { position: relative; z-index: 2; filter: none; }
+.mz-glass { position: absolute; inset: 9.5%; z-index: 0; border-radius: 50%; backdrop-filter: blur(.6px) saturate(1.5); -webkit-backdrop-filter: blur(.6px) saturate(1.5); }
+/* On white the shell alone is nearly invisible, so the glass keeps a light blue body; on dark it stays a tinted lens. */
+:root:not([data-theme="dark"]):not([data-theme="graphite"]) .mz-glass {
+  background: radial-gradient(58% 58% at 36% 26%, rgba(255, 255, 255, .95), rgba(190, 228, 255, .72) 46%, rgba(126, 196, 250, .6) 100%);
+  box-shadow: inset 0 -7px 16px rgba(56, 189, 248, .34), inset 0 5px 12px rgba(255, 255, 255, .9);
+}
+:root:is([data-theme="dark"], [data-theme="graphite"]) .mz-glass {
+  background: radial-gradient(58% 58% at 36% 26%, rgba(125, 211, 252, .1), rgba(37, 99, 235, .16) 54%, rgba(56, 189, 248, .24) 100%);
+}
+.mz-shell { position: absolute; inset: 7.5%; width: 85%; height: 85%; overflow: visible; z-index: 1; pointer-events: none; }
+.mz-halo { opacity: .22; background: radial-gradient(circle, #38bdf81a 20%, transparent 68%); filter: blur(7px); animation: none; }
+:root:is([data-theme="dark"], [data-theme="graphite"]) .mz-halo { background: radial-gradient(circle, #7dd3fc1f 20%, transparent 68%); }
+.mz-shadow { width: 52px; height: 8px; margin-left: -26px; background: radial-gradient(closest-side, #38bdf84d, transparent); opacity: .65; }
+.mascot-zone.hop .mz-body { animation: glassHop .65s cubic-bezier(.3,.7,.4,1); }
+@keyframes glassHop { 0%,100% { translate: 0 0; scale: 1; } 18% { translate: 0 2px; scale: 1.04 .96; } 45% { translate: 0 -19px; scale: .98 1.02; } 76% { translate: 0 0; scale: 1.03 .97; } }
+.mascot-zone.spin .mz-body { animation: none; }
+
+/* Light theme: a single compact transparent cloud, using Aceternity's billow-density shader. */
+.mz-bubble {
+  position: absolute; isolation: isolate; left: 50%; bottom: calc(100% + 4px); width: max-content; max-width: 196px;
+  min-width: 104px; padding: 12px 16px 11px; white-space: normal; overflow: visible; text-align: center; font-size: 12px; font-weight: 580; line-height: 1.45;
+  color: #172c42; background: none; border-radius: 0; box-shadow: none; backdrop-filter: none; pointer-events: none; z-index: 10;
+  transform: translateX(-50%); translate: 0 var(--cloud-offset, 0px); animation: shaderCloudIn 4.8s ease both;
+}
+.mz-bubble::before, .mz-bubble::after { display: none; }
+.mz-cloud { position: absolute; width: calc(100% + 56px); height: calc(100% + 50px); left: -28px; top: -25px; z-index: -1; filter: drop-shadow(0 6px 12px #0c223b2e); }
+.mz-cloud-fallback { position: absolute; inset: -20px; z-index: -1; width: calc(100% + 40px); height: calc(100% + 40px); }
+.mz-bubble .cb-text { position: relative; display: block; z-index: 1; }
+.mz-cloud-tail { position: absolute; width: 7px; height: 7px; left: 55%; bottom: -13px; border-radius: 50%; background: #cadff0; box-shadow: 0 2px 5px #0c223b1f; }
+.mz-cloud-tail::after { content: ""; position: absolute; width: 4px; height: 4px; left: -6px; top: 11px; border-radius: 50%; background: #cadff0cc; }
+
+/* Dark theme: no white cloud at all — a soft bluish glow carries the message instead. */
+:root:is([data-theme="dark"], [data-theme="graphite"]) .mz-bubble {
+  color: #e6f2ff; background: none; box-shadow: none; max-width: 208px; min-width: 96px; padding: 10px 14px 9px;
+  text-shadow: 0 1px 12px rgba(4, 18, 36, .6);
+}
+.mz-bubble.glow::before {
+  content: ""; display: block; position: absolute; inset: 0; z-index: -1; border-radius: 14px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(24, 52, 88, .62), rgba(11, 28, 48, .55));
+  backdrop-filter: blur(9px) saturate(1.25); -webkit-backdrop-filter: blur(9px) saturate(1.25);
+}
+.mz-bubble.glow::after {
+  content: ""; display: block; position: absolute; inset: -1px; z-index: -1; border-radius: 15px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .3), inset 0 1px 0 rgba(224, 242, 254, .22), 0 0 30px -6px rgba(56, 189, 248, .6);
+}
+.mz-glow {
+  position: absolute; inset: -30px -34px; z-index: -2; border-radius: 999px; pointer-events: none;
+  background:
+    radial-gradient(46% 52% at 50% 48%, rgba(16, 38, 66, .84), rgba(18, 44, 76, .36) 62%, rgba(18, 44, 76, 0) 84%),
+    radial-gradient(62% 68% at 50% 50%, rgba(56, 189, 248, .5), rgba(37, 99, 235, .26) 48%, rgba(37, 99, 235, 0) 78%);
+  filter: blur(13px); animation: mzGlowBreath 5.4s ease-in-out infinite;
+}
+.mz-bubble.glow .mz-cloud-tail { bottom: -18px; background: #7dd3fc; box-shadow: 0 0 10px 2px rgba(56, 189, 248, .5); }
+.mz-bubble.glow .mz-cloud-tail::after { background: #7dd3fc99; box-shadow: 0 0 6px rgba(56, 189, 248, .45); }
+@keyframes mzGlowBreath { 0%, 100% { opacity: .8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.045); } }
+@keyframes shaderCloudIn { 0% { opacity: 0; transform: translate(-50%,10px) scale(.92); } 12%,82% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .brand-name, .mz-bubble, .mz-glow { animation: none; }
+  html.theme-commit, html.theme-commit * { transition-duration: 0s !important; }
+}
+
+html.hub-still :is(.border-glow,.bg-surface) > :is(.bg-ring,.bg-edge) { display:none; }
+.home-page .border-glow {--spread:26px}
+.border-glow > .bg-ring::after {padding:1.5px}
+.bg-surface > .bg-edge::before {box-shadow:0 0 1px var(--b1),0 0 6px color-mix(in srgb,var(--b2) 45%,transparent),0 0 18px color-mix(in srgb,var(--b1) 24%,transparent)}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Sync Hub</title>
+  <link rel="modulepreload" href="/ui/js/app.js?v=__BUILD__" />
+  <link rel="modulepreload" href="/ui/js/lib.js" />
+  <link rel="modulepreload" href="/ui/js/pages/home.js" />
+  <link rel="stylesheet" href="/ui/styles.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/effects.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/desktop.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/menus.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/dubias.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/rooms.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/orbit.css?v=__BUILD__" />
+  <link rel="stylesheet" href="/ui/modules.css?v=__BUILD__" />
+  <link rel="icon" href="/ui/app-icon.png" />
+  <script>
+  try {
+    const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("hub5:"+key))??fallback}catch{return fallback}};
+    const old=get("theme54","light");
+    const mode=old==="kyiv"?"system":["light","warm","graphite","dark","system"].includes(old)?old:"light";
+    const root=document.documentElement;
+    root.dataset.themeMode=mode;
+    root.dataset.theme=mode==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;
+    if(mode!==old)localStorage.setItem("hub5:theme54",JSON.stringify(mode));
+    localStorage.removeItem("hub5:glass723");
+    let accent=get("accent54","blue");
+    if(accent==="auto")accent=sessionStorage.getItem("hub5:auto-accent")||"blue";
+    root.dataset.accent=accent;
+  } catch { document.documentElement.dataset.accent="blue"; }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="first-paint" role="status" aria-label="AI Sync Hub">
+    <aside aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></aside>
+    <div class="home-page page" aria-hidden="true"><section class="page-inner">
+      <div class="hero"><i></i><i></i></div>
+      <div class="first-prompt"><i></i><b></b><i></i></div>
+      <div class="home-below"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div>
+    </section></div>
+  </div>
+  <script type="module">
+    import("/ui/js/app.js?v=__BUILD__").catch((error) => {
+      // The main module did not load: determine the language without imports.
+      let mode="";
+      try { mode=(localStorage.getItem("hub5:lang")||"").replace(/"/g,""); } catch {}
+      const device=[navigator.language, ...(navigator.languages||[])].find(tag=>/^(uk|en)(-|$)/i.test(tag||""));
+      const en=mode==="en" || (!["uk","ru"].includes(mode) && (device ? /^en/i.test(device) : !/^Europe\/(Kyiv|Kiev)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)));
+      document.documentElement.lang=en ? "en" : "uk";
+      console.error("AI Sync Hub: UI load failed", error);
+      const root = document.getElementById("root");
+      root.style.cssText = "padding:48px;font:16px system-ui;max-width:760px;margin:auto";
+      const title = document.createElement("h1");
+      title.textContent = en ? "Could not load AI Sync Hub" : "Не вдалося завантажити AI Sync Hub";
+      const detail = document.createElement("p");
+      detail.textContent = (en ? "Refresh the window (F5). If this keeps happening, check _system/ui. " : "Оновіть вікно (F5). Якщо помилка повторюється, перевірте файли _system/ui. ") + error.message;
+      const retry = document.createElement("button");
+      retry.textContent = en ? "Try again" : "Спробувати знову";
+      retry.onclick = () => location.reload();
+      root.replaceChildren(title, detail, retry);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "id": "hub.skyline",
+  "apiVersion": 1,
+  "version": "1.0.0",
+  "title": {
+    "uk": "Skyline",
+    "en": "Skyline"
+  },
+  "description": {
+    "uk": "Наявні інструменти керування, браузера і пам’яті.",
+    "en": "Existing control, browser and memory tools."
+  },
+  "routes": [
+    "/sky",
+    "/control",
+    "/memory"
+  ],
+  "permissions": [
+    "native.skyline"
+  ],
+  "icon": "orbit",
+  "binding": {
+    "adapter": "compass.Portal",
+    "entrypoints": [
+      "compass.Portal",
+      "CompassPage"
+    ],
+    "sourcePaths": [
+      "_system/hub/compass",
+      "_system/ui/js/compass-nav.js"
+    ],
+    "sharedHost": "ember.host.Portal"
+  }
+}

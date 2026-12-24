@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "sha256": "c0b5ab0d3e8d56001fcd444181c0e3abc3699a5f1d09d8e0b1506159ca91fb3f",
+      "version": "1.0.0",
+      "path": "catalog/local.checklist/1.0.0/module.json",
+      "id": "local.checklist",
+      "size": 1574
+    }
+  ]
+}

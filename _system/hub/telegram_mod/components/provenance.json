@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "library": "stepper",
+      "file": "vendor-src/Stepper.jsx",
+      "sha256": "9df93b5e34b767652dccd0cd56341a66792db742278310958d38bd4700fb4225"
+    },
+    {
+      "library": "stepper",
+      "file": "vendor-src/Stepper.css",
+      "sha256": "417223c9c56157b27bae7d7214e3fb3a3c8da65e69c6935c6a199fc22b151436"
+    },
+    {
+      "library": "stepper",
+      "file": "notices/React-Bits-LICENSE.md",
+      "sha256": "f4c33af6739191537738662d223b68d77bc226f4b57ea883e16481d8cc5c73c9"
+    },
+    {
+      "library": "island",
+      "file": "vendor-src/status-island.tsx",
+      "sha256": "79dddc9984306e15d0e243456eab6d30d939b176f400d1da75539c529e70ecf5",
+      "blob": "0945839ef5d29427ae3fe43c48a0d08dace6ba08",
+      "source": "https://github.com/kokonut-labs/kokonutui/blob/dd1237fd589d7e91629cb3abb67670d37e232e04/components/kokonutui/status-island.tsx"
+    },
+    {
+      "library": "island",
+      "file": "notices/Kokonut-Status-Island-LICENSE.txt",
+      "sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "blob": "c5ec4f31444e458c6662d6fecd38c01b9afe42db",
+      "source": "https://github.com/kokonut-labs/kokonutui/blob/dd1237fd589d7e91629cb3abb67670d37e232e04/LICENSE"
+    }
+  ],
+  "originalSourcesRendered": true,
+  "network": false,
+  "qtWebChannel": false
+}

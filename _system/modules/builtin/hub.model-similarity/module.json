@@ -1,0 +1,36 @@
+{
+  "id": "hub.model-similarity",
+  "apiVersion": 1,
+  "version": "1.0.0",
+  "title": {
+    "uk": "Тест схожості моделі",
+    "en": "Model similarity test"
+  },
+  "description": {
+    "uk": "Наявний тест у нижній частині сторінки «Моделі».",
+    "en": "Existing test at the end of the Models page."
+  },
+  "routes": [
+    "/models/dubias"
+  ],
+  "permissions": [
+    "native.model-similarity"
+  ],
+  "icon": "sparkles",
+  "binding": {
+    "adapter": "hub_runtime.services.dubias_online",
+    "entrypoints": [
+      "hub_runtime.services.dubias_online.create_round",
+      "hub_runtime.services.dubias_online.verify",
+      "BenchmarkCard"
+    ],
+    "sourcePaths": [
+      "_system/hub/hub_runtime/services/dubias_online.py",
+      "_system/ui/js/benchmark.js",
+      "_system/ui/js/dubias-appearance.js",
+      "_system/ui/dubias.css",
+      "_system/ui/js/pages/models.js"
+    ],
+    "sharedHost": null
+  }
+}

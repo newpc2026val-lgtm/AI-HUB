@@ -1,0 +1,59 @@
+{
+  "id": "local.checklist",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "title": {
+    "uk": "Чекліст",
+    "en": "Checklist"
+  },
+  "description": {
+    "uk": "Короткий особистий список готовності. Не запускає програми й не передає дані.",
+    "en": "A short personal readiness checklist. Runs no programs and sends no data."
+  },
+  "permissions": [
+    "module.storage"
+  ],
+  "panel": {
+    "fields": [
+      {
+        "id": "intro",
+        "kind": "note",
+        "label": {
+          "uk": "Підготовка",
+          "en": "Preparation"
+        },
+        "text": {
+          "uk": "Познач готові кроки перед початком робочої сесії. Дані залишаються у профілі Hub.",
+          "en": "Mark ready steps before a work session. Values stay in your Hub profile."
+        }
+      },
+      {
+        "id": "workspace",
+        "kind": "toggle",
+        "label": {
+          "uk": "Робоча папка готова",
+          "en": "Workspace ready"
+        },
+        "default": false
+      },
+      {
+        "id": "notes",
+        "kind": "toggle",
+        "label": {
+          "uk": "Завдання записані",
+          "en": "Tasks written"
+        },
+        "default": false
+      },
+      {
+        "id": "review",
+        "kind": "toggle",
+        "label": {
+          "uk": "Результат перевірено",
+          "en": "Result reviewed"
+        },
+        "default": false
+      }
+    ]
+  }
+}
