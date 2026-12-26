@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "hub.pet",
+  "version": "1.0.0",
+  "title": {
+    "en": "Orbit companion",
+    "uk": "Улюбленець Orbit"
+  },
+  "entrypoints": {
+    "home": "Companion",
+    "host": "OrbitHost"
+  },
+  "files": {
+    "orbit.js": {
+      "size": 27943,
+      "sha256": "1093672e9993c1b560a0a1fd7c3b0600faf30a0486d05bb00736297ede133211",
+      "media": "text/javascript"
+    },
+    "orbit.css": {
+      "size": 15893,
+      "sha256": "99703d64e9bcfeda1d66725c8e52cabf872aca2413905944ca9a710ae988987c",
+      "media": "text/css"
+    }
+  },
+  "runtime_permissions": [],
+  "note": "First-party code package, not declarative module.json. MIT notice for owner-controlled code embedded in both source files; visual provenance not independently certified."
+}

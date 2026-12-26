@@ -1,0 +1,5 @@
+# Provenance and distribution notice
+
+Orbit is the existing project-local Hub companion, copied from the user-provided AI Sync Hub project into the prior reviewed pet-package candidate. Its presentation assets are embedded vector paths/CSS, not downloaded third-party raster media or proprietary app binaries. The package relies on existing Hub primitives at runtime; those dependencies are outside this package and retain their own licenses. The owner previously confirmed the right to distribute their program. No independent authoring record or third-party attribution was found in these three exact files; embedded visual path provenance is not independently certified.
+
+The project owner has selected MIT for their copyright-controlled original Orbit code and documentation. The full scoped grant is in LICENSE and embedded in the installable source files. This does not assert that the embedded visual paths belong to the project, license third-party artwork, or clear unrelated Hub vendor/brand assets. The original visual-path provenance limitation remains explicit. The release hash list and provenance should accompany publication.

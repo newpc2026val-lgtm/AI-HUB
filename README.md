@@ -1,21 +1,31 @@
-# AI Sync Hub Rebuilt · 7.5.0
+# AI Sync Hub Rebuilt
 
-Приватний репозиторій вихідного коду існуючого **AI Sync Hub Rebuilt**. Це не окрема програма Core/OpenCode: збережено власне ядро, дизайн та функціональність Rebuilt.
+**7.6.0 — оглядовий знімок кваліфікованих джерел ядра.** Публічного інсталятора поки немає.
 
-У цій контрольній копії додано сторінку **Модулі** та версійовані маніфести наданих модулів. У [каталозі](catalog/index.json) є перевірений приклад декларативного пакета. [Створення власного модуля](Modules/local/AGENTS.md) · [Структура модулів](docs/MODULES.md) · [Приватний GitHub-каталог](docs/module-catalog.md).
+- [Джерела версії 7.6.0](source-releases/7.6.0/README.md): основа чистого Hub, без вбудованих додаткових модулів та без середовища виконання.
+- [Каталог декларативних модулів](catalog/index.json): чинний local.checklist 1.0.0, збережений без змін.
+- [Окремий каталог Orbit](catalog/first-party/README.md): точний пакет першої сторони з фіксованими SHA-256, який сумісне ядро може перевірити після явного вибору користувача.
 
-## Що міститься в репозиторії
+Попередні джерела 7.5.0 збережено в репозиторії та [попередньому коміті](https://github.com/newpc2026val-lgtm/AI-HUB/tree/1443c33bd80d1d1427d36aa9f7076ffbc6f7378a). Версію 7.6.0 ізольовано, щоб не змішувати код різних версій.
 
-- `app.pyw` і `_system/hub/`: наявний Python host Rebuilt, новий registry та клієнт каталогу.
-- `_system/ui/`: читабельні вихідні файли наявного інтерфейсу та нової сторінки модулів.
-- `_system/modules/builtin/`: маніфести п'яти наявних пунктів із прив'язками до їхніх початкових компонентів.
-- `catalog/`, `Modules/local/AGENTS.md`: вихідні файли каталогу та інструкція розробки локальних модулів.
-- `tests/`, `docs/`: вузькі модульні перевірки й документація.
+Чистий Hub передбачає порожній набір додаткових модулів. Публічний каталог доступний без токенів; метадані можна оновити без завантаження пакета. Завантаження не встановлює модуль: користувач окремо обирає встановлення, а згодом може його вимкнути чи ввімкнути. Для локальних декларативних модулів Hub створює інструкцію AGENTS.md зі справжнім прикладом.
 
-## Обмеження
+Зображення провайдерів у публічному варіанті замінено нейтральними авторськими позначеннями (не офіційні логотипи). Зберігається основний вигляд Hub, світла/темна теми, фон і розташування елементів. Інші модулі (Температури, Telegram, MistralEmber, Skyline та інші) не включені до ядра цієї версії. Не заявлено їхню роботу без окремого створеного й перевіреного модуля.
 
-Це **контрольна копія джерел**, а не самодостатній інсталятор, не новий дистрибутив і не підтвердження роботи всіх персональних провайдерів. Оригінальний графічний інтерфейс у робочій програмі зберігається локально. Щоб побудувати та запустити повний Rebuilt, потрібні початкові ліцензовані пакети, перевірені графічні ресурси, WebView2/PySide6, зовнішні бібліотеки та штатний пакувальник. Ця копія навмисно не містить EXE, DLL, моделей/архівів, шрифтів, бітих ресурсів, старих приватних release-backups, особистих чатів, конфігурацій, токенів або встановлених користувацьких модулів. З міркувань походження також виключено деякі сторонні мінімізовані UI-бібліотеки, графіку конекторів та HTML із вбудованими непрозорими зображеннями.
+Цей репозиторій не містить готового Setup.exe, Python/Qt runtime, CLI/SDK, драйверів, персональних чатів або секретів. Розповсюдження інсталятора, підписання та тест встановлення в чистому профілі потребують окремого завершення. Живого входу в акаунти та доступності окремих моделей цей знімок не підтверджує.
 
-Модульний реєстр керує дозволеними місцями інтерфейсу та встановленням декларативних пакетів; наявні великі модулі поки використовують перевірені компоненти всередині Rebuilt. Їхній повністю незалежний код і виконання довільних сторонніх скриптів не є частиною цієї версії.
+Ліцензію всього проєкту ще окремо не обрано. Публічна видимість файлів не створює додаткового дозволу на їх використання; ліцензії перевірених сторонніх ресурсів збережені у джерелах.
 
-Не публікуйте реальні дані користувача. Для приватного каталогу потрібен окремий дозволений доступ тільки для читання репозиторію. Сам факт доступу до GitHub у ChatGPT не означає автоматичної авторизації в Hub.
+---
+
+## English
+
+7.6.0 contains a qualified public-core source candidate, not a signed standalone installer. The historical 7.5.0 tree is preserved; the declarative catalog remains unchanged, and a separate exact host-pinned Orbit package is included. No optional module is installed by default. Neutral original provider identifiers replace proprietary logos. See the [source review and integrity notices](source-releases/7.6.0/README.md).
+
+## License scope
+
+Project-owned original 7.6.0 source is available under the scoped [MIT License](source-releases/7.6.0/LICENSE). See [third-party notices](source-releases/7.6.0/THIRD-PARTY-NOTICES.json). Orbit has a separate [scoped MIT license](catalog/first-party/hub.pet/LICENSE) and [provenance notice](catalog/first-party/hub.pet/PROVENANCE-LICENSE.md); the embedded artwork provenance remains unverified. This does not relicense the historical repository tree or its unchanged legacy catalog, third-party components, or third-party artwork.
+
+## Release integrity
+
+The 7.6.0 source pins the owner's approved public Ed25519 release-verification key. Public release notifications are metadata only; the native dialog verifies selected local release manifests and packages and can stage an inert pending copy only on explicit approval. No automatic installation or Windows Authenticode claim. See [release review](source-releases/7.6.0/README.md#release-review-and-integrity).

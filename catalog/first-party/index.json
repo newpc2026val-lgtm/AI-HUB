@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "id": "hub.pet",
+      "version": "1.0.0",
+      "manifestHash": "c184dcd4dc154ec9dffe87ba9bb6aa4fce1f279fecb56bbee3f623302a2373d8",
+      "files": [
+        {
+          "name": "first-party-package.json",
+          "size": 767,
+          "sha256": "c184dcd4dc154ec9dffe87ba9bb6aa4fce1f279fecb56bbee3f623302a2373d8"
+        },
+        {
+          "name": "orbit.css",
+          "size": 15893,
+          "sha256": "99703d64e9bcfeda1d66725c8e52cabf872aca2413905944ca9a710ae988987c"
+        },
+        {
+          "name": "orbit.js",
+          "size": 27943,
+          "sha256": "1093672e9993c1b560a0a1fd7c3b0600faf30a0486d05bb00736297ede133211"
+        }
+      ]
+    }
+  ]
+}

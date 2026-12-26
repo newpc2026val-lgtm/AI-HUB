@@ -1,0 +1,914 @@
+{
+  "schema": 1,
+  "version": "7.6.0",
+  "status": "qualified public-core source candidate; not standalone installer or published release",
+  "entries": {
+    "app.pyw": {
+      "sha256": "76e2004c3e26925ce290f8e1a1a40450c4563da41c879f2bdabea9b63769afd8",
+      "bytes": 13403,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/agent_cli.py": {
+      "sha256": "da8915f673e38421bdf6f3db2b39e9e19105464e3c948ac1c638cd42ef31605a",
+      "bytes": 21860,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/desktop_mark.py": {
+      "sha256": "8770a83814be1b5d7598425bc744b5affff4c5587585a817abb8da52b7373cde",
+      "bytes": 4901,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_agent.py": {
+      "sha256": "1d1a4eaf743cbc9859dad83851d3e513012fca945f3cbbd8719adf96705e901d",
+      "bytes": 8193,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_api.py": {
+      "sha256": "22a6481302ab7adfef0fb9fa89540b617b85796d2607ec914ad77aea63e2aa3f",
+      "bytes": 106456,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_core.py": {
+      "sha256": "e5f0c3679d08f40ec5cc5f61b1f3b338c5041728af93cc3f9df4ec063f670a8b",
+      "bytes": 96481,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_data_locations.py": {
+      "sha256": "68806c01f090a353836bc8549930d8035bd43826a7df8adfb1b598329cb1fdae",
+      "bytes": 12357,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_lifecycle.py": {
+      "sha256": "98a4eb88df5c29f084a9d41dc294afa0cb2db4dc140d5c049eb8b8147cb5e8b1",
+      "bytes": 6940,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_locale_ui.py": {
+      "sha256": "55cedc3c529bcac00426b8cb3cee8f2d4bc27e3e5d1fa90daeb48a8267a187f9",
+      "bytes": 6501,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_module_auth.py": {
+      "sha256": "7ac08a74e7ce8a58a23d62d4136176e6ae47a978e9c7d1f184dcfa6836a26b92",
+      "bytes": 6510,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_modules.py": {
+      "sha256": "546dd4a62adaf3463163cbabce38675e990b6d70b6f657084f3d519062879265",
+      "bytes": 39776,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_notifications.py": {
+      "sha256": "a16c8614baee03d6653d016eb58829d35a863a80ed218386e27ffab4aa19d655",
+      "bytes": 12986,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_optional_runtime.py": {
+      "sha256": "1cc1abdafc711c87a1bdd5d0768f34605e9830d0e276e89e4c046e084a0aa01e",
+      "bytes": 4427,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/__init__.py": {
+      "sha256": "9ca7c53a4ebede555f64babafe9825fa50fdcaa31d7b4a237fb4fc2b55701933",
+      "bytes": 246,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/agents/invitation.py": {
+      "sha256": "77aa48416c1e4ffe0f9f029ed29c9300f57631af5aba1b4233eb44547b7442d6",
+      "bytes": 10968,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/agents/local.py": {
+      "sha256": "23c42476627bf12885158966748be0bf55e002089494f177fc20cd43f65ff316",
+      "bytes": 23515,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/agents/models.py": {
+      "sha256": "b916088ccff5b57f9e97594382ab531b040b6b41df27c8d3362e4c2a2cf7304c",
+      "bytes": 28214,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/agents/pairing.py": {
+      "sha256": "ebe1193fba815d0d81d7ee33e05469702e13f2a8f41872627e8c02d28ada905c",
+      "bytes": 6623,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/agents/questions.py": {
+      "sha256": "f3ddfa81c356a89d7996f94c152dd27d60885c26a4063cd416c37216ee4fa7ab",
+      "bytes": 15632,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/api/activity.py": {
+      "sha256": "d56a4855e7f0e89b62f50884dcfb324b2d792aa58f0dcdb166513db0095bd043",
+      "bytes": 78238,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/api/connectors.py": {
+      "sha256": "fac97c31e1b6f122bd28a2422a191ff6e6fc00e63611e7b6eca6a91f0d8f5878",
+      "bytes": 43193,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/api/conversations.py": {
+      "sha256": "16dd534a8bba2cfc5cf82e6a3ae5c7e7b1ffc69600995bbf603430e35d653790",
+      "bytes": 74419,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/api/routes.py": {
+      "sha256": "d7c8b5cfc519fa1d833f93535093dca92ea58485df754dc125ef96d97857ecc3",
+      "bytes": 83570,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/api/security.py": {
+      "sha256": "40ac97f0892cf2ab61d03bf3203ea895861fcd14255d8d1bfc117df29dd93b26",
+      "bytes": 28734,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/attachment_upload.py": {
+      "sha256": "d4c630aa368ce8998b30f8eea19700c6f1873b5f2345b8b8d42109ee040a95f4",
+      "bytes": 1290,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/changes.py": {
+      "sha256": "caa693518723e6d32ff8bdf6605cc85464ed2512ecfc05b8d8ce83acd979c51a",
+      "bytes": 14963,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/chats.py": {
+      "sha256": "33460458e85472f6c74b8825c561b3ed3548ec29ca53097b986897122a89a580",
+      "bytes": 73451,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/guard.py": {
+      "sha256": "70eed233ef5ee41cb2358ef571fc7e7318cc86a4fccc85fe77381aeab2ace7ef",
+      "bytes": 7254,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/job_queue.py": {
+      "sha256": "bbc14b3ce65de89b3f1fe06a04d333fc4430e9831328db8fab318207c0568a2e",
+      "bytes": 13546,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/locale_hint.py": {
+      "sha256": "92e53bca5c6e983c8ca2a6c6d040fb87f8b30289d25c78d3c2813a9e142cc8b8",
+      "bytes": 2462,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_runtime/services/updates.py": {
+      "sha256": "aa8f8e2b8cda36899ef3de3add0d2a6aceaa82b962c435ad020fc7587fdf9d73",
+      "bytes": 22651,
+      "origin": "owner-approved-public-release-pin",
+      "provenance": "Exact previously reviewed local update-review implementation with owner-approved repository/public Ed25519 key and public metadata toggle pinned. No behavior change, keys used for verification only; no private key in repository."
+    },
+    "_system/hub/hub_runtime/services/windows.py": {
+      "sha256": "1bea649fbe873eff1ddaba617ff5120639c0d5212e1d3151892b4f95ed759fb0",
+      "bytes": 13023,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_shell.py": {
+      "sha256": "9a18e2f09f86d498769fa9e8e8d2be84795befbe8ce52fc38c16a6e37ef50529",
+      "bytes": 57998,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/hub_storage.py": {
+      "sha256": "f4468314c96a6b18367bb6117b8ffc0eab9565bc967cc0e1038c13c248d2da01",
+      "bytes": 19967,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/local-module-AGENTS.md": {
+      "sha256": "d4dd7df595a96d9f78675da081d876cd7b682ecf92bcf096d9c392d46ff4f3c1",
+      "bytes": 4484,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/module_catalog_remote.py": {
+      "sha256": "527dee6c35e54d645bed9bf718d8a5d850c8223485efda5e1b435df62f7f3954",
+      "bytes": 25727,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/pet_host_routes.py": {
+      "sha256": "72153108bbccdb0b22e801c5c0b9d86c1c2bd3997e762f89ad6d7cc9e83366f4",
+      "bytes": 9308,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/pet_package.py": {
+      "sha256": "168abe4f0c6f6122bb730921b032e4de45717689513e8bea836f91b07831eb99",
+      "bytes": 6983,
+      "origin": "license-only-host-pin-update",
+      "provenance": "Only the exact three artifact size/SHA host pins updated for the first, unpublished Orbit 1.0.0 package, after embedding scoped license notices. No new runtime behavior or trust."
+    },
+    "_system/hub/pet_remote_catalog.py": {
+      "sha256": "d6a2baf026e7450fcf3c60767e9d8b9ce577488eb344c1c98778f82b7c858b21",
+      "bytes": 8152,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/requirements.txt": {
+      "sha256": "04bb9a6254bae947239be8007f7f93e927e317cc9f71eafe36cc16f2c9a2528f",
+      "bytes": 282,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/route_motion.py": {
+      "sha256": "1b6bca25c2dab56d104cc867780a0abbaac387f3ab8e71110b24fc48a6532481",
+      "bytes": 9515,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_auth_worker.py": {
+      "sha256": "e03843690ca35bb7447bdf7ddcec19577f04597a96176606c3f7763d03ad1f0b",
+      "bytes": 12598,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_billing.py": {
+      "sha256": "a141cb145f0cf56f9ace6f24c91c687658e2d74b2e95d213053e48ebafc372b0",
+      "bytes": 3148,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_bridge.py": {
+      "sha256": "75421636cd33790dc3eb44e99bd51701cc31488d805b95e0914316f59910c88c",
+      "bytes": 62115,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_catalog.py": {
+      "sha256": "40a13f4de02ace40406c36e3de5ce367387d0a00c7d410eea38e7adb5cedb7dc",
+      "bytes": 2589,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_chats.py": {
+      "sha256": "63593c0a4854e1562dfb40521e7fdce0134b5c315b9feaf93f0a1882490d8b14",
+      "bytes": 6651,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_cli.py": {
+      "sha256": "25ac08089d85491409c486f14ef24d59179feb6c2f34e978d85cb1b7db88c692",
+      "bytes": 58706,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_connectors.py": {
+      "sha256": "2df4a9add9143f2adc3b028a661bb90566cbe137aac7317ed1b83519dc30630f",
+      "bytes": 9336,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_experts.py": {
+      "sha256": "6560df8094e27deae4af10049ee1280b1f539d0ec18ccd76bf72e5a3f13eece6",
+      "bytes": 9475,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_llm.py": {
+      "sha256": "a16af933435cde0fab68e75cd40dee7eda738638cdc27c245ac1e23fff73b1fb",
+      "bytes": 17291,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_models_sync.py": {
+      "sha256": "a83f6911c2e9416c7e810e6686a77f4da982cbd35b1bcf34d7193fc1a039055f",
+      "bytes": 8227,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/wb_sync.py": {
+      "sha256": "f1fca6e2332d5e529bf55f3117db89908386c42ca2b606bed4fe06742a03400f",
+      "bytes": 10134,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/hub/window_chrome.py": {
+      "sha256": "51287a5de1c880ae25bed5144f97f48c3ef0fda9e6235548f8c8d746dc3d3f3f",
+      "bytes": 11517,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/desktop-core.css": {
+      "sha256": "6572cc971b64a3aa695e35a2133e557117031110d4f4f3d6703e7b87c7c25238",
+      "bytes": 26698,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/effects.css": {
+      "sha256": "82f443e65fdfab11afa735de33a9afcc99dfc99b803e78dad826408be87784a8",
+      "bytes": 11740,
+      "origin": "qualified-overlay",
+      "provenance": "Preserve exact existing application-integrated React Bits BorderGlow adaptation and animations; official full license notice included.",
+      "frozen_rc2_sha256": "82f443e65fdfab11afa735de33a9afcc99dfc99b803e78dad826408be87784a8",
+      "reference": {
+        "source": "https://reactbits.dev/r/BorderGlow-JS-CSS.json",
+        "current_registry_sha256": "f8dcca14b71d6578502b2be23453b860b333420de01f885dffb8eef892d3fffa",
+        "license_ref": "43b795261859066fc528b547e0104a1e00524eb3",
+        "restriction": "Only application-integrated distribution, no standalone ported component resale or redistribution; original adaptation commit unrecorded."
+      }
+    },
+    "_system/ui/index.html": {
+      "sha256": "31418f3e02ce56707cc8c5fbf85d6ab0ffee58cdca61e509de81550a07160495",
+      "bytes": 3732,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/account.js": {
+      "sha256": "f1282e344dca84d42ab3a3a574838d12c5bf876e2f75a3afd38cad4771cd6615",
+      "bytes": 20482,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/agent-access.js": {
+      "sha256": "a976b4445b2b7a150a0008698e77ce928ed8f05b4d33b470d7df74bdd2dab657",
+      "bytes": 21447,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/amd.js": {
+      "sha256": "c5d72650b7fd8796511bb8b4cd1a2c2ab4429b0b7d0c8b3978d1cce0bf68622b",
+      "bytes": 7400,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/app.js": {
+      "sha256": "f2d319c52d7b54569f8429d60c8cdbb231b02a56709e5f9bc826026e27886f83",
+      "bytes": 35649,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved. Whole-application integration references React Bits and/or Kokonut UI; official license notices supplied, original exact upstream adaptation commits not recorded; not a standalone component library."
+    },
+    "_system/ui/js/borderglow.js": {
+      "sha256": "8970a7bdd0e1a0f56064680e7106f315f330e5952466dbc89d292a6e9dae5f34",
+      "bytes": 10222,
+      "origin": "qualified-overlay",
+      "provenance": "Preserve exact existing application-integrated React Bits BorderGlow adaptation and animations; official full license notice included.",
+      "frozen_rc2_sha256": "8970a7bdd0e1a0f56064680e7106f315f330e5952466dbc89d292a6e9dae5f34",
+      "reference": {
+        "source": "https://reactbits.dev/r/BorderGlow-JS-CSS.json",
+        "current_registry_sha256": "f8dcca14b71d6578502b2be23453b860b333420de01f885dffb8eef892d3fffa",
+        "license_ref": "43b795261859066fc528b547e0104a1e00524eb3",
+        "restriction": "Only application-integrated distribution, no standalone ported component resale or redistribution; original adaptation commit unrecorded."
+      }
+    },
+    "_system/ui/js/effects.js": {
+      "sha256": "f3af40c0ec06e0fc9a935896860281133014f257858fbd78aac4ff895a844b2d",
+      "bytes": 17672,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/emoji.js": {
+      "sha256": "37898eb0d0ce76f5e8b2cccab67ccced025ce28ee0f5d0aad7602ec75fccee01",
+      "bytes": 6196,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/guide.js": {
+      "sha256": "7fc9fce9eec6030be68515e68678d6863561e69a57f0ef5d59b404450d8942cc",
+      "bytes": 15241,
+      "origin": "qualified-overlay",
+      "provenance": "Independently authored simple cursor geometry, identical size/fill/stroke and animation wrapper; no old vector asset copied.",
+      "frozen_rc2_sha256": "29b22861583c98f1a3645ea81f0a7750d4b00b28ed5dca427df816372559c2c9"
+    },
+    "_system/ui/js/i18n.js": {
+      "sha256": "73e16eae08f1e308b028ccdf861f81bb4ec9e5f15c27cc726517130f894adc17",
+      "bytes": 5848,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/icons.js": {
+      "sha256": "8c69f0ba19e2f062755a472d437470a59cc4080908603c910caeb5f273451d6d",
+      "bytes": 57839,
+      "origin": "qualified-overlay",
+      "provenance": "305 semantic keys qualified: 294 unchanged original geometries matched exactly to official Lucide 1.96.0 or 0.468.0, 9 verified current equivalents, 2 generic brand aliases.",
+      "frozen_rc2_sha256": "b1c89b9afaadf90726585b74f86ee6f7747e2e3bafee6ea22bf6be6d40fc89fd",
+      "reference": {
+        "current": {
+          "version": "1.96.0",
+          "integrity": "sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==",
+          "sha256": "55faf332b704730797ac13af8158324f35ac6e700076f9850c537d342a21ee58",
+          "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.96.0.tgz"
+        },
+        "historical": {
+          "version": "0.468.0",
+          "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-0.468.0.tgz",
+          "tar_sha256": "d87c47325f0b2ac3ad2d6f056889da32b8f1216eafe4ed6534bc02786effe8cc",
+          "integrity": "sha512-JvpWui2umxRyEVMoETfMzb+qKqibV/sdoqJbKmW1JLdkuhXluJKoO6NqCbvCK/vAbUuH5bTEFD4T6uECsrNcnA==",
+          "license_sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+        }
+      }
+    },
+    "_system/ui/js/kit.js": {
+      "sha256": "2ce039930e54819ed06c6c2922aaeec209160b2b08c7e46f27211d63dd262ba2",
+      "bytes": 20021,
+      "origin": "qualified-overlay",
+      "provenance": "Replaced only 13 unqualified Morphy artwork entries; preserved all project/app-integrated component code, wrapper SVG class, size, stroke and current non-animated icon rules. Full ReUI/ReactBits/Kokonut notices.",
+      "frozen_rc2_sha256": "1148c36a8d2440cd06191c8a4c989a3660a455421b555abb42c4815b4d44f5dc"
+    },
+    "_system/ui/js/lang.js": {
+      "sha256": "dec6b898be4f7b94f1f5398626ffe54f9cfe222a69c5db534067d38f56c4746d",
+      "bytes": 101192,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/lazy-page.js": {
+      "sha256": "b5dc1089af04eb8b091091577343fa543513f6736771651d14260e97e91fb183",
+      "bytes": 2232,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/lib.js": {
+      "sha256": "3e585b18f38c1cb38829fb50b0b3bf473b50ee0adb9e41dc9e4ebc5fceec3198",
+      "bytes": 45737,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved. Whole-application integration references React Bits and/or Kokonut UI; official license notices supplied, original exact upstream adaptation commits not recorded; not a standalone component library."
+    },
+    "_system/ui/js/module-registry.js": {
+      "sha256": "18999f5c88c329df248a0ec346cc095449d99783318fb23a99da4c5be1f0247b",
+      "bytes": 5203,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/native-pane-status.js": {
+      "sha256": "a7d0a45ea9b178f7543d5a34d5eccf5db3852cbea55e3f89d7eba7d5fa9c4cfe",
+      "bytes": 1714,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/notification-center.js": {
+      "sha256": "02d7818220daf1cc308a2b37836489c607d6addfe5a51c3df6ab3995456df884",
+      "bytes": 7292,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/optional-pages.js": {
+      "sha256": "e7d1c121088fc20b078288184fe17a729fb5bd2cb02b540c7a9fc207ec1d6abb",
+      "bytes": 3322,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/aturn.js": {
+      "sha256": "67de04eed248035aab6a24643522f11ec6c27fd3c95f36721065002125da0fbc",
+      "bytes": 27023,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/chat.js": {
+      "sha256": "74c220fce2bdb226cfd2d7f3dcde0da0ee12ddfe8c62f072e8d5f88f3e7cb43c",
+      "bytes": 56385,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/chatwork.js": {
+      "sha256": "077bc2b398f00138f733e799e3758653fac3c5b8039dfad99355eedffde32380",
+      "bytes": 53089,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/home.js": {
+      "sha256": "f6f5b17a99d086169de376d67372c3b994ca61bb74a4e0f40b442882defa7edf",
+      "bytes": 38876,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/log.js": {
+      "sha256": "cbc1f56e7ec251c191eb9f625a48166432a66febc844d9833dcbc89bdf5feab4",
+      "bytes": 16124,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/models.js": {
+      "sha256": "271536e726ce1fa5d99132ebfee7f93325ed7696c576b96a5c0d67c0a2fb29b7",
+      "bytes": 7873,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/modules.js": {
+      "sha256": "2fdd1e9b2727ceff85861cfc05913220de338e1ad685cb05e0e3f4f65116274c",
+      "bytes": 29849,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/parts.js": {
+      "sha256": "753511a0e6ad2ec1769e21d35b6907b53a3179599a2d412817878689d0cf4a5f",
+      "bytes": 12560,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/settings.js": {
+      "sha256": "3f9a8132620b16b745deb3de62b1d58f98d89032e79f09009984087ac6aacffe",
+      "bytes": 9902,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pages/wb.js": {
+      "sha256": "a6ffa550038d6820bb8ac4deb3e9b2901e972a708fc6d4e1e087d475ba73c372",
+      "bytes": 59862,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/pet-slots.js": {
+      "sha256": "4e6e370285f6ac353407912fc2f04525b4bb31cb9404ad30ce2fafbd4a88b2e0",
+      "bytes": 3120,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/picker.js": {
+      "sha256": "49990e99750d82c7e396eee9fdcc2b22ac325bb68942969648a824fa50fa2d60",
+      "bytes": 55853,
+      "origin": "qualified-picker-overlay",
+      "provenance": "Signed-in model picker only compact model rows; errors/empty/signed out/install CTA minimal; bounded owner-open metadata refresh; preserve WorkBuddy page detailed controls and gateway region; no live auth.",
+      "frozen_rc2_sha256": "b7d33c56cb3900a324923f51ec387890baf14aaaeae7995299e8f8494d8181f1"
+    },
+    "_system/ui/js/room-navigation.js": {
+      "sha256": "c687f3e21cfb235cc9fd217fd83b8e654790a00b5327174332324249e8a7b08b",
+      "bytes": 1423,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/route-motion.js": {
+      "sha256": "c5388a4e216549a9522ba122e82e0a47bac741b144649d9db6cd5f79d4a54e07",
+      "bytes": 6664,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/sidebar-nav.js": {
+      "sha256": "d4ccf66308fc73688b3162931b36adeed7761bf09bfa69e1ba3bcccdb04895e0",
+      "bytes": 22120,
+      "origin": "qualified-overlay",
+      "provenance": "Replace only optional Telegram and MistralEmber product-like marks with verified generic send/flame, preserving existing CSS tone and spacing. Other original generic Skyline mark retained.",
+      "frozen_rc2_sha256": "d504e86657ef5d3e30382856605c9e7ad44333f9af9fc430d1f63a9188262a41"
+    },
+    "_system/ui/js/theme.js": {
+      "sha256": "8045d9a636c98701d0f0f6312802e618950c4ba83b64026a094cd17f00479aa8",
+      "bytes": 4293,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/wb-gateway-ui.js": {
+      "sha256": "fafcbe9ab5f9d52060ac3dfc6dccc861e87f9ae02e48bb4ca2e4324f72b702ed",
+      "bytes": 2306,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/wb-login.js": {
+      "sha256": "91923e378ba33671feea00d6e814e77f5ebb55b9b6237da8bce0a179b785273c",
+      "bytes": 6352,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/wb-model-catalog.js": {
+      "sha256": "cefde877460b611a312a136d93054256769a6889c039a2ae7d19989198649b20",
+      "bytes": 1776,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/wb-nav.js": {
+      "sha256": "a9237fb8c062473a4c1113d2c577b0a3e9ae7790e35f6752878ecf13393f8af9",
+      "bytes": 4301,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/wb-plus.js": {
+      "sha256": "25a1acf52053c69c4b60483a830fc7de564d9faab713c3d92487efb07be98454",
+      "bytes": 8838,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/js/working-folders.js": {
+      "sha256": "8f3b788ab8f1728ef9523314922f0df9e2a60fd691d002dab81ef9a4a0aee2dc",
+      "bytes": 8953,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/menus.css": {
+      "sha256": "b51987dffe5be3e81b69eea3f8b7dfec444f7292fdbafa3a76251f439a4f18c8",
+      "bytes": 18847,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/modules.css": {
+      "sha256": "c7d6e3a2652cecedf5a18c65dcf683c51b186c5da25d072f0a42773f94c0c239",
+      "bytes": 5138,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/orbit-core.css": {
+      "sha256": "ddc0cacbd2362e5f68532688073fbf963b4d19344b49e7c354ec56d0b89fed3c",
+      "bytes": 24896,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+    },
+    "_system/ui/styles.css": {
+      "sha256": "be1603d0ab8bce2ba073181d455ec8a4add884174420c2fc566f191d62ef94db",
+      "bytes": 154557,
+      "origin": "exact-prior-source",
+      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved. Whole-application integration references React Bits and/or Kokonut UI; official license notices supplied, original exact upstream adaptation commits not recorded; not a standalone component library."
+    },
+    "_system/ui/vendor/preact.module.js": {
+      "sha256": "9ba8bb591b0c9a72132ff65a76e69c5a4e49cf71721b47b659f3243658bde05b",
+      "bytes": 11429,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: preact 10.24.3 MIT"
+    },
+    "_system/ui/vendor/hooks.module.js": {
+      "sha256": "66d649cc2f76c6f038737b495dd2102f7f3c4a9aee1b8b01eb1ee87e293e13b4",
+      "bytes": 3741,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: preact 10.24.3 MIT"
+    },
+    "_system/ui/vendor/licenses/PREACT-LICENSE.txt": {
+      "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+      "bytes": 1087,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: preact 10.24.3 MIT"
+    },
+    "_system/ui/vendor/htm.module.js": {
+      "sha256": "ab33dd3f38059b9be4d5f5350128eefb2356639c4e0bbe9d9e8b3ba75847e9e4",
+      "bytes": 1207,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: htm 3.1.1 Apache-2.0"
+    },
+    "_system/ui/vendor/licenses/HTM-LICENSE.txt": {
+      "sha256": "740725f7252e750af735d0028cc534970772f513331e9f68150fede8fb3ce00f",
+      "bytes": 11341,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: htm 3.1.1 Apache-2.0"
+    },
+    "_system/ui/vendor/licenses/INTER-OFL.txt": {
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "bytes": 4314,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/inter 5.2.5 OFL-1.1"
+    },
+    "_system/ui/fonts/inter-cyrext.woff2": {
+      "sha256": "c2963dc765a0e80acf26996e9eecae2445f33783d53c615dc014a8be72aac170",
+      "bytes": 25888,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/inter 5.2.5 OFL-1.1"
+    },
+    "_system/ui/fonts/inter-cyr.woff2": {
+      "sha256": "62cc01daef72c3ea76a258445368d2f4ab8d05a91f91c53fd12f7c42e3325942",
+      "bytes": 18740,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/inter 5.2.5 OFL-1.1"
+    },
+    "_system/ui/fonts/inter-latext.woff2": {
+      "sha256": "48f540fb71166bf65a0fe187a71fad500c43143d3e2e42038f527e38c786e90f",
+      "bytes": 74328,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/inter 5.2.5 OFL-1.1"
+    },
+    "_system/ui/fonts/inter-lat.woff2": {
+      "sha256": "f052ee44c3728dfd23aba8a4567150bc314d23903026fbb6ad089422c2df56af",
+      "bytes": 48444,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/inter 5.2.5 OFL-1.1"
+    },
+    "_system/ui/vendor/licenses/JETBRAINS-MONO-OFL.txt": {
+      "sha256": "bb1c26eb6fe1839e3759548777c8a35b9495ce4878a4b833b1b63d43ff313a4b",
+      "bytes": 4397,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/jetbrains-mono 5.0.20 OFL-1.1"
+    },
+    "_system/ui/fonts/mono-cyr.woff2": {
+      "sha256": "8afc4622d1a8e61f567cf1663a9e79c7faeae71f33b3c1efcbba5d675118960d",
+      "bytes": 11896,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/jetbrains-mono 5.0.20 OFL-1.1"
+    },
+    "_system/ui/fonts/mono-lat.woff2": {
+      "sha256": "d8188600846f4100acc72730c0576d8abca97ae837c2dbf188362df2fa785d82",
+      "bytes": 39912,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: @fontsource-variable/jetbrains-mono 5.0.20 OFL-1.1"
+    },
+    "_system/ui/vendor/licenses/INTER-AUTHOR-LICENSE.txt": {
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "bytes": 4380,
+      "origin": "exact-prior-source",
+      "provenance": "Qualified exact upstream package resource or full license notice: Inter author notice verified notice OFL-1.1"
+    },
+    "_system/ui/app-icon.png": {
+      "sha256": "5034f78b012347cc5189f39b9ed9091e79de6b79b7f936f632d476a553f26002",
+      "bytes": 17846,
+      "origin": "qualified-overlay",
+      "provenance": "Original neutral four-theme app glyph artwork, not old logo.",
+      "frozen_rc2_sha256": "5034f78b012347cc5189f39b9ed9091e79de6b79b7f936f632d476a553f26002",
+      "reference": {
+        "path": "_system/ui/app-icon.png",
+        "sha256": "5034f78b012347cc5189f39b9ed9091e79de6b79b7f936f632d476a553f26002",
+        "bytes": 17846,
+        "base_sha256": null,
+        "reason": "New project glyph, original neutral geometry; not the old icon."
+      }
+    },
+    "_system/ui/icon-slate.png": {
+      "sha256": "4eb9d2239b9862c6cd2e6336535e07cee312507028847eeb122ae70b34dfe3a3",
+      "bytes": 18185,
+      "origin": "qualified-overlay",
+      "provenance": "Original neutral four-theme app glyph artwork, not old logo.",
+      "frozen_rc2_sha256": "4eb9d2239b9862c6cd2e6336535e07cee312507028847eeb122ae70b34dfe3a3",
+      "reference": {
+        "path": "_system/ui/icon-slate.png",
+        "sha256": "4eb9d2239b9862c6cd2e6336535e07cee312507028847eeb122ae70b34dfe3a3",
+        "bytes": 18185,
+        "base_sha256": null,
+        "reason": "New project glyph, original neutral geometry; not the old icon."
+      }
+    },
+    "_system/ui/icon-tide.png": {
+      "sha256": "1aa4d262c2b6cfb7dcc149a343b631881c3982ddbd94b3f81b4a143530660467",
+      "bytes": 17950,
+      "origin": "qualified-overlay",
+      "provenance": "Original neutral four-theme app glyph artwork, not old logo.",
+      "frozen_rc2_sha256": "1aa4d262c2b6cfb7dcc149a343b631881c3982ddbd94b3f81b4a143530660467",
+      "reference": {
+        "path": "_system/ui/icon-tide.png",
+        "sha256": "1aa4d262c2b6cfb7dcc149a343b631881c3982ddbd94b3f81b4a143530660467",
+        "bytes": 17950,
+        "base_sha256": null,
+        "reason": "New project glyph, original neutral geometry; not the old icon."
+      }
+    },
+    "_system/ui/icon-paper.png": {
+      "sha256": "872723148b08c9b8e2ede2082800ad43be793764b8d90f5b1f99a5a3467e7d28",
+      "bytes": 17404,
+      "origin": "qualified-overlay",
+      "provenance": "Original neutral four-theme app glyph artwork, not old logo.",
+      "frozen_rc2_sha256": "872723148b08c9b8e2ede2082800ad43be793764b8d90f5b1f99a5a3467e7d28",
+      "reference": {
+        "path": "_system/ui/icon-paper.png",
+        "sha256": "872723148b08c9b8e2ede2082800ad43be793764b8d90f5b1f99a5a3467e7d28",
+        "bytes": 17404,
+        "base_sha256": null,
+        "reason": "New project glyph, original neutral geometry; not the old icon."
+      }
+    },
+    "_system/ui/js/brands.js": {
+      "sha256": "866022723cf2454512f19276f10b78b327e08d0f6c4f350ae21149808be2ce5b",
+      "bytes": 4893,
+      "origin": "qualified-overlay",
+      "provenance": "44 neutral authored text identifiers; retain original RC2 authored teal terminal CLI mark, preserve family classification, no proprietary logos.",
+      "frozen_rc2_sha256": "45bda229cbe9922668026481e40e52e378afabc600c4a9ba2197967e65f68928"
+    },
+    "_system/ui/sidebar-core.css": {
+      "sha256": "7cced232be51fec5058ce5762df7edf19ea5d8a36971d667077527e932fa8293",
+      "bytes": 9062,
+      "origin": "qualified-overlay",
+      "provenance": "Native system grab/grabbing cursor fallback; no unqualified custom artwork.",
+      "frozen_rc2_sha256": "7cced232be51fec5058ce5762df7edf19ea5d8a36971d667077527e932fa8293",
+      "reference": {
+        "path": "_system/ui/sidebar-core.css",
+        "sha256": "7cced232be51fec5058ce5762df7edf19ea5d8a36971d667077527e932fa8293",
+        "bytes": 9062,
+        "base_sha256": "1df4ca2b5b9bbc29a609e5d5e7401daf359f8b16ca524d9ec7b611aab10e0974",
+        "reason": "Original neutral replacement; only if owner approves visible differences."
+      }
+    },
+    "_system/ui/js/arena_icons.js": {
+      "sha256": "d0f63c4c047d9585e5ef2fb28c675e454542ecb8cbef2b7e91d369932eebe1f8",
+      "bytes": 634,
+      "origin": "qualified-overlay",
+      "provenance": "Original neutral compass mark; deliberate empty capability tables for missing optional Arena module, no fake models.",
+      "frozen_rc2_sha256": "9e23c825b0e29f09f506c4b41019ded4e21a845756415f6cdc8ad7462ff3dcb4"
+    },
+    "_system/ui/vendor/licenses/LUCIDE-LICENSE.txt": {
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "bytes": 3208,
+      "origin": "verified-notice",
+      "provenance": "Full verified upstream notice.",
+      "frozen_rc2_sha256": null,
+      "reference": {
+        "source_bytes_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+      }
+    },
+    "_system/ui/vendor/licenses/REACT-BITS-LICENSE.md": {
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02",
+      "bytes": 2060,
+      "origin": "verified-notice",
+      "provenance": "Full verified upstream notice.",
+      "frozen_rc2_sha256": null,
+      "reference": {
+        "source_bytes_sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+      }
+    },
+    "_system/ui/vendor/licenses/KOKONUT-UI-LICENSE.txt": {
+      "sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "bytes": 1066,
+      "origin": "verified-notice",
+      "provenance": "Full verified upstream notice.",
+      "frozen_rc2_sha256": null,
+      "reference": {
+        "source_bytes_sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2"
+      }
+    },
+    "_system/ui/vendor/licenses/REUI-LICENSE.md": {
+      "sha256": "09592ffefa6512b68dd7aa9031bc50d5d39cfcc9da08288f5eb1f9d236baca66",
+      "bytes": 1071,
+      "origin": "verified-notice",
+      "provenance": "Full verified upstream notice.",
+      "frozen_rc2_sha256": null,
+      "reference": {
+        "source_bytes_sha256": "09592ffefa6512b68dd7aa9031bc50d5d39cfcc9da08288f5eb1f9d236baca66"
+      }
+    },
+    "_system/ui/vendor/licenses/LUCIDE-0.468.0-LICENSE.txt": {
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "bytes": 880,
+      "origin": "verified-notice",
+      "provenance": "Full verified exact historical Lucide archive notice, incl. Feather MIT.",
+      "frozen_rc2_sha256": null,
+      "reference": {
+        "version": "0.468.0",
+        "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-0.468.0.tgz",
+        "tar_sha256": "d87c47325f0b2ac3ad2d6f056889da32b8f1216eafe4ed6534bc02786effe8cc",
+        "integrity": "sha512-JvpWui2umxRyEVMoETfMzb+qKqibV/sdoqJbKmW1JLdkuhXluJKoO6NqCbvCK/vAbUuH5bTEFD4T6uECsrNcnA==",
+        "license_sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+      }
+    },
+    "_system/public-install.json": {
+      "sha256": "8cba02d6b69fde3fce8e57027231e79bb4d67612181f83aee86e11bb786f4427",
+      "bytes": 28,
+      "origin": "exact-public-marker",
+      "provenance": "Exact public installer marker; no opt-in module installed."
+    },
+    "LICENSE": {
+      "bytes": 2869,
+      "sha256": "8bddc8daccf4c15433376a970e4433b509a48649a0f650d126c9beb92cec01c5",
+      "origin": "owner-selected-scoped-MIT",
+      "provenance": "MIT solely for project-owned original 7.6.0 code, documentation and owned generic art; no historical or third-party relicensing."
+    },
+    "THIRD-PARTY-NOTICES.json": {
+      "bytes": 89055,
+      "sha256": "afdf3b82c13f5723a2d7fe71f06f0576ec06fbcdfadd6c8f889b5e6938cde206",
+      "origin": "reviewed-distribution-notice",
+      "provenance": "Exact MIT-scoped candidate third-party notices, included beside LICENSE in the installer payload."
+    }
+  },
+  "omitted_obsolete_artwork": [
+    {
+      "path": "_system/ui/assets/cursors/grab-closed-light.svg",
+      "sha256": "718d7f215d9e1d886784829e08a3f793f4de5bb18ccfa1de4dda138a0096b324",
+      "reason": "Obsolete/unqualified custom cursor artwork; native system cursor now used."
+    },
+    {
+      "path": "_system/ui/assets/cursors/grab-closed.svg",
+      "sha256": "22566a59eed1f13de92c557044f7da529539357f4b650a8b4b1edea1b2ee0de5",
+      "reason": "Obsolete/unqualified custom cursor artwork; native system cursor now used."
+    },
+    {
+      "path": "_system/ui/assets/cursors/grab-open-light.svg",
+      "sha256": "7c6c378ba8df3a42eb29b8d1c171e9ba680a2c149ab749550e96129eb1304c0d",
+      "reason": "Obsolete/unqualified custom cursor artwork; native system cursor now used."
+    },
+    {
+      "path": "_system/ui/assets/cursors/grab-open.svg",
+      "sha256": "4e6a77498384a4de58c69c73bcdee149d5abc4cd7609988dd912307bc1dc2dfa",
+      "reason": "Obsolete/unqualified custom cursor artwork; native system cursor now used."
+    }
+  ],
+  "origin": "Frozen locally tested RC2 core with exact reviewed visual-source overlay. No private profile, runtime or optional package copied into this source tree.",
+  "qualified_core_build_input_sha256": "cb2c7dfc39115fe8c1e35b45fd5eaed12387479158392024eeff2f1223a3f9d1",
+  "notes": [
+    "No unresolved required core source file missing; four old custom cursor vectors omitted because system cursors used.",
+    "Scoped MIT explicitly selected for owner-controlled original 7.6.0 portions; historical tree, third-party rights, and unverified third-party visual rights are excluded.",
+    "Exact current third-party notices and historical Lucide geometry evidence, not blanket acceptance of third-party branding.",
+    "Runtime redistribution/licensing, installer, signing and clean installed-user validation separate; no optional modules installed by default.",
+    "Model picker now compact after true CLI sign-in, existing detailed WorkBuddy/account controls remain; explicit owner-open metadata refresh only, no inference or unsolicited authentication.",
+    "Exact first-party Orbit package carries full scoped MIT notice inside JS/CSS; its host pins and public candidate index correspond to the same three unchanged-behavior artifacts.",
+    "Release review pins the public AI-HUB repository and owner-approved public Ed25519 verification key. The native dialog only reviews explicitly selected signed release.json/package and stages an inert pending copy with explicit confirmation. No automatic download/execution/installation; not Windows code signing."
+  ]
+}

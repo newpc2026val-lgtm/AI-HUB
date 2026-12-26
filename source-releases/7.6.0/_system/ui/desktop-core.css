@@ -1,0 +1,424 @@
+/* The workspace styles own geometry, shadows, typography and theme values.
+   Preserve 256/900/828/14, the compact engine bar, and the two original cards.
+   Derive luminous edges from the selected accent, including its second hue. */
+:root {
+  --icon-accent:var(--accent);--hub-dot:var(--accent);--hub-tone:var(--accent);
+  --hub-rim:color-mix(in srgb,var(--accent) 88%,white);--hub-lamp:var(--orbit-end,var(--accent));
+  --hub-sheen:color-mix(in srgb,var(--hub-lamp) 46%,white);
+}
+.nav-item:not(.me-head).active .nav-ic,.strip-btn.on>:is(.icon,.mi):first-child,
+.side .fixed-settings.active>.mi,.side .fixed-settings.active>.icon {color:var(--icon-accent)}
+.set-ic {color:var(--text-2);background:var(--surface-2)}
+.side .side-foot .fixed-settings.active {background:var(--hover);color:var(--text)}
+.side .hub-nav-scroll {border:0}
+.side .side-section {min-width:0}
+.side .chat-row:focus-within .row-menu,.side .side-head:focus-within .act {opacity:1}
+.side .folder-children.closed {visibility:hidden}
+.app.collapsed .rail-chats {flex-shrink:1;min-height:0}
+.app.collapsed .rail-chat {flex:none}
+@media (max-height: 600px) {
+  .app.collapsed .rail-chats { overflow-y: auto; margin-inline: 0; }
+  .app.collapsed .side-scroll { flex: none; padding: 0; }
+  .app.collapsed .side-foot { margin-top: auto; }
+  .side .brand { min-height: 48px; padding-block: 6px; }
+  .side .nav { padding-block: 4px 8px; }
+}
+/* Browser-only startup shares the final surface color. Keep the
+   localized line together at high DPI; no second progress animation. */
+.boot {background:var(--bg)}
+.boot .boot-in {max-width:calc(100% - 32px);padding:18px 0;animation:none;align-items:center}
+.boot .loader-wrap {white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:normal}
+.boot .boot-logo {width:68px;height:68px;border-radius:16px}
+@media(prefers-reduced-motion:reduce) {.boot * {animation:none!important}}
+.tunnel-card .tc-tools,.tc-paused,.tc-wait {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tunnel-card .tc-tools {justify-content:space-between;padding:3px 5px}
+.tunnel-card .tc-stop {margin:3px 6px}
+.tc-paused,.tc-wait {padding:8px 10px;font-size:13px;color:var(--text-2)}
+.gateway,.gateway-live,.gateway-create,.gateway-guide {display:grid;gap:13px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.gateway {line-height:1.5;font-size:14px}
+.gateway h3,.gateway p {margin:0}
+.gateway p,.gateway small {color:var(--text-2)}
+.gateway-tabs {display:flex;gap:4px;background:var(--surface-3);border-radius:14px;padding:4px}
+.gateway-tabs button {flex:1;font:inherit;font-weight:600;line-height:36px;border:0;border-radius:10px;color:var(--text-2);background:transparent}
+.gateway-tabs button[aria-pressed=true] {background:var(--surface);box-shadow:var(--shadow-1);color:var(--text)}
+.gateway-actions,.address-row,.gateway-error {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.share-choice,.address-row {background:var(--surface-2);border:1px solid var(--border-2);padding:13px;border-radius:13px;text-align:left;color:var(--text);display:flex;align-items:center;gap:10px}
+.share-choice>span,.address-row>div {min-width:0;flex:1;overflow-wrap:anywhere}
+.share-choice small,.address-row code {display:block;font-size:12.5px;margin-top:3px;color:var(--text-2)}
+.share-choice[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+.share-confirm {display:flex;align-items:flex-start;gap:10px;padding:10px 0}
+.share-confirm input {margin-top:4px;accent-color:var(--accent);flex:none}
+.tc-invite textarea,.gateway-live textarea {width:100%;min-height:64px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-2);border-radius:12px;resize:vertical;padding:10px;overflow-wrap:anywhere;font-size:13px}
+.gateway-error {color:var(--bad);overflow-wrap:anywhere}
+.gateway :is(input,button,textarea):focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+
+
+/* Settings are a permanent action, distinct from sortable workspace items. */
+.side .side-foot {margin-top:auto;flex:none;gap:8px;border-top:0;padding:7px 10px 12px}
+.side .side-foot .side-actions {padding-top:7px;border-top:0}
+.side .fixed-settings {flex:none}
+.app.collapsed .side-foot .side-actions {border-top:0;padding-top:0}
+.app.collapsed .side-foot {padding-top:4px}
+.app.collapsed .rail-chats {overflow:auto;min-height:0}
+.set-card > .set-row {border-block:0}
+.set-card > .set-row + .set-row {border-top:1px solid var(--border)}
+.set-card > .set-row:last-of-type {border-bottom:0}
+@media(max-height:520px){
+  .side .side-foot{gap:2px;padding-block:5px}
+  .side .side-foot .side-actions {padding-top:3px}
+  .app.collapsed .side .hub-nav-scroll{flex:1;min-height:0;overflow:auto}
+}
+.tc-notice {margin:6px;line-height:1.45;color:var(--text-2)}
+.room-directory-fields {display:grid;min-width:0;gap:8px}
+.room-directory-fields label {display:grid;gap:4px}
+.room-registry-address {overflow-wrap:anywhere;font-size:12px}
+.gateway-legacy summary {cursor:pointer;color:var(--text-2);font-size:13px}
+.gateway-legacy[open] summary {margin-bottom:12px}
+@media (prefers-reduced-motion:no-preference) {
+  .tunnel-card,.gateway-legacy[open] .gateway-create,.room-directory-fields {
+    animation:hubMaterialIn 240ms cubic-bezier(.18,.79,.2,1) backwards;
+  }
+}
+
+.hub-palette-commit :is(.nav-item,.nav-ic,.me-link,.model-pill,.plus-btn,.send-btn,.strip-btn,.icon-btn) {
+  transition-property:transform,opacity,rotate!important;
+}
+.side .side-foot .side-actions {gap:3px;padding-top:5px}
+.side .side-foot :is(.fixed-settings,.sw-btn,.lang-btn), .side .brand .collapse {
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:34px;min-height:34px;height:34px;box-shadow:none;border:0;
+  padding:0;background:transparent;border-radius:10px;color:var(--text-2);cursor:default;
+  transition:background-color .13s ease,color .13s ease;
+}
+.side .side-foot .lang-btn {gap:7px;min-width:0;padding-inline:8px;font-weight:530}
+.side .side-foot :is(.fixed-settings,.sw-btn,.lang-btn):is(:hover,:focus-visible),
+.side .brand .collapse:is(:hover,:focus-visible) {color:var(--text);background:var(--hover)}
+.app.collapsed .side .side-foot :is(.fixed-settings,.sw-btn,.lang-btn) {width:36px}
+.side .side-foot :is(.fixed-settings,.sw-btn,.lang-btn):focus-visible {outline:2px solid var(--accent);outline-offset:0}
+.side .hub-nav .nav-item, .side .me-link, .side .side-head, .side .chat-row, .side .rail-chat,
+.side .row-menu, .side .act, .me-slot .me-buttons .btn, .home-page button:enabled {cursor:default}
+@media(max-height:550px){
+ .side .brand {min-height:48px}
+ .side .hub-nav {gap:2px}
+ .app.collapsed .side .hub-nav-scroll {flex:1 1 auto;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+ .app.collapsed .side .hub-nav-scroll .tip:hover::after {display:none}
+ .app.collapsed .side .side-foot .side-actions {gap:1px}
+ .app.collapsed .side .side-foot :is(.fixed-settings,.sw-btn,.lang-btn) {height:31px;min-height:31px}
+}
+
+/* Native scrolling remains the source of truth, including focus, touch and keys. */
+html,html body,html body * {scrollbar-width:none!important;scrollbar-gutter:auto!important}
+html::-webkit-scrollbar,html body::-webkit-scrollbar,html body *::-webkit-scrollbar {width:0!important;height:0!important;display:none!important}
+:where(button,a,[tabindex]):focus-visible {outline:2px solid var(--text-2);outline-offset:2px}
+:where(.app,.side,.menu,.pop) button:enabled {cursor:default}
+.mi {display:block;pointer-events:none;overflow:visible;flex:none}
+.app :is(.mi,.icon,.brand-ic,.svg-ic,.chev,.sw-btn svg,.sw-btn svg *,.live-dot,.live-dot::after):not(.spin),
+.app :is(.mi,.brand-ic,.svg-ic) * {animation:none!important;transition:none!important}
+.home-page.page {animation:none;container-type:inline-size}
+.home-page .hero h1 {color:var(--text);word-spacing:.0244em}
+.home-page .hero p {word-spacing:.0137em}
+.home-page .hint-cycle{display:inline-block;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.home-page :is(.home-composer,.home-card){position:relative;isolation:isolate}
+.home-page .prompt-tray.border-glow-tray .prompt-card {
+  border-radius:20px 20px 15px 15px;box-shadow:0 0 0 1px var(--border),var(--shadow-1)
+}
+.home-page .prompt-tray.border-glow-tray:focus-within .prompt-card {box-shadow:0 0 0 1px var(--ring),var(--shadow-1)}
+.home-page .prompt-bar .plus-btn{border-radius:11px;border:0;box-shadow:inset 0 0 0 1px var(--border-2);background:var(--surface)}
+.home-page .prompt-bar .send-btn.lg{border-radius:12px}
+.home-page .prompt-bar .send-btn.lg:disabled{background:var(--surface-3);color:var(--text-3);box-shadow:none}
+.home-page .prompt-strip .strip-btn {min-width:0;max-width:min(52%,310px)}
+.home-page .prompt-strip .strip-btn :is(svg,.mi,.chev){flex:none}
+.home-page :is(.strip-btn,.model-pill,.recent-item,.stat-line,.plus-btn,.send-btn,.icon-btn){
+  transition:background-color .16s ease,color .15s ease,box-shadow .16s ease;transform:none
+}
+.home-page .recent-item:hover,.home-page .recent-item .recent-chev {transform:none}
+.home-page .recent-item .recent-chev {transition:none}
+.home-page .stat-line .grow {text-align:left;min-width:0}
+.home-page .stat-pill{flex:none}
+.home-page .home-card-head .badge.soft{background:var(--accent-soft);color:var(--orbit-ink,var(--accent))}
+.home-page .live-dot,.home-page .live-dot::after {animation:none;box-shadow:none}
+.home-page .live-dot::after{display:none}
+.home-page button[aria-expanded]:focus-visible,.side button:focus-visible {outline:2px solid var(--text-2);outline-offset:-2px}
+.home-page .home-card, .home-page .recent-item,.engine-bar,.prompt-bar {min-width:0}
+.home-page .engine-bar {max-width:calc(100% - 92px)}
+.home-page .engine-bar .model-pill {min-width:0}
+.home-page .engine-bar .model-pill:last-child:hover {box-shadow:0 0 0 1px var(--border-2),var(--shadow-1)}
+.workspace-invite,.workspace-invite .tc-row,.workspace-invite .tc-invite{min-width:0}
+.workspace-invite .tc-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.workspace-invite .tc-pre {height:138px;max-height:138px;overflow-wrap:anywhere;tab-size:2;user-select:text}
+.workspace-invite .tc-v {color:var(--text);user-select:text}
+.workspace-invite a.tc-v:hover{text-decoration:underline;text-underline-offset:3px}
+.workspace-invite :is(.tc-detail,.tc-saved-directory small,.tc-status,.tc-time) {font-size:12px;color:var(--text-2);overflow-wrap:anywhere}
+.workspace-invite .tc-detail {margin-left:auto;text-align:right}
+.workspace-invite .tc-saved-directory small {display:block;padding:0 10px 6px}
+.workspace-invite :is(.tc-quick,.tc-status,.tc-tools) {padding:5px 9px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.workspace-invite .tc-status i.live {width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.workspace-invite .room-start-invite {display:flex;gap:7px;flex-direction:column;align-items:flex-start;min-width:0}
+.workspace-invite .room-start-invite button,.workspace-invite .tc-copy {
+  height:auto;min-height:28px;padding-block:4px;max-width:100%;white-space:normal;line-height:1.4
+}
+.workspace-invite .tc-copied .icon {color:var(--ok)}
+.workspace-invite .room-issue,.workspace-invite .tc-copy {padding-inline:10px;gap:7px}
+.workspace-invite .tc-manual {padding:8px;gap:6px;justify-items:start}
+.workspace-invite .tc-manual label {display:block;width:100%}
+/* Preserve the Workspace breakpoint within docked or temporarily narrow hosts too. */
+@container (max-width:760px) {
+ .home-page .home-below {grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:630px) {
+ .home-page .border-glow {--spread:14px}
+ .home-page .page-inner {padding-inline:22px}
+ .home-page .hero h1 {font-size:clamp(23px,5.5cqi,32px)}
+ .home-page .hero p {text-wrap:balance}
+}
+@container (max-width:460px) {
+ .home-page .page-inner {padding-inline:15px}
+ .home-page .engine-bar .model-pill {padding-inline:6px;font-size:12px;gap:4px}
+ .home-page .strip-btn {padding-inline:5px;font-size:12px;gap:4px}
+ .home-page .prompt-strip .strip-btn {max-width:55%}
+ .home-page .workspace-invite .tc-l {width:auto;min-width:68px}
+}
+@media (max-width:760px){
+ .app:not(.collapsed){--side-w:210px}
+ .app:not(.collapsed) .side .brand{padding-left:14px}
+ .side .side-foot .lang-btn{padding-inline:2px}
+ .app:not(.collapsed) .side .hub-nav .nav-item{padding-inline:8px;gap:6px}
+}
+/* One soft, position-locked reveal; nested text and controls never bounce. */
+@keyframes hubMaterialIn {from{opacity:.40;filter:blur(4px)}to{opacity:1;filter:none}}
+@keyframes hubQuietHandoff {from{opacity:.78;filter:blur(4px)}to{opacity:1;filter:none}}
+@media(prefers-reduced-motion:no-preference) {
+ .side :is(.nav-item,.me-link,.chat-row){transition:background-color .16s ease,color .16s ease,box-shadow .18s ease}
+ .home-page .hint-cycle {animation:hubMaterialIn 300ms var(--ease) backwards}
+ .hub-handoff:not(.hub-still) .home-page .page-inner {animation:hubQuietHandoff 250ms cubic-bezier(.22,.72,.28,1) both}
+}
+
+/* Home motion from 7.2.7; the post-7.2.8 skeleton stays stationary. */
+@keyframes hubDock {
+  0%   {opacity:0;transform:translate3d(var(--from-x,0px),var(--from-y,-132px),0) scale(1.26)}
+  18%  {opacity:.76}
+  64%  {opacity:1;transform:translate3d(0,4px,0) scale(.991,.982)}
+  83%  {transform:translate3d(0,-1px,0) scale(1.002,1.004)}
+  100% {opacity:1;transform:none}
+}
+@keyframes hubTypeIn {
+  0%   {opacity:0;transform:translate3d(0,-28px,0) scale(1.04)}
+  68%  {opacity:1;transform:translate3d(0,1.4px,0)}
+  100% {opacity:1;transform:none}
+}
+@keyframes hubLeanIn {
+  0%   {opacity:0;transform:translate3d(0,-45px,0) scale(1.115);filter:blur(7px)}
+  42%  {filter:none}
+  68%  {opacity:1;transform:translate3d(0,1.4px,0)}
+  100% {opacity:1;transform:none}
+}
+@keyframes hubRailIn {
+  0%{opacity:0;transform:translate3d(-47px,0,0)}
+  63%{opacity:1;transform:translate3d(1px,0,0)}
+  100%{transform:none}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ .side :is(.nav-item,.me-link,.chat-row){transition:background-color .16s ease,color .16s ease,box-shadow .18s ease}
+ .home-page .hint-cycle { animation:hubMaterialIn 300ms var(--ease) backwards }
+ html.hub-arrive:not(.hub-home-return) .side :is(.brand,.hub-nav>.nav-item,.me-section,.side-section,.side-foot) {
+   animation:hubRailIn 430ms cubic-bezier(.18,.66,.34,1) backwards;
+ }
+ html.hub-arrive:not(.hub-home-return) .side .hub-nav > :nth-child(1){animation-delay:55ms}
+ html.hub-arrive:not(.hub-home-return) .side .hub-nav > :nth-child(2){animation-delay:105ms}
+ html.hub-arrive:not(.hub-home-return) .side .hub-nav > :nth-child(3){animation-delay:155ms}
+ html.hub-arrive:not(.hub-home-return) .side .hub-nav > :nth-child(4){animation-delay:205ms}
+ html.hub-arrive:not(.hub-home-return) .side .hub-nav > :nth-child(n+5){animation-delay:255ms}
+ html.hub-arrive:not(.hub-home-return) .side .side-foot {animation-delay:285ms}
+ html.hub-arrive:not(.hub-home-return) .side .side-section {animation-delay:260ms}
+ html.hub-arrive .home-page .home-composer {--dock:148ms;--from-y:118px}
+ html.hub-arrive .home-page .history-column {--dock:292ms;--from-x:-96px;--from-y:154px}
+ html.hub-arrive .home-page .connection-column {--dock:405ms;--from-x:98px;--from-y:150px}
+ html.hub-arrive .home-page :is(.home-composer,.home-card) {
+   animation:hubDock 825ms var(--dock) cubic-bezier(.24,.57,.33,1) backwards;
+   transform-origin:50% 60%;
+ }
+ html.hub-arrive .orbit-buddy {animation:hubTypeIn 550ms 420ms var(--ease) backwards}
+ html.hub-arrive .home-page :is(.hero h1,.hero p,.prompt-bar,.prompt-strip,.prompt-card textarea,.home-card-head,.recent-item,.stat-line,.recent-empty,.live-head) {
+   animation:hubTypeIn 475ms var(--entry,25ms) cubic-bezier(.2,.6,.28,1) backwards;
+ }
+ html.hub-arrive .home-page :is(.hero h1,.hero p,.prompt-card textarea) {animation-name:hubLeanIn}
+ html.hub-arrive .home-page .hero-sub {--entry:100ms}
+ html.hub-arrive .home-page .home-card{background:var(--surface);backdrop-filter:none}
+ html.hub-arrive .home-page :is(.prompt-tray,.prompt-card,.prompt-bar){backdrop-filter:none}
+ html.hub-arrive .home-page :is(.home-card,.home-composer,.hero h1,.hero p){will-change:transform,opacity}
+ html.hub-arrive:not(.hub-home-return) .side .workspace-lock{animation-delay:320ms}
+ html.hub-arrive .home-page .hint-cycle{animation:none}
+ html.hub-arrive .home-page .prompt-card textarea{--entry:223ms}
+ html.hub-arrive .home-page .prompt-bar{--entry:266ms}
+ html.hub-arrive .home-page .prompt-strip{--entry:311ms}
+ html.hub-arrive .home-page .home-card-head{--entry:330ms}
+ html.hub-arrive .home-page :is(.recent-item,.recent-empty){--entry:392ms}
+ html.hub-arrive .home-page .recent-item:nth-of-type(2){--entry:436ms}
+ html.hub-arrive .home-page .recent-item:nth-of-type(3){--entry:480ms}
+ html.hub-arrive .home-page .recent-item:nth-of-type(4){--entry:524ms}
+ html.hub-arrive .home-page .recent-item:nth-of-type(5){--entry:568ms}
+ html.hub-arrive .home-page .recent-item:nth-of-type(n+6){--entry:612ms}
+ html.hub-arrive .home-page .stat-line {--entry:451ms}
+ html.hub-arrive .home-page .stat-line:nth-child(2){--entry:502ms}
+ html.hub-arrive .home-page .stat-line:nth-child(3){--entry:553ms}
+ html.hub-arrive .home-page .live-head{--entry:604ms}
+ html.hub-arrive .home-page .home-composer:has(textarea:not(:placeholder-shown)),
+ html.hub-arrive .home-page .home-composer:has(textarea:not(:placeholder-shown)) *,
+ html.hub-arrive .home-page .home-card:focus-within,
+ html.hub-arrive:not(.hub-home-return) .side[data-reordering] * {animation:none}
+}
+
+@media(forced-colors:active){.hub-handoff .home-page .page-inner{animation:none!important}}
+.hub-still .app,.hub-still .app *,.hub-still .app *::after,.hub-still .app *::before {
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  html body *,html body *::before,html body *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active) {
+  .home-page .hero .greeting-finish{-webkit-text-fill-color:CanvasText}
+  .side .nav-item.active:not(.me-head),.home-page .home-card,.home-page .prompt-tray {outline:1px solid CanvasText}
+  .fx{display:none}
+}
+
+/* First HTML geometry uses the same Home width, container and breakpoints. */
+#first-paint {position:fixed;inset:0;z-index:1;display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);
+ pointer-events:none;overflow:hidden;background:var(--bg)}
+#root:has(.app,[role="alert"])+#first-paint{display:none}
+#first-paint aside{background:var(--side);padding:18px 19px;border-right:1px solid var(--border)}
+#first-paint i {display:block;border-radius:5px;background:var(--border-2);opacity:.49}
+#first-paint aside i{width:75px;height:9px;margin:0 0 26px 22px}
+#first-paint aside i:first-child{width:110px;height:16px;margin:0 0 43px 2px}
+#first-paint aside i:nth-child(3n){width:101px}
+#first-paint .hero i{height:27px;width:min(78%,410px);margin:6px 0 10px}
+#first-paint .hero i+i{height:11px;width:min(65%,326px);margin:0 0 35px}
+@container(max-width:760px){#first-paint .hero i+i{margin-bottom:32px}}
+#first-paint :is(.first-prompt,.home-below>div){background:var(--surface);border:1px solid var(--border);border-radius:18px}
+#first-paint .first-prompt{height:168px;border-radius:21px;padding:24px 18px 0}
+#first-paint .first-prompt i{width:min(132px,58%);height:11px}
+#first-paint .first-prompt i:last-child{width:min(94px,29%);height:8px}
+#first-paint .first-prompt b {display:block;height:1px;background:var(--border);margin:88px -18px 14px}
+#first-paint .home-below>div{min-height:240px;padding:16px}
+#first-paint .home-below i{width:42%;height:10px;margin-bottom:33px}
+#first-paint .home-below i+i{width:62%;height:8px;opacity:.36}
+@media(max-width:760px){#first-paint{--side-w:210px}}
+@container (max-width:630px){#first-paint .hero i:first-child{height:clamp(18px,4.4cqi,24px)}}
+
+/* The native pane shrinks to its remaining card or its redock controls. */
+html[data-desktop-state="docked"] .thermal-slot > .me-placeholder { visibility:hidden; pointer-events:none; }
+
+
+/* Only the native temperature route owns these transient geometry states. */
+html[data-thermal-layout="rail"] .app:has(.thermal-slot) {
+  grid-template-columns:min(210px,100%) minmax(0,1fr);
+  transition:none;
+}
+html[data-thermal-layout="rail"] .app.collapsed:has(.thermal-slot) {
+  grid-template-columns:min(64px,100%) minmax(0,1fr);
+}
+html[data-thermal-layout="solo"] .app:not(.collapsed):has(.thermal-slot) {
+  grid-template-columns:min(210px,55vw) minmax(0,1fr);
+  transition:none;
+}
+html[data-thermal-layout="rail"] main:has(.thermal-slot) {visibility:hidden;min-width:0;overflow:hidden;}
+html[data-desktop-state="detached"] .thermal-slot > .me-placeholder {visibility:hidden;}
+
+
+/* Crop incoming web content during the native width tween, then reveal once. */
+html:is([data-thermal-layout="solo"],[data-thermal-layout="rail"],[data-thermal-layout="leaving"]) main:not(:has(.thermal-slot)) {
+  visibility:hidden; pointer-events:none;
+}
+html[data-thermal-layout="leaving"] .app {
+  grid-template-columns:var(--thermal-leave-rail,210px) minmax(0,1fr);
+  transition:none;
+}
+@keyframes thermal-unfold {
+  from{opacity:0;transform:translateX(4px)} to{opacity:1;transform:translateX(0)}
+}
+html[data-thermal-unfold="1"] main {animation:thermal-unfold 165ms ease-out both;}
+
+
+/* The sortable Temperatures row retains its ordinary Web fallback and drag grip.
+   Its center may be covered only by the foreground-owned Windows child. */
+.side [data-thermal-nav] > .hub-grip {position:relative;z-index:1;}
+
+/* Cross-route: let native Compass receive its final bounds after the thermal width animation. */
+html:is([data-thermal-layout="solo"],[data-thermal-layout="rail"],[data-thermal-layout="leaving"]) main > [data-compass-pane] {display:none;}
+
+/* One visual DOM row, including its real icon and grip. Mirror hover
+   when the transparent local-input gate is above it. */
+html{--th-nsel:#eceef1;--th-nhov:#f0f1f3}
+html[data-theme="dark"]{--th-nsel:#222328;--th-nhov:#191a1d}
+html[data-theme="graphite"]{--th-nsel:#27282d;--th-nhov:#222328}
+html[data-theme="warm"]{--th-nsel:#ebe8e1;--th-nhov:#efebe4}
+html .app .side .hub-nav .nav-item[data-thermal-nav]:is(:hover,.active),
+html[data-thermal-nhover] .app .side .hub-nav .nav-item[data-thermal-nav]{
+ border-color:transparent;box-shadow:none;background:var(--th-nhov)
+}
+html .app .side .hub-nav .nav-item.active[data-thermal-nav],
+html[data-thermal-nhover] .app .side .hub-nav .nav-item.active[data-thermal-nav]{background:var(--th-nsel)}
+html .app .side .brand button.collapse:not(:hover){background:transparent;box-shadow:none}
+html .app .side .brand button.collapse:focus-visible{outline:1px solid var(--text-2);outline-offset:-2px}
+@media(forced-colors:active){html .app .side .hub-nav .nav-item.active[data-thermal-nav]{outline:1px solid CanvasText}}
+
+/* A single passive seam, never an overlaid control. */
+#root>.app>.side::after{
+ content:"";position:absolute;inset:0 0 0 auto;width:4px;pointer-events:none;z-index:2;
+ background:radial-gradient(ellipse 6px 135px at 100% var(--seam-at,0px),
+   color-mix(in srgb,var(--accent) 58%,var(--text) 8%),transparent 91%);
+ opacity:var(--seam-alpha,0);transition:opacity .11s linear;
+}
+#root>.app>.side[data-reordering]::after,.hub-still #root>.app>.side::after{opacity:0}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+ #root>.app>.side::after{display:none}
+}
+
+/* Keep the palette legible even when Settings shares the viewport with the full rail. */
+@media(max-width:670px){
+ .set-card .set-row[data-theme-picker]{display:grid;grid-template-columns:minmax(0,1fr);padding-inline:12px;}
+ .set-card .set-row[data-theme-picker] .grow{min-width:0;max-width:100%;}
+ .set-card .set-row[data-theme-picker] .set-title{overflow-wrap:anywhere;}
+ .set-card .theme-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(68px,100%),1fr));gap:9px;}
+ .set-card .theme-opt{min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center;}
+ .set-card .theme-prev{width:min(70px,100%);grid-template-columns:minmax(8px,25%) minmax(0,1fr);}
+ .set-card .theme-prev b{margin-inline:clamp(3px,1.2vw,8px);}
+}
+
+.settings-page{container-type:inline-size;}
+@container(max-width:330px){
+ .settings-page .page-inner{padding-inline:clamp(8px,4cqi,15px);}
+ .settings-page .set-card .set-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding-inline:10px;}
+ .settings-page .set-card .set-row .grow{min-width:0;max-width:100%;}
+ .settings-page .set-card .set-row[data-theme-picker]{grid-template-columns:minmax(0,1fr);}
+ .settings-page .set-row>:not(.set-ic,.grow){grid-column:1/-1;min-width:0;max-width:100%;}
+ .settings-page .set-row .set-hint,.settings-page .set-row .set-title{overflow-wrap:break-word;}
+ .settings-page .set-row .seg{display:flex;flex-wrap:wrap;}
+ .settings-page .set-card .set-row .swatches{width:100%;max-width:264px;}
+}
+
+/* Route entrance uses the same named keyframes as Home (above), not a second visual vocabulary. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .main[data-hub-entry="home"] [data-hub-arrival="dock"] {
+    animation:hubDock 825ms var(--hub-arrival-delay,148ms) cubic-bezier(.24,.57,.33,1) backwards!important;
+  }
+  .main[data-hub-entry="home"] [data-hub-arrival="lean"] {
+    animation:hubLeanIn 475ms var(--hub-arrival-delay,25ms) cubic-bezier(.2,.6,.28,1) backwards!important;
+  }
+  .main[data-hub-entry="home"] [data-hub-arrival="type"] {
+    animation:hubTypeIn 475ms var(--hub-arrival-delay,25ms) cubic-bezier(.2,.6,.28,1) backwards!important;
+  }
+}
+/* Genuine single Home canvas is visible through these gutters. Native controls remain opaque;
+   geometry comes from the same slot rectangle as before. Preserve the native one-panel rail hit seam. */
+.main > .me-slot[data-telegram-pane], .main > .thermal-slot[data-desktop-pane] {
+  margin:clamp(16px,2.45vh,22px) clamp(26px,2.4vw,32px);
+}
+html[data-thermal-layout="solo"] .main > .thermal-slot {margin-inline-start:0;}
+html[data-thermal-layout="rail"] .main > .thermal-slot {margin:0;}
+@media(max-width:650px){.main > .me-slot[data-telegram-pane], .main > .thermal-slot[data-desktop-pane]{margin:16px 23px;}}
+
+/* Suppress the previous page-wide/stagger entrance on these routes permanently (including
+   after the brief Home handoff). Async messages keep their own newer-content feedback. */
+main[data-home-routes] > .page, main[data-home-routes] > .chat-shell,
+main[data-home-routes] .prov-grid.stagger > :not([data-hub-arrival]) {animation:none;}
+main[data-home-routes] [data-hub-arrival] :is(.stagger,.parts) {animation:none;}
