@@ -28,7 +28,8 @@ class ModuleUnavailable(RuntimeError):
 
 class DisabledBridge:
     """Disconnected core compatibility facade; never connects, loads or queues."""
-    def __init__(self):
+    def __init__(self, port=None):
+        self._local_port = port if type(port) is int and 0 < port <= 65535 else None
         self.lock = threading.RLock()
         self.listeners = []
         self.settings = {}
@@ -41,6 +42,11 @@ class DisabledBridge:
         self.delivery = {}
         self.deletions = {}
         self.results = {}
+
+    def public_base(self):
+        # Compatibility for the core's locally generated helper. This is only
+        # the bound loopback API, never a tunnel, extension or public address.
+        return f"http://127.0.0.1:{self._local_port}" if self._local_port else ""
 
     def status(self):
         return {"connected": False, "available": False, "installed": False,

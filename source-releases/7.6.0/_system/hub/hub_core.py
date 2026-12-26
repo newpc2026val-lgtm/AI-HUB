@@ -23,7 +23,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-VERSION = "7.5.1"
+VERSION = "7.6.0"
 APP_NAME = "AI Sync Hub"
 IS_WIN = os.name == "nt"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1734,7 +1734,7 @@ class Hub:
         try:
             if self.paths.public_install:
                 from hub_optional_runtime import DisabledBridge
-                self.bridge = DisabledBridge()
+                self.bridge = DisabledBridge(self.port)
             else:
                 import hub_runtime.agents.browser_bridge as hub_bridge
                 self.bridge = hub_bridge.Bridge(self)

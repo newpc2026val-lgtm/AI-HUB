@@ -1094,7 +1094,11 @@ def register_diagnostics(app, hub, ctx, who, err, body_of, broadcast):
     diag.add("hub", f"Програма запущена · версія {getattr(__import__('hub_core'), 'VERSION', '?')}", "ok")
 
     # ── команди розширенню і їх результати ────────────────────────────────────
-    if bridge is not None:
+    from hub_optional_runtime import DisabledBridge
+    # DisabledBridge is an intentionally inert public-core facade, not an
+    # installed browser integration. Keep diagnostic endpoints available, but
+    # never wrap real bridge operations or start its watcher for this facade.
+    if bridge is not None and not isinstance(bridge, DisabledBridge):
         orig_command, orig_result, orig_sync = bridge.command, bridge.result, bridge.sync
         started = {}
 

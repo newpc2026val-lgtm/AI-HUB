@@ -33,3 +33,7 @@ explicit confirmation may it create a newer, inert side-by-side
 elevate, or install an update. This project-level Ed25519 package integrity
 mechanism is separate from Windows Authenticode / trusted publisher signing
 and does not bypass any Windows warnings or controls.
+
+## First-launch qualification
+
+The public core identifies itself as 7.6.0. Absent Rooms and disabled browser bridge do not import optional modules or break UI state, diagnostics, security or the local helper. The exact pinned Python/Qt runtime was tested on Windows with a fresh isolated Known Folder lookup: real app.pyw smoke and normal default-profile startup, Home, Modules and return to Home, real local APIs, zero preinstalled optional modules, no model/account calls. External public metadata network access was intentionally blocked during this test; offscreen Qt validation is not a claim of hardware-accelerated display behavior on every PC.

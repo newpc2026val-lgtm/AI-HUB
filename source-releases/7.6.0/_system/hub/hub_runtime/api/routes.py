@@ -42,6 +42,15 @@ def register(app, hub, ctx):
     bridge = hub.bridge
     crew = hub.crew
 
+    def room_state():
+        # The public core deliberately has no Rooms package. An absent room
+        # instance is a capability boundary, not a broken connection.
+        rooms = getattr(hub, "rooms", None)
+        if rooms is None:
+            return {"state": "off", "available": False, "installed": False}
+        from hub_runtime.rooms.gateway import status as room_status
+        return room_status(rooms)
+
     # ── живі події для інтерфейсу ───────────────────────────────────────────
     subscribers = set()
     loop_holder = {}
@@ -938,8 +947,7 @@ def register(app, hub, ctx):
                            "arena": (c.get("arena") or {}).get("chat_id") or "", "ts": c.get("last_activity_ts") or 0,
                            "state": (c.get("arena") or {}).get("state") or "", "engine": (c.get("engine") or {}).get("provider") or "arena-agent"})
         llm = getattr(hub, "llm", None)
-        from hub_runtime.rooms.gateway import status as room_status
-        room = room_status(hub.rooms) if getattr(hub, "rooms", None) else {}
+        room = room_state()
         return {"language": hub.config.get("language") or "auto",
                 "room_status": room.get("verification", room.get("state", "off")),
                 "version": core.VERSION, "folders": chats.selectable_folders(), "recent": recent,
@@ -1061,9 +1069,8 @@ def register(app, hub, ctx):
                 except Exception:
                     continue
         q = getattr(hub, "questions", None)
-        from hub_runtime.rooms.gateway import status as room_public_state
         return {
-            "room_tunnel": room_public_state(hub.rooms) if getattr(hub, "rooms", None) else {"state":"off"},
+            "room_tunnel": room_state(),
             "version": core.VERSION, "profile": hub.profile, "port": hub.port, "accepting": hub.accepting,
             "tunnel": {"url": hub.tunnel_url, "state": hub.tunnel_state, "provider": hub.config.get("tunnel_provider"),
                        "reconnects": getattr(getattr(hub, "_tunnel", None), "reconnects", None)},
