@@ -22,7 +22,7 @@ import { ModulesPage, DisabledModule, LocalModulePage } from "./pages/modules.js
 import { AccountPanel } from "./account.js";
 import { NotificationBell,NotificationPage } from "./notification-center.js";
 
-applyTheme(prefs.get("theme54", "light"), { animate: false });
+applyTheme(document.documentElement.dataset.themeMode || prefs.get("theme54", "light"), { animate: false });
 watchSystemTheme();
 applyAccent(prefs.get("accent54", "blue"));
 

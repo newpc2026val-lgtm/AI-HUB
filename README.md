@@ -31,3 +31,5 @@ Project-owned original 7.6.0 source is available under the scoped [MIT License](
 The 7.6.0 source pins the owner's approved public Ed25519 release-verification key. Public release notifications are metadata only; the native dialog verifies selected local release manifests and packages and can stage an inert pending copy only on explicit approval. No automatic installation or Windows Authenticode claim. See [release review](source-releases/7.6.0/README.md#release-review-and-integrity).
 
 Виправлення першого запуску ядра: відсутність додаткових модулів більше не перериває роботу локального API й діагностики; програма показує версію 7.6.0. Див. [результати перевірки джерел](source-releases/7.6.0/README.md#first-launch-qualification). Інсталятор із виправленнями ще тестується.
+
+Нові чисті профілі за замовчуванням використовують темну тему та графітовий значок Slate. Явно збережені налаштування вигляду не змінюються.

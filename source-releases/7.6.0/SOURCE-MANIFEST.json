@@ -34,10 +34,10 @@
       "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
     },
     "_system/hub/hub_core.py": {
-      "sha256": "59a9ef11c1f0be85e9f948e63c93c02162098fea602d20ba7fe80f4c44e5d2cc",
-      "bytes": 96490,
-      "origin": "verified-first-launch-fix",
-      "provenance": "Release version now 7.6.0 and DisabledBridge receives validated actual local port."
+      "sha256": "3bcb56b75948f34b0db88f3408acd7b9ad8d79e5860e572cf402e7fc3a1a9447",
+      "bytes": 96807,
+      "origin": "verified-fresh-public-appearance",
+      "provenance": "Fresh public profiles only use dark theme and slate icon; established valid configuration values unchanged."
     },
     "_system/hub/hub_data_locations.py": {
       "sha256": "68806c01f090a353836bc8549930d8035bd43826a7df8adfb1b598329cb1fdae",
@@ -136,10 +136,10 @@
       "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
     },
     "_system/hub/hub_runtime/api/routes.py": {
-      "sha256": "95f9d4165c5dd59b94f383241c98cae979784838c96f3f519cf636a2a45b8835",
-      "bytes": 83735,
-      "origin": "verified-first-launch-fix",
-      "provenance": "Room snapshot imports optional gateway only when a room object exists; absent Rooms is explicitly unavailable."
+      "sha256": "06fb3be86f08b4e68b9ced7998358e69a49d1b94008047c16c6d3860c30c2669",
+      "bytes": 84460,
+      "origin": "verified-fresh-public-appearance",
+      "provenance": "Public UI first-paint response includes only normalized host theme and fixed allowed icon names, before JavaScript starts."
     },
     "_system/hub/hub_runtime/api/security.py": {
       "sha256": "40ac97f0892cf2ab61d03bf3203ea895861fcd14255d8d1bfc117df29dd93b26",
@@ -196,10 +196,10 @@
       "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
     },
     "_system/hub/hub_shell.py": {
-      "sha256": "9a18e2f09f86d498769fa9e8e8d2be84795befbe8ce52fc38c16a6e37ef50529",
-      "bytes": 57998,
-      "origin": "exact-prior-source",
-      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+      "sha256": "51bdb1ca7cb667a4bdfc31a300bfba374af42df12671f862be25330e0145133a",
+      "bytes": 58309,
+      "origin": "verified-fresh-public-appearance",
+      "provenance": "Native intro uses actual theme and falls back to qualified PNG for missing legacy ICO, including explicitly chosen Orbit."
     },
     "_system/hub/hub_storage.py": {
       "sha256": "f4468314c96a6b18367bb6117b8ffc0eab9565bc967cc0e1038c13c248d2da01",
@@ -341,10 +341,10 @@
       }
     },
     "_system/ui/index.html": {
-      "sha256": "31418f3e02ce56707cc8c5fbf85d6ab0ffee58cdca61e509de81550a07160495",
-      "bytes": 3732,
-      "origin": "exact-prior-source",
-      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+      "sha256": "8791874199abc1083924601c6df93d277363f0e94fb1c27ee7e7fa4488c7b256",
+      "bytes": 3920,
+      "origin": "verified-fresh-public-appearance",
+      "provenance": "First paint uses the configured theme; preserves legacy local preference fallback and seeds safe browser storage."
     },
     "_system/ui/js/account.js": {
       "sha256": "f1282e344dca84d42ab3a3a574838d12c5bf876e2f75a3afd38cad4771cd6615",
@@ -365,10 +365,10 @@
       "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
     },
     "_system/ui/js/app.js": {
-      "sha256": "f2d319c52d7b54569f8429d60c8cdbb231b02a56709e5f9bc826026e27886f83",
-      "bytes": 35649,
-      "origin": "exact-prior-source",
-      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved. Whole-application integration references React Bits and/or Kokonut UI; official license notices supplied, original exact upstream adaptation commits not recorded; not a standalone component library."
+      "sha256": "4b8d4606951af4eac5949c3592a015533076c8228677f75e60db5ed49726e2f8",
+      "bytes": 35695,
+      "origin": "verified-fresh-public-appearance",
+      "provenance": "Initial theme honors the first-paint document mode, avoiding a premature light fallback."
     },
     "_system/ui/js/borderglow.js": {
       "sha256": "8970a7bdd0e1a0f56064680e7106f315f330e5952466dbc89d292a6e9dae5f34",
@@ -528,10 +528,10 @@
       "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
     },
     "_system/ui/js/pages/settings.js": {
-      "sha256": "3f9a8132620b16b745deb3de62b1d58f98d89032e79f09009984087ac6aacffe",
-      "bytes": 9902,
-      "origin": "exact-prior-source",
-      "provenance": "Frozen original Hub source; owner confirmed program distribution rights; scoped MIT for owner-controlled original portions only; all third-party terms and attributions preserved."
+      "sha256": "941230fe99b8cf33964b410c49046bda6d7f07113d022b5733fef5d6dd0a83cd",
+      "bytes": 10136,
+      "origin": "verified-fresh-public-appearance",
+      "provenance": "Accurately describes public window/tray icon choices and installer-owned default shortcut; legacy hint unchanged."
     },
     "_system/ui/js/pages/wb.js": {
       "sha256": "a6ffa550038d6820bb8ac4deb3e9b2901e972a708fc6d4e1e087d475ba73c372",
@@ -901,7 +901,7 @@
     }
   ],
   "origin": "Frozen locally tested RC2 core with exact reviewed visual-source overlay. No private profile, runtime or optional package copied into this source tree.",
-  "qualified_core_build_input_sha256": "5a67ff11590c9a89ba277775c864fd69107a5f3730557e5ab389c5ee1fb92326",
+  "qualified_core_build_input_sha256": "a24236804964f324fadabfc91adc918dff6c4a6bcac8a065ca67ef8b2eb0a1b5",
   "notes": [
     "No unresolved required core source file missing; four old custom cursor vectors omitted because system cursors used.",
     "Scoped MIT explicitly selected for owner-controlled original 7.6.0 portions; historical tree, third-party rights, and unverified third-party visual rights are excluded.",
@@ -910,6 +910,7 @@
     "Model picker now compact after true CLI sign-in, existing detailed WorkBuddy/account controls remain; explicit owner-open metadata refresh only, no inference or unsolicited authentication.",
     "Exact first-party Orbit package carries full scoped MIT notice inside JS/CSS; its host pins and public candidate index correspond to the same three unchanged-behavior artifacts.",
     "Release review pins the public AI-HUB repository and owner-approved public Ed25519 verification key. The native dialog only reviews explicitly selected signed release.json/package and stages an inert pending copy with explicit confirmation. No automatic download/execution/installation; not Windows code signing.",
-    "Native pinned Python 3.14.4/Qt first-launch regression: app.pyw smoke exited 0; normal default profile with single isolated Known Folder lookup fixture rendered Home/Modules/Home and real HTTP core state at 7.6.0, 21/21 checks passed, no optional imports, no startup errors. External network deliberately blocked."
+    "Native pinned Python 3.14.4/Qt first-launch regression: app.pyw smoke exited 0; normal default profile with single isolated Known Folder lookup fixture rendered Home/Modules/Home and real HTTP core state at 7.6.0, 21/21 checks passed, no optional imports, no startup errors. External network deliberately blocked.",
+    "Fresh public profiles default to dark and the existing qualified Slate mark. First native intro and first served DOM theme agree. Real Settings light/paper selection was retained on restart; old preferences were not overwritten. Installer/launcher may use the same qualified Slate icon; historical unqualified brand artwork remains excluded."
   ]
 }

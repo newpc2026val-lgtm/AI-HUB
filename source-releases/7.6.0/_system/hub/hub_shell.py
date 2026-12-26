@@ -41,7 +41,12 @@ def app_icon(variant="orbit"):
         path=os.path.join(os.path.dirname(HERE),"ui",name)
         if os.path.isfile(path):
             return QIcon(path)
-    return QIcon(os.path.join(HERE,"icon.ico"))
+    # Older desktop installs supply their original ICO. Clean public
+    # packages ship only the qualified PNG marks, including Orbit.
+    legacy=os.path.join(HERE,"icon.ico")
+    if os.path.isfile(legacy):
+        return QIcon(legacy)
+    return QIcon(os.path.join(os.path.dirname(HERE),"ui","app-icon.png"))
 
 
 class Bridge(QObject):
@@ -350,7 +355,7 @@ class _StartupSurface(QWidget):
 class MainWindow(QMainWindow):
     def __init__(self, hub=None, bridge=None, tunnel=None, server=None, *, browser=False, smoke=False, initial_theme="light", initial_mark="orbit"):
         super().__init__()
-        self._initial_theme = core.normalize_theme(initial_theme)
+        self._initial_theme = core.normalize_theme(hub.config.get("theme") if hub is not None else initial_theme)
         self._appearance_key = None
         self._renderer_theme = None
         self._rounded_handle = 0

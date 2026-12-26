@@ -109,6 +109,16 @@ def register(app, hub, ctx):
         except OSError:
             return HTMLResponse("<h1>AI Sync Hub</h1><p>Немає _system/ui/index.html</p>", status_code=500)
         page = page.replace("__BUILD__", build)
+        if getattr(hub.paths, "public_install", False):
+            # Only whitelisted cosmetic values; no user-controlled HTML.
+            # Use the actual saved profile before the very first paint.
+            theme = core.normalize_theme(hub.config.get("theme"))
+            icons = {"orbit": "app-icon.png", "slate": "icon-slate.png",
+                     "tide": "icon-tide.png", "paper": "icon-paper.png"}
+            mark = hub.config.get("icon_variant")
+            icon = icons.get(mark, icons["orbit"]) if isinstance(mark, str) else icons["orbit"]
+            page = page.replace("__HUB_INITIAL_THEME__", theme, 1)
+            page = page.replace('href="/ui/app-icon.png"', 'href="/ui/' + icon + '"', 1)
         return HTMLResponse(page, headers={"Cache-Control": "no-store", "X-Hub-Build": build})
 
     @app.get("/ui")

@@ -37,3 +37,7 @@ and does not bypass any Windows warnings or controls.
 ## First-launch qualification
 
 The public core identifies itself as 7.6.0. Absent Rooms and disabled browser bridge do not import optional modules or break UI state, diagnostics, security or the local helper. The exact pinned Python/Qt runtime was tested on Windows with a fresh isolated Known Folder lookup: real app.pyw smoke and normal default-profile startup, Home, Modules and return to Home, real local APIs, zero preinstalled optional modules, no model/account calls. External public metadata network access was intentionally blocked during this test; offscreen Qt validation is not a claim of hardware-accelerated display behavior on every PC.
+
+## Default appearance
+
+A fresh public profile opens in the dark theme with the existing qualified Slate mark. Host configuration sets the initial native and browser appearance before the first paint; already saved theme/icon choices are retained. The tested native Settings can switch theme and app-window/tray mark; a restart preserves explicit choices. The installer-owned shortcut uses the qualified dark default mark. Historical unqualified logo artwork is not reintroduced.

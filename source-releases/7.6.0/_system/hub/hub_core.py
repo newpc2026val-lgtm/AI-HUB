@@ -261,7 +261,13 @@ class Config:
         cfg = json.loads(json.dumps(DEFAULT_CONFIG))
         src = self.paths.config if os.path.exists(self.paths.config) else self.paths.legacy_config
         public = bool(getattr(self.paths, "public_install", False))
-        if os.path.exists(src) or (public and os.path.lexists(src)):
+        config_exists = os.path.exists(src) or (public and os.path.lexists(src))
+        # The clean public installation starts in the requested dark theme.
+        # Do not overwrite values (or migrate appearance) in existing profiles.
+        if public and not config_exists:
+            cfg["theme"] = "dark"
+            cfg["icon_variant"] = "slate"
+        if config_exists:
             try:
                 if public:
                     storage.folder(Path(src).parent)

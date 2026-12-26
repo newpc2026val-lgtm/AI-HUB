@@ -18,12 +18,17 @@
   <script>
   try {
     const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("hub5:"+key))??fallback}catch{return fallback}};
-    const old=get("theme54","light");
-    const mode=old==="kyiv"?"system":["light","warm","graphite","dark","system"].includes(old)?old:"light";
+    const modes=["light","warm","graphite","dark","system"];
+    const configured="__HUB_INITIAL_THEME__";
+    const stored=get("theme54","light");
+    const old=modes.includes(configured)?configured:stored;
+    const mode=old==="kyiv"?"system":modes.includes(old)?old:"light";
     const root=document.documentElement;
     root.dataset.themeMode=mode;
     root.dataset.theme=mode==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;
-    if(mode!==old)localStorage.setItem("hub5:theme54",JSON.stringify(mode));
+    if(mode!==stored||modes.includes(configured)){
+      try{localStorage.setItem("hub5:theme54",JSON.stringify(mode))}catch{}
+    }
     localStorage.removeItem("hub5:glass723");
     let accent=get("accent54","blue");
     if(accent==="auto")accent=sessionStorage.getItem("hub5:auto-accent")||"blue";

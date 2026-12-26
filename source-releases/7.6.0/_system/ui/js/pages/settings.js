@@ -77,7 +77,7 @@ export function SettingsPage({guide}) {
       <${Row} icon="droplet" title=${t("Акцентний колір")} hint=${accent === "auto" ? t("Авто: щоразу при запуску — випадковий") : t((ACCENTS.find((a) => a.id === accent) || ACCENTS[0]).name)}>
         <div class="swatches" data-guide=${guide?"accent":undefined}>${ACCENTS.map((a) => html`<button class=${cx("swatch", (guide?.accent||accent) === a.id && "on")} style=${{ background: a.color }} data-accent-choice=${a.id} title=${t(a.name)} aria-pressed=${(guide?.accent||accent)===a.id} aria-label=${t(a.name)} onClick=${() => pickAccent(a.id)}></button>`)}
           <button class=${cx("swatch auto", accent === "auto" && "on")} aria-label=${t("Авто")} aria-pressed=${accent==="auto"} disabled=${!!guide} onClick=${() => pickAccent("auto")}>A</button></div></${Row}>
-      ${!guide&&html`<${Row} icon="sparkles" title=${L("Значок Hub","Hub icon")} hint=${L("Вікно, трей і ярлик Hub на робочому столі Windows.","Applies to the window, tray and Hub desktop shortcut on Windows.")}>
+      ${!guide&&html`<${Row} icon="sparkles" title=${L("Значок Hub","Hub icon")} hint=${moduleSnapshot?.installMode==="public"?L("Вікно й трей Hub. Ярлик інсталятора має стандартний значок.","Applies to the Hub window and tray. The installer shortcut uses the default icon."):L("Вікно, трей і ярлик Hub на робочому столі Windows.","Applies to the window, tray and Hub desktop shortcut on Windows.")}>
         <div class="hub-mark-choice" role="group" aria-label=${L("Значок Hub","Hub icon")}>
         ${marks.map(([id,uk,en,file])=>html`<button type="button" data-mark=${id} class="hub-mark" aria-pressed=${chosenMark===id}
                aria-label=${L(uk,en)} title=${L(uk,en)} onClick=${()=>pickMark(id,file)}>
