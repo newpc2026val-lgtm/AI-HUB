@@ -1,0 +1,262 @@
+/* Shared sizing and focus treatment for all quick choices.
+   The host writes --list-room to fit the side of the trigger that has room. */
+.menu, .pop {
+  --list-width: calc(100vw - 24px);
+  --list-height: min(620px, var(--list-room, calc(100vh - 24px)));
+  --list-caption: color-mix(in srgb, var(--text-2) 85%, var(--text-3));
+  max-width: var(--list-width);
+  max-height: var(--list-height);
+  border-radius: 18px;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.menu {
+  display: flex; flex-direction: column; min-width: min(262px, var(--list-width));
+  width: max-content; max-width: min(460px, var(--list-width)); padding: 7px;
+}
+.menu.wide, .menu.detailed { min-width: min(380px, var(--list-width)); }
+.menu.folder-menu { min-width: min(380px, var(--list-width)); }
+.menu.compact-home-menu,.menu.folder-menu.compact-home-menu{min-width:0;padding:5px}
+.menu.compact-home-menu .menu-item{min-height:34px;gap:7px;padding:5px 8px}
+.menu.compact-home-menu .menu-item:has(.mi-sub){min-height:39px}
+.menu.compact-home-menu .mi-label{font-size:12.7px}
+.menu.compact-home-menu .mi-sub{font-size:10.5px;display:block;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu.compact-home-menu .menu-head{margin:2px 6px 3px;padding:3px 1px}
+.menu.compact-home-menu .menu-sep{margin:3px 8px 1px}
+
+.pop, .menu { overflow-x: hidden; overflow-y: auto; }
+.pop .picker-main, .pop .arena-menu, .pop .picker-side, .pop .studio-pop {
+  max-width: var(--list-width); min-width: 0; flex: none;
+  max-height: var(--list-height); min-height: 0; overflow-y: auto;
+}
+.pop .picker-main, .pop .arena-menu { width: min(380px, var(--list-width)); padding: 7px; gap: 2px; }
+.pop .picker-side, .pop .studio-pop { width: min(414px, var(--list-width)); background: var(--surface); border: 0; }
+.pop .picker-side { padding-top: 12px; animation: none; }
+.pop .studio-pop.set { width: min(394px, var(--list-width)); }
+.pop .picker-main > *, .pop .arena-menu > *, .pop .ps-body > *, .pop .st-list > * { flex-shrink: 0; }
+.pop .ps-body, .pop .st-list, .menu .menu-list {
+  min-height: 0; overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain; scroll-padding-block: 5px;
+}
+.pop .ps-body, .pop .st-list { flex: 1 1 auto; padding: 0 7px 8px; gap: 2px; }
+.pop .ps-foot, .pop .ps-head { flex: none; padding: 11px 14px; }
+.pop .ps-head b, .pop .st-l { font-size: 14.5px; }
+.pop .st-cats .ps-chip, .pop .st-row .ps-chip { height: 34px; font-size: 13.5px; }
+.pop .st-row .ps-chips { padding-left: 0; }
+.pop .st-row.num { flex-wrap: wrap; }
+.pop .dr-search, .menu .menu-search {
+  flex: none; margin: 1px 10px 10px; padding: 0 12px;
+  height: 40px; border-radius: 12px; color: var(--list-caption);
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border-2);
+}
+.menu .menu-search { margin: 3px 3px 8px; }
+.pop .dr-search input, .menu .menu-search input { font-size: 14px; }
+.pop .dr-search:focus-within, .menu .menu-search:focus-within {
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent), var(--focus);
+}
+.menu .menu-head, .menu .menu-title, .pop .am-head, .pop .picker-main .pk-head {
+  padding: 10px 12px 6px; color: var(--list-caption); font-size: 12px;
+  font-weight: 620; line-height: 1.4; flex-wrap: wrap; row-gap: 2px;
+}
+.pop .picker-main .pk-head .pk-head-sub { color: var(--list-caption); opacity: 1; }
+.pop .picker-main .pk-sep, .menu .menu-sep { margin: 5px 10px 1px; }
+.pop .am-head:empty { height: 1px; padding: 0; margin: 5px 10px; }
+.menu .menu-item, .pop .pk-item, .pop .am-item, .pop .fam-head, .pop .fam-model, .pop .max-row {
+  border: 0; width: 100%; min-width: 0; min-height: 44px;
+  border-radius: 12px; padding: 10px 12px; gap: 12px;
+  color: var(--text); font-size: 14px; line-height: 1.4; text-align: left;
+  animation: none; transition: background-color .12s;
+}
+.pop .pk-item, .pop .fam-head, .pop .fam-model { background: transparent; }
+.pop .pk-item, .pop .max-row, .pop .am-item:has(.grow > span), .menu .menu-item:has(.mi-sub) { min-height: 58px; }
+.pop .pk-item .pk-name, .pop .am-item b, .pop .max-row strong, .menu .menu-item .mi-label {
+  display: block; font-size: 14.5px; line-height: 1.35; font-weight: 580;
+  overflow-wrap: anywhere; white-space: normal;
+}
+.pop .pk-item .pk-sub, .pop .am-item .grow > span, .pop .max-row small, .menu .menu-item .mi-sub {
+  margin-top: 2px; color: var(--list-caption); font-size: 12.75px; font-weight: 430;
+  line-height: 1.4; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.menu .menu-item[class*="tone-"] .mi-sub { display: block; }
+.pop .fam-head { font-size: 14.5px; }
+.pop .fam-head .fam-count, .pop .fam-model .rank {
+  color: var(--list-caption); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.pop .fam-model { padding-left: 44px; min-height: 42px; color: var(--text-2); }
+.pop .fam-model .ellipsis { white-space: normal; overflow-wrap: anywhere; }
+.pop .max-row { margin-bottom: 4px; box-shadow: none; }
+.menu .menu-item.danger { color: var(--bad); }
+.menu .menu-item.off { cursor: default; }
+.menu .menu-item:focus-visible, .menu .mi-act:focus-visible, .pop button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.menu .menu-item:focus-within .mi-act { opacity: 1; }
+@media (max-width: 650px) {
+  .pop:has(.picker-main) .picker-main { max-height: var(--list-height); }
+}
+@media (max-width: 380px) {
+  .pop .picker-main .pk-head .pk-head-sub { margin-left: 0; }
+  .pop .ps-foot { flex-wrap: wrap; }
+  .pop .fam-model { padding-left: 24px; }
+}
+
+/* Place first, then develop the image at that fixed rectangle. On WebEngine
+   moving a hovered row back under the cursor can repeatedly retrigger pointer
+   events. Never animate list geometry, use one filtered layer per popover. */
+.menu,.pop {
+  background:var(--surface); border-radius:16px; transform:none;
+  box-shadow:var(--shadow-3),0 0 0 1px var(--border-2);
+  contain:layout style;isolation:isolate;animation:none;
+}
+.pop .arena-menu {width:min(300px,var(--list-width));padding:5px;gap:1px;max-width:var(--list-width)}
+.pop .arena-menu .am-item,.pop .arena-menu .am-item:has(.grow>span) {min-height:0;line-height:1.5;padding:8px 10px;gap:12px;border-radius:10px}
+.pop .arena-menu .am-item b {font-size:13.5px;line-height:1.5;font-weight:580}
+.pop .arena-menu .am-item .grow>span {font-size:12px;line-height:1.5;white-space:nowrap;margin:0;display:block;color:var(--text-3)}
+.pop .picker-main {padding:6px;gap:2px}
+.menu.folder-menu {padding:8px}
+.folder-menu .menu-list {display:flex;flex-direction:column;padding:0 2px 2px;gap:3px}
+.folder-menu .menu-item {padding:10px 12px;min-height:56px;gap:11px;flex:none}
+.folder-menu .menu-head {padding:8px 12px 7px}
+.folder-menu .menu-sep {margin:4px 10px}
+.folder-menu .mi-act {flex:none}
+.folder-menu .menu-item .mi-sub {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:12px/1.55 var(--font)}
+.pop :is(.pk-item,.am-item,.fam-head,.fam-model,.max-row,.ps-chip),
+.menu .menu-item,.menu .mi-act{
+  animation:none;transition:background-color .155s ease-out,color .155s ease-out,opacity .14s;
+  cursor:default;transform:none
+}
+.pop :is(.fam-model,.max-row,.am-item,.pk-item,.ps-chip).on,
+.menu .menu-item.checked:not([class*=tone-]){
+  background-color:var(--surface-3);box-shadow:none;color:var(--text)
+}
+.pop :is(.pk-item,.am-item,.fam-head,.fam-model,.max-row,.ps-chip):not(.off,:disabled):hover,
+.menu .menu-item:not(.off,.danger):hover,.menu .menu-item.hl:not(.danger){
+  color:var(--text);background-color:color-mix(in srgb,var(--text) 7%,var(--surface));
+  transform:none;box-shadow:none
+}
+.menu .mi-lead,.menu .mi-radio {flex:none}
+.menu .menu-item.checked .mi-lead,.pop :is(.pk-item,.am-item,.fam-model).on>:is(.svg-ic,.icon,.mi){color:var(--icon-accent)}
+.menu :is(.menu-item,.mi-act):focus-visible,.pop button:focus-visible {outline:1.5px solid var(--text-3);outline-offset:-2px}
+.menu .menu-item:is(:focus-visible,:hover,.hl) .mi-act {opacity:1}
+.menu .menu-glide {display:none}
+.menu .mi-radio.on{background:var(--text-2);box-shadow:inset 0 0 0 4.5px var(--surface),0 0 0 1.5px var(--text-2)}
+@keyframes workspaceMenuIn{
+  0%{opacity:.15;filter:blur(8px)}
+  52%{opacity:.95;filter:blur(1.9px)}
+  100%{opacity:1;filter:none}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :root:not(.hub-still) :is(.menu,.pop) {animation:workspaceMenuIn 325ms cubic-bezier(.21,.64,.29,1) backwards}
+  :root:not(.hub-still) .pop :is(.picker-side,.studio-pop) {animation:workspaceMenuIn 255ms var(--ease) backwards}
+}
+@media(forced-colors:active) {
+  .pop,.menu,.menu .menu-item.checked,.pop .on {outline:1px solid CanvasText;outline-offset:-1px}
+}
+
+.menu.compact-home-menu.folder-menu {max-height:var(--list-room,338px); max-width:calc(100vw - 24px);}
+.menu.folder-menu .menu-list {min-height:0;overscroll-behavior:contain;overflow-y:auto}
+.menu.folder-menu [role=menuitemcheckbox] .mi-check {color:var(--text)}
+.menu.folder-menu .mi-act {margin-inline-start:4px}
+
+/* Working folders is a compact chooser, not a scrolling page. The only moving
+   layer is the bounded row slice; its resting offsets are integer row heights. */
+.pop.work-folders-pop {display:block; padding:0; width:min(322px,calc(100vw - 24px)); overflow:clip; background:var(--surface); border-radius:14px; color:var(--text);}
+.wf-body {padding:4px; min-width:0;}
+.wf-head,.wf-foot {display:flex; align-items:center; gap:8px; padding:0 9px; height:40px;}
+.wf-head {border-bottom:1px solid var(--border); color:var(--text-3);}
+.wf-head input[type=search] {flex:1;min-width:0; border:0;outline:0; box-shadow:none; color:var(--text);background:none; font:inherit;font-size:13px;}
+.wf-head:focus-within {color:var(--text);}
+.wf-total {font:500 11px/1 var(--font);color:var(--text-2);font-variant-numeric:tabular-nums;}
+.wf-list {overflow:clip; position:relative; outline:none;touch-action:pan-x;overscroll-behavior:contain;}
+.wf-slice {width:100%;}
+.wf-row {height:44px; display:flex; align-items:center; gap:2px; border-radius:9px; color:var(--text); padding:0 4px 0 2px;}
+.wf-row:hover,.wf-row:focus-within {background:var(--surface-2);}
+.wf-select,.wf-forget,.wf-add,.wf-clear {border:0; background:transparent; color:inherit; font:inherit; margin:0; outline-offset:-2px; border-radius:7px;}
+.wf-select {display:flex;align-items:center; gap:8px; flex:1;min-width:0; height:100%; padding:0 5px; text-align:left;}
+.wf-symbol {width:25px; height:25px; display:grid;place-items:center;flex:none;color:var(--text-2);}
+.wf-text {min-width:0; flex:1;display:grid; gap:1px;}
+.wf-text strong,.wf-text small {display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;line-height:16px;}
+.wf-text strong {font-size:13px;font-weight:550;}
+.wf-text small {font-size:11px; color:var(--text-2);}
+.wf-tick {width:16px;height:16px;display:grid;place-items:center;flex:none; color:var(--text);}
+.wf-forget {display:grid; place-items:center; height:30px;width:28px; color:var(--text-3); opacity:.58;}
+.wf-forget:hover,.wf-forget:focus-visible {opacity:1; color:var(--text);background:var(--surface-3);}
+.wf-foot {border-top:1px solid var(--border); justify-content:space-between; padding:0 4px; gap:4px;}
+.wf-add,.wf-clear {display:inline-flex;align-items:center; gap:6px; min-height:30px; padding:0 8px; font-size:12px;line-height:1.2;}
+.wf-add {font-weight:600;}
+.wf-clear {color:var(--text-2);font-variant-numeric:tabular-nums;}
+.wf-add:hover,.wf-clear:not(:disabled):hover {background:var(--surface-2);color:var(--text);}
+.wf-clear:disabled {opacity:.55;}
+.wf-empty {padding:14px 11px; font-size:13px;color:var(--text-2);}
+@media (prefers-reduced-motion: reduce) { .pop.work-folders-pop {animation:none;} }
+
+
+/* Compact responsive account card; same theme tokens and controls as Home. */
+.pop.account-card-pop{width:286px;min-width:0;max-width:var(--list-width);padding:8px;border-radius:15px}
+.account-card-body{width:100%;min-width:0;display:flex;flex-direction:column;gap:8px}
+.account-card-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:11px 9px 8px}
+.account-avatar-control{position:relative;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.account-avatar-control .acc-avatar{border-radius:50%;box-shadow:0 0 0 1px var(--border-2)}
+.account-avatar-edit{position:absolute;bottom:-2px;right:-3px;display:grid;place-items:center;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border-2);width:20px;height:20px;border-radius:50%}
+.account-avatar-control:hover .account-avatar-edit,.account-avatar-control:focus-visible .account-avatar-edit{color:var(--accent)}
+.account-card-name{max-width:100%;overflow-wrap:anywhere;font-size:13.5px;line-height:1.45;color:var(--text);font-weight:640}
+.account-card-head .acc-status{font-size:11.3px;justify-content:center}
+.account-avatar-remove{border:0;background:none;color:var(--text-3);font-size:11px;padding:2px 5px;cursor:pointer}
+.account-card-group,.account-balance{border-radius:10px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;padding:3px}
+.account-balance{padding:0}
+.account-balance-row{display:flex;align-items:center;gap:8px;padding:9px 8px;color:var(--text-2);min-width:0}
+.account-balance-row+.account-balance-row{border-top:1px solid var(--border)}
+.account-balance-row>.grow{display:flex;flex-direction:column;gap:1px;min-width:0}
+.account-balance-row small{color:var(--text-3);font-size:10.5px;line-height:1.25}
+.account-balance-row b{font-weight:650;font-size:12px;overflow-wrap:anywhere;color:var(--text)}
+.account-balance-row .btn{font-size:11.5px;padding-inline:7px;white-space:nowrap}
+.account-card-pop .account-action{display:flex;width:100%;min-height:34px;align-items:center;gap:9px;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:var(--text-2);text-align:left;cursor:pointer;animation:none}
+.account-card-pop .account-action:hover,.account-card-pop .account-action:focus-visible{background:var(--hover);color:var(--text)}
+.account-card-pop .account-action.checked{background:var(--accent-soft);color:var(--accent)}
+.account-card-pop .account-action-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.account-card-pop .account-action-text b{font-size:12.5px;font-weight:550;color:inherit;line-height:1.3}
+.account-card-pop .account-action-text small{font-size:10.5px;color:var(--text-3);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-card-pop .account-action>.icon{flex:none}
+.account-selected{color:var(--accent)}
+.account-card-note,.account-card-foot{margin:0;padding:4px 8px;color:var(--text-3);font-size:11px;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.account-card-note{display:flex;flex-direction:column;gap:2px}
+.account-card-group-title{color:var(--text-3);font-size:11px;padding:2px 7px}
+.account-card-pop button:focus-visible,.side .acc-panel:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* One compact bell directly beside the account control, never a second footer row. */
+.side .account-footer-main{display:flex;align-items:center;gap:7px;width:100%;min-width:0}
+.side .account-footer-main>.acc-panel{width:0;min-width:0;flex:1}
+.notification-bell{position:relative;display:grid;place-items:center;flex:0 0 28px;width:28px;height:32px;padding:0;
+ border:0;border-radius:8px;background:transparent;color:var(--text-3);cursor:pointer}
+.notification-bell:hover,.notification-bell:focus-visible,.notification-bell[aria-current=page]{color:var(--text);background:var(--hover)}
+.notification-bell:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.notification-unread-dot{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:#e3484b}
+.notification-bell>.notification-unread-dot{position:absolute;top:5px;right:4px;box-shadow:0 0 0 1.5px var(--side-bg,var(--surface))}
+.app.collapsed .side .account-footer-main{flex-direction:column;gap:3px;justify-content:center}
+.app.collapsed .side .account-footer-main>.acc-panel{width:100%;flex:none;min-width:0}
+
+/* Core notification page: same content width, controls and cards as Modules. */
+.notifications-page .page-inner{max-width:900px}
+.notification-page-tools{display:flex;align-items:center;gap:8px;flex:none}
+.notification-back{width:34px;padding:0;justify-content:center}
+.notification-list{display:flex;flex-direction:column;padding:5px}
+.notifications-page .notification-item{width:100%;min-width:0;display:flex;align-items:center;gap:12px;min-height:66px;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--text-2);cursor:pointer;text-align:left}
+.notifications-page .notification-item+.notification-item{border-top:1px solid var(--border)}
+.notifications-page .notification-item:hover,.notifications-page .notification-item:focus-visible{background:var(--hover);outline:none}
+.notifications-page .notification-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.notification-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);flex:none}
+.notification-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;overflow-wrap:anywhere;color:var(--text-2)}
+.notification-copy>b{font-size:13.5px;font-weight:650;color:var(--text)}
+.notification-copy>span{font-size:12px}
+.notification-copy>small,.notification-row-end>small{font-size:11px;color:var(--text-3);line-height:1.35}
+.notification-row-end{display:flex;align-items:center;gap:10px;color:var(--text-3);flex:none}
+.notification-row-end>small{white-space:nowrap;font-variant-numeric:tabular-nums}
+.notifications-page .notification-new .notification-mark{color:var(--accent)}
+.notification-empty{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px;color:var(--text-2)}
+.notification-empty-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-3)}
+.notification-empty>b{font-size:14px;color:var(--text)}
+.notification-empty>small,.notification-note,.notification-overflow{font-size:12px;line-height:1.45;color:var(--text-3);margin:0}
+.notification-note,.notification-overflow{padding:10px 12px}
+@media(max-width:760px){.notifications-page .page-inner{padding-inline:16px}}
+@media(max-width:500px){.notification-page-tools{flex-wrap:wrap}.notification-row-end{gap:6px}.notification-row-end>small{white-space:normal;text-align:right;max-width:62px}.notifications-page .notification-item{gap:8px;padding:9px 7px}.notification-mark{width:32px;height:32px}}

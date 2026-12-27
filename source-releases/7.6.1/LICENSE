@@ -1,0 +1,53 @@
+MIT License
+
+Copyright (c) 2026 AI Sync Hub project (newpc2026val-lgtm)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Scope of this licence
+
+This MIT grant applies only to copyright-controlled original code and
+documentation of the AI Sync Hub project included in this 7.6.1 source
+snapshot. To the extent the project owns the copyright in its new neutral
+generic artwork, that artwork is also licensed under MIT.
+
+It does not relicense historical repository content, third-party libraries,
+fonts, icons, trademarks, artwork, or borrowed/adapted third-party portions
+of otherwise project-authored files. The following exclusions and notices
+are not exhaustive of third-party rights:
+
+* _system/ui/vendor/ (Preact MIT, HTM Apache-2.0, and included licence files);
+* _system/ui/fonts/ (Inter and JetBrains Mono, SIL OFL 1.1);
+* Lucide/Feather artwork in _system/ui/js/icons.js and derived action/icon
+  geometry wherever used (ISC and MIT, see the two Lucide notice files);
+* React Bits application-integrated portions of _system/ui/effects.css,
+  _system/ui/js/borderglow.js, _system/ui/js/kit.js and any other attributed
+  adaptations (see MIT + Commons Clause terms and application-use notice);
+* attributed Kokonut UI and ReUI portions of kit.js or other files (MIT,
+  their own original copyright and notices remain in force).
+
+See THIRD-PARTY-NOTICES.json, _system/ui/vendor/licenses/, and in-source
+attributions for exact provenance and applicable third-party terms. The
+original adaptation commits are not all independently recorded. No trademark
+license, endorsement, license for unverified artwork, runtime redistribution
+permission, or rights not held by this project are granted.
+
+This file applies to source-releases/7.6.0 only. Separate first-party modules
+carry their own notices. No license is retrospectively asserted for the
+historical 7.5.0 tree or legacy catalog entries.

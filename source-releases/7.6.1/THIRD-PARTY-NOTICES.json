@@ -1,0 +1,3809 @@
+{
+  "qualified_frontend": [
+    {
+      "path": "_system/ui/vendor/preact.module.js",
+      "sha256": "9ba8bb591b0c9a72132ff65a76e69c5a4e49cf71721b47b659f3243658bde05b",
+      "bytes": 11429,
+      "package": "preact",
+      "version": "10.24.3",
+      "license": "MIT",
+      "source_url": "https://registry.npmjs.org/preact/-/preact-10.24.3.tgz",
+      "tar_sha256": "d8f5d1d6bb058659079b26044ff532a77eb7060b9ae001faef80257891151880",
+      "integrity": "sha512-Z2dPnBnMUfyQfSQ+GBdsGa16hz35YmLmtTLhM169uW944hYL6xzTYkJjC07j+Wosz733pMWx0fgON3JNw1jJQA==",
+      "archive_path": "package/dist/preact.module.js",
+      "modified_import_only": false
+    },
+    {
+      "path": "_system/ui/vendor/hooks.module.js",
+      "sha256": "66d649cc2f76c6f038737b495dd2102f7f3c4a9aee1b8b01eb1ee87e293e13b4",
+      "bytes": 3741,
+      "package": "preact",
+      "version": "10.24.3",
+      "license": "MIT",
+      "source_url": "https://registry.npmjs.org/preact/-/preact-10.24.3.tgz",
+      "tar_sha256": "d8f5d1d6bb058659079b26044ff532a77eb7060b9ae001faef80257891151880",
+      "integrity": "sha512-Z2dPnBnMUfyQfSQ+GBdsGa16hz35YmLmtTLhM169uW944hYL6xzTYkJjC07j+Wosz733pMWx0fgON3JNw1jJQA==",
+      "archive_path": "package/hooks/dist/hooks.module.js",
+      "modified_import_only": true,
+      "upstream_member_sha256": "896fc8e546b96c3fca29743b493293820ad4e76396fd36ff05f18a52eaf303e1",
+      "transformation": "Exactly one import from\"preact\" -> from\"./preact.module.js\""
+    },
+    {
+      "path": "_system/ui/vendor/licenses/PREACT-LICENSE.txt",
+      "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+      "bytes": 1087,
+      "package": "preact",
+      "version": "10.24.3",
+      "license": "MIT",
+      "source_url": "https://registry.npmjs.org/preact/-/preact-10.24.3.tgz",
+      "tar_sha256": "d8f5d1d6bb058659079b26044ff532a77eb7060b9ae001faef80257891151880",
+      "integrity": "sha512-Z2dPnBnMUfyQfSQ+GBdsGa16hz35YmLmtTLhM169uW944hYL6xzTYkJjC07j+Wosz733pMWx0fgON3JNw1jJQA==",
+      "archive_path": "package/LICENSE",
+      "modified_import_only": false
+    },
+    {
+      "path": "_system/ui/vendor/htm.module.js",
+      "sha256": "ab33dd3f38059b9be4d5f5350128eefb2356639c4e0bbe9d9e8b3ba75847e9e4",
+      "bytes": 1207,
+      "package": "htm",
+      "version": "3.1.1",
+      "license": "Apache-2.0",
+      "source_url": "https://registry.npmjs.org/htm/-/htm-3.1.1.tgz",
+      "tar_sha256": "2425b9bee11409177bcabc7f32e319926fc6690c1701c0b257c88bdff2d5ba90",
+      "integrity": "sha512-983Vyg8NwUE7JkZ6NmOqpCZ+sh1bKv2iYTlUkzlWmA5JD2acKoxd4KVxbMmxX/85mtfdnDmTFoNKcg5DGAvxNQ==",
+      "archive_path": "package/dist/htm.module.js"
+    },
+    {
+      "path": "_system/ui/vendor/licenses/HTM-LICENSE.txt",
+      "sha256": "740725f7252e750af735d0028cc534970772f513331e9f68150fede8fb3ce00f",
+      "bytes": 11341,
+      "package": "htm",
+      "version": "3.1.1",
+      "license": "Apache-2.0",
+      "source_url": "https://registry.npmjs.org/htm/-/htm-3.1.1.tgz",
+      "tar_sha256": "2425b9bee11409177bcabc7f32e319926fc6690c1701c0b257c88bdff2d5ba90",
+      "integrity": "sha512-983Vyg8NwUE7JkZ6NmOqpCZ+sh1bKv2iYTlUkzlWmA5JD2acKoxd4KVxbMmxX/85mtfdnDmTFoNKcg5DGAvxNQ==",
+      "archive_path": "package/LICENSE"
+    },
+    {
+      "path": "_system/ui/vendor/licenses/INTER-OFL.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "bytes": 4314,
+      "package": "@fontsource-variable/inter",
+      "version": "5.2.5",
+      "license": "OFL-1.1",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.2.5.tgz",
+      "tar_sha256": "97a32fd5f42c2a2ac80aefd77f83166d652c4c3c30395d4c1816c81110864dae",
+      "integrity": "sha512-TrWffUAFOnT8zroE9YmGybagoOgM/HjRqMQ8k9R0vVgXlnUh/vnpbGPAS/Caz1KIlOPnPGh6fvJbb7DHbFCncA==",
+      "archive_path": "package/LICENSE"
+    },
+    {
+      "path": "_system/ui/fonts/inter-cyrext.woff2",
+      "archive_path": "package/files/inter-cyrillic-ext-wght-normal.woff2",
+      "version": "5.2.5",
+      "package": "@fontsource-variable/inter",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.2.5.tgz",
+      "integrity": "sha512-TrWffUAFOnT8zroE9YmGybagoOgM/HjRqMQ8k9R0vVgXlnUh/vnpbGPAS/Caz1KIlOPnPGh6fvJbb7DHbFCncA==",
+      "tar_sha256": "97a32fd5f42c2a2ac80aefd77f83166d652c4c3c30395d4c1816c81110864dae",
+      "sha256": "c2963dc765a0e80acf26996e9eecae2445f33783d53c615dc014a8be72aac170",
+      "bytes": 25888,
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "_system/ui/fonts/inter-cyr.woff2",
+      "archive_path": "package/files/inter-cyrillic-wght-normal.woff2",
+      "version": "5.2.5",
+      "package": "@fontsource-variable/inter",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.2.5.tgz",
+      "integrity": "sha512-TrWffUAFOnT8zroE9YmGybagoOgM/HjRqMQ8k9R0vVgXlnUh/vnpbGPAS/Caz1KIlOPnPGh6fvJbb7DHbFCncA==",
+      "tar_sha256": "97a32fd5f42c2a2ac80aefd77f83166d652c4c3c30395d4c1816c81110864dae",
+      "sha256": "62cc01daef72c3ea76a258445368d2f4ab8d05a91f91c53fd12f7c42e3325942",
+      "bytes": 18740,
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "_system/ui/fonts/inter-latext.woff2",
+      "archive_path": "package/files/inter-latin-ext-wght-normal.woff2",
+      "version": "5.2.5",
+      "package": "@fontsource-variable/inter",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.2.5.tgz",
+      "integrity": "sha512-TrWffUAFOnT8zroE9YmGybagoOgM/HjRqMQ8k9R0vVgXlnUh/vnpbGPAS/Caz1KIlOPnPGh6fvJbb7DHbFCncA==",
+      "tar_sha256": "97a32fd5f42c2a2ac80aefd77f83166d652c4c3c30395d4c1816c81110864dae",
+      "sha256": "48f540fb71166bf65a0fe187a71fad500c43143d3e2e42038f527e38c786e90f",
+      "bytes": 74328,
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "_system/ui/fonts/inter-lat.woff2",
+      "archive_path": "package/files/inter-latin-wght-normal.woff2",
+      "version": "5.2.5",
+      "package": "@fontsource-variable/inter",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.2.5.tgz",
+      "integrity": "sha512-TrWffUAFOnT8zroE9YmGybagoOgM/HjRqMQ8k9R0vVgXlnUh/vnpbGPAS/Caz1KIlOPnPGh6fvJbb7DHbFCncA==",
+      "tar_sha256": "97a32fd5f42c2a2ac80aefd77f83166d652c4c3c30395d4c1816c81110864dae",
+      "sha256": "f052ee44c3728dfd23aba8a4567150bc314d23903026fbb6ad089422c2df56af",
+      "bytes": 48444,
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "_system/ui/vendor/licenses/JETBRAINS-MONO-OFL.txt",
+      "sha256": "bb1c26eb6fe1839e3759548777c8a35b9495ce4878a4b833b1b63d43ff313a4b",
+      "bytes": 4397,
+      "package": "@fontsource-variable/jetbrains-mono",
+      "version": "5.0.20",
+      "license": "OFL-1.1",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.0.20.tgz",
+      "tar_sha256": "fb9dd1b14f57ab4d8862447a0fb77349294d8d1546c9a3281676f816f91e35cc",
+      "integrity": "sha512-IWJnmY9vT5Olcac1vzA7FMdnojCrZWMq+g7SqC2jsFpY0LQTjIgp9gBjjw9kUOkNbLw37/evZO4w6rdPeMA68A==",
+      "archive_path": "package/LICENSE"
+    },
+    {
+      "path": "_system/ui/fonts/mono-cyr.woff2",
+      "archive_path": "package/files/jetbrains-mono-cyrillic-wght-normal.woff2",
+      "version": "5.0.20",
+      "package": "@fontsource-variable/jetbrains-mono",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.0.20.tgz",
+      "integrity": "sha512-IWJnmY9vT5Olcac1vzA7FMdnojCrZWMq+g7SqC2jsFpY0LQTjIgp9gBjjw9kUOkNbLw37/evZO4w6rdPeMA68A==",
+      "tar_sha256": "fb9dd1b14f57ab4d8862447a0fb77349294d8d1546c9a3281676f816f91e35cc",
+      "sha256": "8afc4622d1a8e61f567cf1663a9e79c7faeae71f33b3c1efcbba5d675118960d",
+      "bytes": 11896,
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "_system/ui/fonts/mono-lat.woff2",
+      "archive_path": "package/files/jetbrains-mono-latin-wght-normal.woff2",
+      "version": "5.0.20",
+      "package": "@fontsource-variable/jetbrains-mono",
+      "source_url": "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.0.20.tgz",
+      "integrity": "sha512-IWJnmY9vT5Olcac1vzA7FMdnojCrZWMq+g7SqC2jsFpY0LQTjIgp9gBjjw9kUOkNbLw37/evZO4w6rdPeMA68A==",
+      "tar_sha256": "fb9dd1b14f57ab4d8862447a0fb77349294d8d1546c9a3281676f816f91e35cc",
+      "sha256": "d8188600846f4100acc72730c0576d8abca97ae837c2dbf188362df2fa785d82",
+      "bytes": 39912,
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "_system/ui/vendor/licenses/INTER-AUTHOR-LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "bytes": 4380,
+      "license": "OFL-1.1",
+      "source_url": "https://raw.githubusercontent.com/rsms/inter/66647c0bb/LICENSE.txt"
+    }
+  ],
+  "whole_application_adaptation_notices": [
+    {
+      "path": "_system/ui/vendor/licenses/REACT-BITS-LICENSE.md",
+      "repo": "DavidHDev/react-bits",
+      "ref": "43b795261859066fc528b547e0104a1e00524eb3",
+      "blob": "4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee",
+      "license": "NOASSERTION",
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02",
+      "bytes": 2060,
+      "download_url": "https://raw.githubusercontent.com/DavidHDev/react-bits/43b795261859066fc528b547e0104a1e00524eb3/LICENSE.md",
+      "status": "verified-current-or-mentioned"
+    },
+    {
+      "path": "_system/ui/vendor/licenses/KOKONUT-UI-LICENSE.txt",
+      "repo": "kokonut-labs/kokonutui",
+      "ref": "4b5284823fa8c54fc1038eb38e749d107dfc519f",
+      "blob": "c5ec4f31444e458c6662d6fecd38c01b9afe42db",
+      "license": "MIT",
+      "sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "bytes": 1066,
+      "download_url": "https://raw.githubusercontent.com/kokonut-labs/kokonutui/4b5284823fa8c54fc1038eb38e749d107dfc519f/LICENSE",
+      "status": "verified-current-or-mentioned"
+    }
+  ],
+  "note": "Exact verified frontend packages and official notices. This is the application source itself, not a component or artwork pack. Project licence not chosen; copyright and trademark notices retained, no claim of provider affiliation.",
+  "lucide": {
+    "current": {
+      "version": "1.96.0",
+      "integrity": "sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==",
+      "sha256": "55faf332b704730797ac13af8158324f35ac6e700076f9850c537d342a21ee58",
+      "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.96.0.tgz"
+    },
+    "historical": {
+      "version": "0.468.0",
+      "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-0.468.0.tgz",
+      "tar_sha256": "d87c47325f0b2ac3ad2d6f056889da32b8f1216eafe4ed6534bc02786effe8cc",
+      "integrity": "sha512-JvpWui2umxRyEVMoETfMzb+qKqibV/sdoqJbKmW1JLdkuhXluJKoO6NqCbvCK/vAbUuH5bTEFD4T6uECsrNcnA==",
+      "license_sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+    },
+    "geometry": [
+      {
+        "key": "arrow-right-left",
+        "upstream": "arrow-right-left",
+        "upstream_svg_sha256": "015db0daed3ca8a0d573a69a703379719c2b3f42085be334d1b8fc32b67c5be1",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "corner-up-left",
+        "upstream": "corner-up-left",
+        "upstream_svg_sha256": "5caf4aeac75ae237bd430234b67c591f17328fe4d422c6a45076892a4865819f",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "layout-dashboard",
+        "upstream": "layout-dashboard",
+        "upstream_svg_sha256": "2fe264c5281b4476a3cea6b6572c5dbb1ce21aa2b6d8418986938b234907b8aa",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "messages-square",
+        "upstream": "messages-square",
+        "upstream_svg_sha256": "3c894dd471000d573faf269444bd345ecb5874716c712cd27cf663623715b7ac",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "trash-2",
+        "upstream": "trash-2",
+        "upstream_svg_sha256": "9268a35cfb4f9d852c3d13f2c91476dd067c21c20e2bcdb0093fd93fd0bf34b7",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "folder",
+        "upstream": "folder",
+        "upstream_svg_sha256": "fe563f827bbed2f299f4e3195f7af48962e42f03f8f43de0484cb5f60b0fca0e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "plus",
+        "upstream": "plus",
+        "upstream_svg_sha256": "041f0c39e34c623123f9ac2b5a15a835f05b41bc6194485da59bcf465bccc1f3",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "settings",
+        "upstream": "settings",
+        "upstream_svg_sha256": "ceea1a72d04b112291222ba9ad0779a12d47d816079fe4174900c724f360b55c",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "scroll-text",
+        "upstream": "scroll-text",
+        "upstream_svg_sha256": "3ebb71bf111e3a84375ace292236900ddb740cebc443eb8dd8117634e0dcfef1",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "send",
+        "upstream": "send",
+        "upstream_svg_sha256": "c12c313d7409cb0e3c98aa07562e6e49dd5359dbcfe54692a0263a7eb57a8194",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "users",
+        "upstream": "users",
+        "upstream_svg_sha256": "b3ed379df6aea1aa451ff4bbf8b2884c210849ed30fc220484eced85f5d53c2c",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-text",
+        "upstream": "file-text",
+        "upstream_svg_sha256": "512f414d72aabc5218b94a9da571df70d8e0b014cfb32ec366b559ec868952d6",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "link",
+        "upstream": "link",
+        "upstream_svg_sha256": "4032cd46290556330c5438075a1502b7e0355ec0369f851fb2d51098a2e7d82a",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "chevron-right",
+        "upstream": "chevron-right",
+        "upstream_svg_sha256": "650fd729e2736318e92afde1e73cb16943840a4dc38389b436f0744876d69a5a",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file",
+        "upstream": "file",
+        "upstream_svg_sha256": "47e1272ef82f8788bf548e8cbf168eeda0da9122993584198fdb40c98e131080",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "search",
+        "upstream": "search",
+        "upstream_svg_sha256": "e11a04d51c122a8a759211424920efc65fa36b7ab06237c34ef90317d920ddf9",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "send-horizontal",
+        "upstream": "send-horizontal",
+        "upstream_svg_sha256": "1b036737f4d24a9255dacf8c827fc5c35a6c49b7d2cc9cd674602dc374ed6353",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "ellipsis",
+        "upstream": "ellipsis",
+        "upstream_svg_sha256": "ef45d600fd77ff36218030a2ded760ee45a600684088cf08ebeba6b690415f1f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "paperclip",
+        "upstream": "paperclip",
+        "upstream_svg_sha256": "047664394213f6941599eb8b9e975858e118bc460720fde7e632d49a504bb012",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "pin",
+        "upstream": "pin",
+        "upstream_svg_sha256": "113a9f7e3fda330a9d8556bd9f743cff75a36ae140aa36602494d3dadbadadc0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "check",
+        "upstream": "check",
+        "upstream_svg_sha256": "f67152c462edce2d844111dff32d290136c30c7e8b7ce5d3db3b5edea9105734",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "wifi",
+        "upstream": "wifi",
+        "upstream_svg_sha256": "f47b386696b4d9c2c026b5bb9a7a2c1666a9ded8212164d6a103c2d75d8c285e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "wifi-off",
+        "upstream": "wifi-off",
+        "upstream_svg_sha256": "86fe5a288c31fe0478c8d80fe7da59db95830e2b7f1d26147481d86734550106",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chevron-left",
+        "upstream": "chevron-left",
+        "upstream_svg_sha256": "dde07b49893eb64f35d025448e9173d78796c38317f1c080b9e97702bceb2698",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "copy",
+        "upstream": "copy",
+        "upstream_svg_sha256": "58c7a53641227670aa42e6fd9f64cf39791ef7f787c5583482bae8c96ae17c9e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "terminal",
+        "upstream": "terminal",
+        "upstream_svg_sha256": "a2281f046a672628a31841b0acf24a79ebc69b2644a3f004b6abbfd389b08434",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "archive",
+        "upstream": "archive",
+        "upstream_svg_sha256": "bd2bedf584f4101fef198a6db7efeabe2d817b35d43df9a13212eda4d35486b1",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "zap",
+        "upstream": "zap",
+        "upstream_svg_sha256": "7253fd68ffc01a3dedeec0c788711cd41aac308cdcfa675569306a13744518a2",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "ellipsis-vertical",
+        "upstream": "ellipsis-vertical",
+        "upstream_svg_sha256": "c2da6014cdae99f865a0dec776dbb4575c80efe852570c024dc8c5c540725966",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "check-check",
+        "upstream": "check-check",
+        "upstream_svg_sha256": "b8103455518c085b533c8c782b44596ab6a5d174f001fdc61c0ce5d79d373a99",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square",
+        "upstream": "square",
+        "upstream_svg_sha256": "1755afbd1d0dc3966962e64448184aa9c2205e53276432ecce536833342552f5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "globe",
+        "upstream": "globe",
+        "upstream_svg_sha256": "bc7e386f02dcc769666e62cd5ed5a2514296315644022573618c2af8ba97bfb2",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "archive-restore",
+        "upstream": "archive-restore",
+        "upstream_svg_sha256": "cfbaf9443a1f42d8faed6498e80e6045e8352627b36e9b862289262ed0782e19",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "pencil",
+        "upstream": "pencil",
+        "upstream_svg_sha256": "1169b3dcc776205cb14ff8b5c8ab40dc40c6cf3b1aa7d5c692bfc7ac79bb8180",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square-terminal",
+        "upstream": "square-terminal",
+        "upstream_svg_sha256": "fdb996c87b57a8b1b873f866d162b3780f270fb3e88f5b7c5904285faf4797e8",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "eye-off",
+        "upstream": "eye-off",
+        "upstream_svg_sha256": "e58f8907b5caf0b7fea682291844a2f65435f020b2ac1a9c8449b804e2333562",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "x",
+        "upstream": "x",
+        "upstream_svg_sha256": "b9979608ca8f8a909616b61feda50c01d400652e5dde9ffdf710c20db82b71a5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chevron-up",
+        "upstream": "chevron-up",
+        "upstream_svg_sha256": "2f7c18fe99f38edaafd23656267dc7790ab4ed4c2fe1c89c4f3b30cfed1cf040",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chevron-down",
+        "upstream": "chevron-down",
+        "upstream_svg_sha256": "f389fda11103ddf12ee8407de348bb323e9c1b7a8d156ab5e5fe32196d597e44",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "lock",
+        "upstream": "lock",
+        "upstream_svg_sha256": "13c39293f01867a869a8ba2551eb001cf65a502f6eab8c902679daf618d9e8b9",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "plug",
+        "upstream": "plug",
+        "upstream_svg_sha256": "2cb346fd91bbdda3fc21d73625c242c2e96a5f26783fa0c9737cdd57543cc0c5",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "rotate-ccw",
+        "upstream": "rotate-ccw",
+        "upstream_svg_sha256": "d5c821d1d30af86ce7a149d0812b3afe5fa011e23d8c4035fc3f99630268ce8d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "sparkles",
+        "upstream": "sparkles",
+        "upstream_svg_sha256": "40a7c96d3ad44a83803c7dc2f449653b972602763cda2adfea7f72f3925c375e",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "pin-off",
+        "upstream": "pin-off",
+        "upstream_svg_sha256": "f0c5e8ec829ca25a5ca916f7e6a211765562fa941cda3a3de532961c77c72a45",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "memory-stick",
+        "upstream": "memory-stick",
+        "upstream_svg_sha256": "0b53226a8b102c756608a072f3c4c64a8949f7d546c7bcf705e483f459624b72",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "sun",
+        "upstream": "sun",
+        "upstream_svg_sha256": "8f83c5e2e767337b31345c031466580e6d6100a70216538b18cf3d23696d9e16",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "pause",
+        "upstream": "pause",
+        "upstream_svg_sha256": "7babb01e85dae42b66c9b1e399cd1c50380d3d9a586ff025685bcc45e726fea9",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "play",
+        "upstream": "play",
+        "upstream_svg_sha256": "f0cab5b458fdf5e5d5d1a8aeb3d368ccab337cc578b1f8081807b8e39f68f1a1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "image",
+        "upstream": "image",
+        "upstream_svg_sha256": "618200ed93587d0e02f6d686da54be18233821c1d7dba814b68cccc755fc37a6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "volume-2",
+        "upstream": "volume-2",
+        "upstream_svg_sha256": "3bdfd1de1af937b1e6eeb617f09bdf62d12c116867a7383f98769216fe4fc663",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "bot",
+        "upstream": "bot",
+        "upstream_svg_sha256": "4a4d80caad3ca66f3e91453960b9bf38277e94d2c26b7e888f9b7cb4edec7eaa",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "activity",
+        "upstream": "activity",
+        "upstream_svg_sha256": "75a9dc2975a81f0f8d5c44f575e20f89b48eaff3fc38900c91b40a7e83e8f90d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "bell-off",
+        "upstream": "bell-off",
+        "upstream_svg_sha256": "61d9c9abf26781bc33cfdc55636fb447614f7be7ca31e25aacdb968cc906c389",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "user-x",
+        "upstream": "user-x",
+        "upstream_svg_sha256": "85498cbd94c98c46d60c88de49b38062c70a4d8576c89fc0a30b632dce5fcc56",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "monitor",
+        "upstream": "monitor",
+        "upstream_svg_sha256": "b50c6102aae590c17d51413a51e25f14f2ca5096d64d1ed879f4c02f73bd9cd4",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "star",
+        "upstream": "star",
+        "upstream_svg_sha256": "8169933b68b55d52313fd768386a435038f77dcc49acd198fb5afa965b26ce8b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "shield-check",
+        "upstream": "shield-check",
+        "upstream_svg_sha256": "84110fa25fc06f498e06204c54cdb7bbcfde34b487389637ff97a72901d95e1c",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "heart-pulse",
+        "upstream": "heart-pulse",
+        "upstream_svg_sha256": "0c868fd631022ca8e0a802cdc75db2e0daca279b5a4a0d831d7a469b15b2cd94",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "bell",
+        "upstream": "bell",
+        "upstream_svg_sha256": "7f125ead895b49d143d997e48b653f87a14c9603f6798a2293d5f543d0c668ac",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "git-branch",
+        "upstream": "git-branch",
+        "upstream_svg_sha256": "b402ecca1468dec7c194074c724d32bd074701b7a434817bcb8de8aa67ff9c2e",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "list-todo",
+        "upstream": "list-todo",
+        "upstream_svg_sha256": "3e3b8251628709ed24eb5f3bad35f44a267ba43b97001d310580a6c64558032b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "volume-x",
+        "upstream": "volume-x",
+        "upstream_svg_sha256": "d7b89f29c19570bce3baaabdc2b117f83380354b4f7a26828cc805fecf59d846",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "settings-2",
+        "upstream": "settings-2",
+        "upstream_svg_sha256": "1ec1cc186ecdbd74e9b82033a08dbc9f2f0e406f4b6ac2f082ac5e52cfa0f411",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "message-square",
+        "upstream": "message-square",
+        "upstream_svg_sha256": "4b46fa3d5589555b51589af0f62b02366e5484efc1bcbef3bf359b518dcb46d7",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "circle-alert",
+        "upstream": "circle-alert",
+        "upstream_svg_sha256": "e54aa04f561d29fd439e998b330c79bb7df8f5a3c91336d31f53777a7cc14a2f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "folder-plus",
+        "upstream": "folder-plus",
+        "upstream_svg_sha256": "0d2b740f7a07732b909b784fd1a9663b0d2b7f825bff65650ccec834b28740ba",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "power",
+        "upstream": "power",
+        "upstream_svg_sha256": "1bc35480840fbf8c9b3a8903e027c4b9e55246e905cb3a896a74cc45d09c4f1a",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "user-minus",
+        "upstream": "user-minus",
+        "upstream_svg_sha256": "ae37bba5fc64487ec681985ab5f4808765a05c1df7fbb65b0089b319ce1eb675",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "moon",
+        "upstream": "moon",
+        "upstream_svg_sha256": "5e5c866dd82fbea5c03e00c778fa283c6efc8c37db3b7937824fe0b8ad5382f7",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "triangle-alert",
+        "upstream": "triangle-alert",
+        "upstream_svg_sha256": "3a92e3592f4a39448a4de8704faf4836f6eff8413ac398376fe6d6880c2c63fa",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "plug-zap",
+        "upstream": "plug-zap",
+        "upstream_svg_sha256": "19b5d01158e751c3583676ca8bc26c2d9d62d4a2898b3a0c3b9a7e1b8a39e76b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "git-pull-request",
+        "upstream": "git-pull-request",
+        "upstream_svg_sha256": "2d4f74f46a56d06a6ddbbf30d3209d56ff6779f86d06ad37c2186c15354c5572",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "eye",
+        "upstream": "eye",
+        "upstream_svg_sha256": "8f7418c3678d04b27a480cf50e1f5d07ca78cb8bdfc2e73c8f58bab02468d865",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "hard-drive",
+        "upstream": "hard-drive",
+        "upstream_svg_sha256": "7ae374a543a2a9be86b258c9204075d2741187971416daead4e09f8f5359447e",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "shield",
+        "upstream": "shield",
+        "upstream_svg_sha256": "4e76f63a56a533bc34e1fae56693663b62761cadda4a7ef3965a5437748275f5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "lock-open",
+        "upstream": "lock-open",
+        "upstream_svg_sha256": "4874b1ec10e67de59d888757f12fdacb885e487709fcb37e7b1b4f5c75387f80",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "shield-alert",
+        "upstream": "shield-alert",
+        "upstream_svg_sha256": "224b1b4b6e0251ee8d7b42f590b3782105a801940d0df9a4b7ecb39d51e66abe",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "cpu",
+        "upstream": "cpu",
+        "upstream_svg_sha256": "9f4120a36facdcf370466cc803bf3de01a6336f1bf16a854ff85ac83ebe7d27a",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "user-plus",
+        "upstream": "user-plus",
+        "upstream_svg_sha256": "654690b7d16653d585191136c56599aa51ec08087c94269aa17be4a84d1ff763",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "refresh-cw",
+        "upstream": "refresh-cw",
+        "upstream_svg_sha256": "0985f94eba2cfda5dc9eca3bb90563a55aa7bc22c79e0a65d69627a5eb955038",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "crown",
+        "upstream": "crown",
+        "upstream_svg_sha256": "bddb4ebf5c97e245fcbd27b05ac5eaab5ff210cb67e0f55e1aac17d7d6b10949",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "log-out",
+        "upstream": "log-out",
+        "upstream_svg_sha256": "3f28d1eedd9a71ec6933578fc1b7cd21c56618e8b9b8339e55bfc133b4eb6bee",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "download",
+        "upstream": "download",
+        "upstream_svg_sha256": "f68a21e11115edc0aef51ac6f8f4618e14d2b92055f1cb9f5d670efc696bea85",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "skull",
+        "upstream": "skull",
+        "upstream_svg_sha256": "ce469d2d9fe226e02a0871bd3c1204961af99ffa166d9b561c0b6b26b5a2c2c6",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-archive",
+        "upstream": "file-archive",
+        "upstream_svg_sha256": "409eb79dc2dde01369a0287bbf930417ffb584d01281d9325068098c17d6c90e",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "timer",
+        "upstream": "timer",
+        "upstream_svg_sha256": "a4e53142f100ecddeeee1207b27a350d06d9c32149d3b7729cc0cc1ac6d9f3f5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "hourglass",
+        "upstream": "hourglass",
+        "upstream_svg_sha256": "8a7162c9b85518f5ad744566524b74d532f2fec7ca8f0bf2bd00efa391b9a84d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "trophy",
+        "upstream": "trophy",
+        "upstream_svg_sha256": "d0f59aedc581b89f9d389b6b64d89be486d523c07c57134ea557f4da4e62e671",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "loader-circle",
+        "upstream": "loader-circle",
+        "upstream_svg_sha256": "1a6f3d2cd37b3b8065d38ae57cb1a06e4c54f9653db5753c719df8cf9f0d12b2",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "upload",
+        "upstream": "upload",
+        "upstream_svg_sha256": "ebdb92b0456cbae0a2897676607490897734deda0248aa3369d864e94ad28f28",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "circle-help",
+        "upstream": "circle-help",
+        "upstream_svg_sha256": "e2522d899494d7fbd9d1da86175ba3f17a1516a5e8a9aac90517f497884c8b29",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "at-sign",
+        "upstream": "at-sign",
+        "upstream_svg_sha256": "02782bb54b7e942fc4aaadba0fa2bde9c81125cf895477c5f0f30848c29874ca",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "clock",
+        "upstream": "clock",
+        "upstream_svg_sha256": "4bd6906a9b756dea41ff62ed88b594ce9a231c19f1a06522571457b6e4d774e6",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "inbox",
+        "upstream": "inbox",
+        "upstream_svg_sha256": "ff0f36d93e60684f3a1e6613180bf0a2b5523328ba6ab61066f8d4e6fe1849f3",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "hash",
+        "upstream": "hash",
+        "upstream_svg_sha256": "6804e9efbae1eb5a9bfdfcf6fb4c1a2c11a6f371d7355a91434c503e407f0f02",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "sliders-horizontal",
+        "upstream": "sliders-horizontal",
+        "upstream_svg_sha256": "995507595c7c24deffef382bacc452a24b40a2efc4aa54908563a0f09b6a75aa",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "filter",
+        "upstream": "filter",
+        "upstream_svg_sha256": "410d8d56318144ecfc1c842db0e768f9060cd866e7fa10619bba2ebb64684211",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-code",
+        "upstream": "file-code",
+        "upstream_svg_sha256": "6b47f9bf63b95fb0f05c4d6ec5322258ccd11fb50cbffc138e5ce9d916a812b1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "loader",
+        "upstream": "loader",
+        "upstream_svg_sha256": "3f943579be1d0678e15f179aab6774cbe978ac6f951106c553221d3424851a32",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "external-link",
+        "upstream": "external-link",
+        "upstream_svg_sha256": "403ccb6eab3443401d8472b6a3abddd67dc8bf230c1b1da9bc0d05530fbd8dbe",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "workflow",
+        "upstream": "workflow",
+        "upstream_svg_sha256": "8cb4fe40fa245e1d6b0a0cbbfd3d2f156c38270ef9d73e37bdc7f408c3de89a5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "folder-open",
+        "upstream": "folder-open",
+        "upstream_svg_sha256": "0e0a1d6738cc688a4e10b4854aa5db821474606c75d2c45aa6bf5e25105d5363",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "folder-closed",
+        "upstream": "folder-closed",
+        "upstream_svg_sha256": "bcf92ae7edef4e8a63e443aadb52fe22ceedf08170a5a29d22be68825db72a26",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "arrow-down",
+        "upstream": "arrow-down",
+        "upstream_svg_sha256": "d6661e17a819bbcf1d85502e6f10ff3005149e2cf52594c9e5478ad26ae91166",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "info",
+        "upstream": "info",
+        "upstream_svg_sha256": "e257a474319c8f318113308de6c1cbac5552b41e2e2b8ecc2323a718b674e71d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "network",
+        "upstream": "network",
+        "upstream_svg_sha256": "53053250ad13ddc7be23fd358ac77f4859e03713949b0e2ea304f3dc9551cfd6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "arrow-left",
+        "upstream": "arrow-left",
+        "upstream_svg_sha256": "3f3d44912201fb2a0eb61f54176c04b60150fcc7b17aced589b2504fb370d9f7",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "circle-check",
+        "upstream": "circle-check",
+        "upstream_svg_sha256": "d48c0901de2262e9f7c0566b5ad3893eafeab509715be6ac4e3b449f15d9260b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "kanban",
+        "upstream": "kanban",
+        "upstream_svg_sha256": "fd0140f1d128dd4a917471d01e2442e1abe359354de2b00b20253066a3de1819",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "arrow-right",
+        "upstream": "arrow-right",
+        "upstream_svg_sha256": "6869c1f6b56b7954a97c6349c4ab96b6d9508f7c24d920f9ce8f8f77bd1bb41f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file-video",
+        "upstream": "file-video",
+        "upstream_svg_sha256": "59ab8e1950f142d683bdd05be96ac92193d12a326c80c483b06e16e099ffb8af",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "cloud-upload",
+        "upstream": "cloud-upload",
+        "upstream_svg_sha256": "0067de8472f3c69e145ab94cde467b576195fa59177c6c26733fade951cb5398",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "list",
+        "upstream": "list",
+        "upstream_svg_sha256": "490d9d70cad07afaf4af2aad4be9fd34898e91c2ed296e05fd35c07977839963",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "circle-x",
+        "upstream": "circle-x",
+        "upstream_svg_sha256": "123dbe3f3381f4d785445eac1af505c3a620932d017af9a6a4dcd8355d3d3217",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "arrow-up",
+        "upstream": "arrow-up",
+        "upstream_svg_sha256": "126c8439b8bdeb0ebfbf9cb22130476d4729d70937d1064fe11f80799d62f077",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "message-circle-question",
+        "upstream": "message-circle-question",
+        "upstream_svg_sha256": "358e22ad3196efcc971f7e13066c9ee61ad47ec1d7bcd432f127f8763f3b1a9d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "radio",
+        "upstream": "radio",
+        "upstream_svg_sha256": "29c6bee56a2c4e7d52b485385a175647ad4ab67689da495c01858f05e03d2d35",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "gauge",
+        "upstream": "gauge",
+        "upstream_svg_sha256": "acc42f543dd7ff3b43d5e7d45b021e3ceb4848e18e358ac4a4d6127d906ac8bf",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "circle-dot",
+        "upstream": "circle-dot",
+        "upstream_svg_sha256": "ac31cd2d67bd10c9c43cfd345745fc62136d1c8185a1a9c18c99476557850b02",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "maximize-2",
+        "upstream": "maximize-2",
+        "upstream_svg_sha256": "60c069013b7b35117b2e8a5c93b0781ec0b762c2f01b269942604bdd8dbf6b8d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "history",
+        "upstream": "history",
+        "upstream_svg_sha256": "9700f7fe80d038812b2ad459bfbb0fdae0469282be8c99bcccf98628f0bdb781",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "smile",
+        "upstream": "smile",
+        "upstream_svg_sha256": "3ea206130acd9f2b442edb9cb9c987d684a0b3b146d62619e72eb842f29389e3",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "wrench",
+        "upstream": "wrench",
+        "upstream_svg_sha256": "995fe76da78e8bbdb5c326a76295e4140dc2857767118525ce42f3654f05cd0f",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "code-xml",
+        "upstream": "code-xml",
+        "upstream_svg_sha256": "b03c9ff92759bbf486e8b754878700d23497547f991dd8a1d3f045936d0610a5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "quote",
+        "upstream": "quote",
+        "upstream_svg_sha256": "4a8eecaf23b6ede5b221fdf53b6426484c767a997ffb458584fe03f92231135b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "braces",
+        "upstream": "braces",
+        "upstream_svg_sha256": "5522e00a7c6d377e08cc5c88827817e0fbe32c23b837137d7a041d0207f43175",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "bug",
+        "upstream": "bug",
+        "upstream_svg_sha256": "91d91305401565ab1c4fffbc8d436c6e792f1da1ca057d7e39cb2b0e173e4ded",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "hammer",
+        "upstream": "hammer",
+        "upstream_svg_sha256": "38c25b6e79c56c75f1b0c60217345757afcc3b1460ad5f9ab26d38628fa86acd",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "ghost",
+        "upstream": "ghost",
+        "upstream_svg_sha256": "e1ba6641da7ba485b4ca98d4ffc98f3114cb3dbe59b75d1736a9f354d46d37f7",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "gavel",
+        "upstream": "gavel",
+        "upstream_svg_sha256": "aa4af89c1bee1f3a13dbe1624b55823af2e72b9500d7c699d82d7400375e4157",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "thumbs-down",
+        "upstream": "thumbs-down",
+        "upstream_svg_sha256": "70b27b5fa0fbbeec3cef01b091c10aed31357e52389edc1dc85d8cbda6a7813f",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "thumbs-up",
+        "upstream": "thumbs-up",
+        "upstream_svg_sha256": "a2c9e01971cc5b95de81c5899d4fb0c5a98922806a422c9344e0ae2738002d7c",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "clipboard-check",
+        "upstream": "clipboard-check",
+        "upstream_svg_sha256": "f2d2cb739eeba4db407c30f5bb59ddf7a25836eabebf3f73b850f6a5e1a562c5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "tag",
+        "upstream": "tag",
+        "upstream_svg_sha256": "a22baa762b43d9356129152880010e3341ad76651e46bd938ff2faf142a0e028",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file-check",
+        "upstream": "file-check",
+        "upstream_svg_sha256": "309c44e7fc557faf80f9d7041b1351ddae41756a67b2527f81b4e3213f4389a3",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "bookmark",
+        "upstream": "bookmark",
+        "upstream_svg_sha256": "241aeb7d7e27ff9bd3ffca766820c9c080418d62b0bfb0e56458ed3ec48316c4",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "calendar",
+        "upstream": "calendar",
+        "upstream_svg_sha256": "2e2a7df92c2cca71dd6de34bb3f7187e276e8e8e003abe2e80b2ffd13347af60",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "keyboard",
+        "upstream": "keyboard",
+        "upstream_svg_sha256": "d709e598acebcccbd50e06122e882e8418011feb167580f86324a31bd5fc5e1d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "panel-left",
+        "upstream": "panel-left",
+        "upstream_svg_sha256": "d0f3e6734ba29c43db097ab6d419ba2a5b1af1522e482652a3ea3fef55658e47",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "award",
+        "upstream": "award",
+        "upstream_svg_sha256": "19b98d71827b2d06e8cacccb15d30ffa619ca956459737196bbe56c5d14c4885",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "megaphone",
+        "upstream": "megaphone",
+        "upstream_svg_sha256": "ebdb880d7460c4eb4f590faca7933b1560a4abbc2edbf7cd8ffb602cc7b15340",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "scan-eye",
+        "upstream": "scan-eye",
+        "upstream_svg_sha256": "4c5da62e8c3b9d1c97abbd8c4db4e77e70d519cd34792af71d8a12e60b60a433",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "laptop",
+        "upstream": "laptop",
+        "upstream_svg_sha256": "76082a476fdd7c6762dc750d75c51c15952e08bb4bad75bebce87403bfea9e77",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "bot-message-square",
+        "upstream": "bot-message-square",
+        "upstream_svg_sha256": "4d87891e363f14619426e37ef6d97a1788165a5445dd72bed958145c4f70e7f8",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "repeat",
+        "upstream": "repeat",
+        "upstream_svg_sha256": "65584bd3592c7a836f693d2c204d6f77282bd1570ef42028bc7d155468598ed9",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "list-checks",
+        "upstream": "list-checks",
+        "upstream_svg_sha256": "32366985f590f2562bded81d3e726c7d531e6bdfbaa8fa448eb2f88fb7729b0a",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "scale",
+        "upstream": "scale",
+        "upstream_svg_sha256": "de11a19242bebaf776e6263cd48a93d16972da556dc0d21754b08caaef744a78",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "mouse-pointer-click",
+        "upstream": "mouse-pointer-click",
+        "upstream_svg_sha256": "07f156091a57c60a6c94e01d5cecadc980c0e77c4c5f618442b1e8fd43b68f4b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "split",
+        "upstream": "split",
+        "upstream_svg_sha256": "b57f174048bc427e59804b950ed59e94e983093aee8b9efd57c87d6965366846",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chart-bar",
+        "upstream": "chart-bar",
+        "upstream_svg_sha256": "0a896f57f17fe779cdde293a7fc64caa74fc40d69da8e14ad834a0a70edc8cba",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file-audio",
+        "upstream": "file-audio",
+        "upstream_svg_sha256": "8e2716c12206360512ac959518f3ed4b4a4ea65187063c0c1cda7cd739256ca6",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "arrow-up-right",
+        "upstream": "arrow-up-right",
+        "upstream_svg_sha256": "e8a25cf0bb18ec88b751a395f52d6a86d75b7222dc2080e6f2bcb18daf42e7a0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "cable",
+        "upstream": "cable",
+        "upstream_svg_sha256": "a380f341b7560d14da0814b4c981ffc4e2b5903a397ebeade8418e477edf1f4f",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "users-round",
+        "upstream": "users-round",
+        "upstream_svg_sha256": "e3f8c2ca78fb43648e5f384e20341ba71a60e4d4f82118c879ac66ca8e3dd0a9",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "flag",
+        "upstream": "flag",
+        "upstream_svg_sha256": "6375a99e38ebdf6acbf91652626d080e457de0888a414ef9bab91abf6cc3e449",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "rocket",
+        "upstream": "rocket",
+        "upstream_svg_sha256": "e1348d9add5b6ef79b970384208c8f8bedee66c400c5bad8176edf4e05316c6b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "octagon-x",
+        "upstream": "octagon-x",
+        "upstream_svg_sha256": "6dbe16cd5a9c4414ed62d47c01bff6dd668cefdd7d4d313ca343cadd4aba9371",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "circle-play",
+        "upstream": "circle-play",
+        "upstream_svg_sha256": "132c3eba84be6d2e82a8165d643e78d9f2e30a2124070e20adb5679855dee63d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "box",
+        "upstream": "box",
+        "upstream_svg_sha256": "004bc12137b2124075fbad574618f92d312b398dec84b73d4bf497a7cec74656",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "code",
+        "upstream": "code",
+        "upstream_svg_sha256": "17b813d1875654ab07fe637519ea11efd45f28f9ef39444545fd0e1f93fef5d1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "message-square-plus",
+        "upstream": "message-square-plus",
+        "upstream_svg_sha256": "da0c0c633ce2409422b797a400f32fdd2ee9fffff5b82fb7c73722e8a0fdb78d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "target",
+        "upstream": "target",
+        "upstream_svg_sha256": "81d6d0beb43a2864c902c7911ea3780696063ed224ee6156b1ecec53d9ef9b81",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "grip-vertical",
+        "upstream": "grip-vertical",
+        "upstream_svg_sha256": "60e6c95833cda908126be8f1f47b06a2f4a0b41a0fe24d3313fc62b0ef0305b8",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "user",
+        "upstream": "user",
+        "upstream_svg_sha256": "3264e11b2301df44e9fe9b6fc9b30a005f3a93b29e6e4c6048a838320fd2e30e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "unplug",
+        "upstream": "unplug",
+        "upstream_svg_sha256": "ae2a5bb11b6f586fee3322b848b1b4cd0420fd7a3a5717e4079fbdc9313efe6b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "clipboard-list",
+        "upstream": "clipboard-list",
+        "upstream_svg_sha256": "e3f256cc8645d114424893c3f5e20fc0fc1581986d74f2a6d10c4844775c7be1",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "minimize-2",
+        "upstream": "minimize-2",
+        "upstream_svg_sha256": "504a03f895d1242c59b1855d8a8b004a1703a460087228d94389a96a3708c8d6",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "flask-conical",
+        "upstream": "flask-conical",
+        "upstream_svg_sha256": "271b64edaf2656f65110083f131be074f7846fa0f2b515120b3792f2846320f4",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square-pen",
+        "upstream": "square-pen",
+        "upstream_svg_sha256": "0f899e944c670573355532038877c5c9b54644ea209d611253c8e6c40399ad80",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "mail",
+        "upstream": "mail",
+        "upstream_svg_sha256": "8a4e4461fb1db38072eb90fa532c6b17bcd4d774951f65b6fc02c63aab547dee",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "circle-pause",
+        "upstream": "circle-pause",
+        "upstream_svg_sha256": "aa4b25cd614befa008d2da508eed298f84e5ca2e3f38195b25e9c723d0a23cd6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "ban",
+        "upstream": "ban",
+        "upstream_svg_sha256": "dd7561a1d6b3f4ab1e01e0697fa7067a6053fa6a09d04f76199085ecacc96786",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "layers",
+        "upstream": "layers",
+        "upstream_svg_sha256": "f4de479ba43cecb6b0eb25a52371a97f1d6093cbe643b9ae8cb4768d5c63a0fa",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "move-vertical",
+        "upstream": "move-vertical",
+        "upstream_svg_sha256": "e7b6407666333272dfa3f725ce3c6df6a324604392be84a73e6c8330fbd43067",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "package",
+        "upstream": "package",
+        "upstream_svg_sha256": "d2bb2edb3e9acc1d00535af3596837558b761b24d8933070d5565b71eeaac74f",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "panel-left-close",
+        "upstream": "panel-left-close",
+        "upstream_svg_sha256": "09bf211e8ebec643e36411fb8e4a96280a410086d9c179ffcacfc843f3080bc0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "server",
+        "upstream": "server",
+        "upstream_svg_sha256": "8dde43d192d2382aa5fee268e1fcfc9e11a38a26fcbb6b4cb8dd7695e0225235",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "circle-stop",
+        "upstream": "circle-stop",
+        "upstream_svg_sha256": "84c21127510f1fe701ccb5bfd524ab924de87836171948735b68e08a648b198b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "medal",
+        "upstream": "medal",
+        "upstream_svg_sha256": "bdf6bb4a2b2ddbaa20450190ad52449931e617d6a31e607856b6c17b714094de",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "git-merge",
+        "upstream": "git-merge",
+        "upstream_svg_sha256": "f1b2e0a7452616cb46196f646800d06328b40243291a8cb58ee1ac4c029aa3ff",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "signal",
+        "upstream": "signal",
+        "upstream_svg_sha256": "019d505f92d1f0c3cfe68ab46c26df5d2ab2ac9079c9c7ecd6e486053bf8b0c0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "alarm-clock",
+        "upstream": "alarm-clock",
+        "upstream_svg_sha256": "8556d1000fa0011b232e7e86c418cfdf2dd38996bc0a78a5b3e8dce0bdaacb3c",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "panel-left-open",
+        "upstream": "panel-left-open",
+        "upstream_svg_sha256": "f16335db303feaf69ffc1bcafe3500fbaa1b480235f827639fbb844389a60f87",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "panel-right",
+        "upstream": "panel-right",
+        "upstream_svg_sha256": "badf8fa20e68686511f3c24db31b5aada0376662fa4b5d8980a4862f606c43a2",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "radar",
+        "upstream": "radar",
+        "upstream_svg_sha256": "2b502208132aa5c14c57d776301dc2f5efd0ba27577aa2c81d18377e84b1d873",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "folder-input",
+        "upstream": "folder-input",
+        "upstream_svg_sha256": "57e80422180e888f92491259f4fa23d4a4845fce310b07b9a17350bdba797a7d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "folder-kanban",
+        "upstream": "folder-kanban",
+        "upstream_svg_sha256": "8fbbcf7122aa09a039cb768e9190a5b8b91c81e3b4417976541de03843c70c3d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "command",
+        "upstream": "command",
+        "upstream_svg_sha256": "f91671c8a342b00e2e0b99dfb478b91498717cda513f77fa4c16c4e873515511",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "message-square-dashed",
+        "upstream": "message-square-dashed",
+        "upstream_svg_sha256": "021e13bce679004a9d2b945a3a8a4b894eeb60d05d897d9782b4f37f30d57fff",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "bolt",
+        "upstream": "bolt",
+        "upstream_svg_sha256": "fcda90eaa8d69d7336c122b2dabe3b0769c184f973b484a60b38455064b72166",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "swords",
+        "upstream": "swords",
+        "upstream_svg_sha256": "01bb3ef40a3fea25e3d40b8c5cccc0df753663b97290f6da2a12d9cfb0b1bdca",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "fish",
+        "upstream": "fish",
+        "upstream_svg_sha256": "9e597178975979f56e1e09ff8823639e9bf24f2eec1f804693b7c265a28932cf",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "palette",
+        "upstream": "palette",
+        "upstream_svg_sha256": "db6a56c59499adbab0b06a00a1cd413fa2f093ea05f389c3c97c128e94bc7b9d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "brain",
+        "upstream": "brain",
+        "upstream_svg_sha256": "299790eb472c91f3a2438a3b14a5c11932468c4fec039e41c878b0398c22f24b",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file-pen",
+        "upstream": "file-pen",
+        "upstream_svg_sha256": "57889b71ecdaf6d273954511dbab38d5bcab471e7240905421558b123dfc54c9",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "panel-right-open",
+        "upstream": "panel-right-open",
+        "upstream_svg_sha256": "1d379ad46046e66bc9e1f66bc212e7265b30a17f3f52190046572f97a1e04897",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "panel-right-close",
+        "upstream": "panel-right-close",
+        "upstream_svg_sha256": "0f38fa5c9916fbbe8637f193ddee2bdcad43ee98875b0a8b806827962fead806",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chevrons-up-down",
+        "upstream": "chevrons-up-down",
+        "upstream_svg_sha256": "a9088a0982481ba24fbe9e48c6e395e33be6d512244e266030362386811f3837",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "house",
+        "upstream": "house",
+        "upstream_svg_sha256": "2c13f570d9b9727c9b6c23400c95acfa9737e91884ed926332edb18fd47a2a76",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-diff",
+        "upstream": "file-diff",
+        "upstream_svg_sha256": "16d34b8580a81899d02cff6d01fe3936f322e0677603c0742de20d8986dcdfa5",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-plus",
+        "upstream": "file-plus",
+        "upstream_svg_sha256": "939dbe65d2491dac15c46dde159b629a41045df5d1ed344d7dd4a89d418f5999",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-minus",
+        "upstream": "file-minus",
+        "upstream_svg_sha256": "1d66596d06996e967e0a7eac732c806bfb531442aac55adcf5e8dba14af86795",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "file-x",
+        "upstream": "file-x",
+        "upstream_svg_sha256": "e5d7a5fe9c3a1db5fd5961de3c354cb1bbdb31ef387c2948ccf03f82823370e8",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "video",
+        "upstream": "video",
+        "upstream_svg_sha256": "8f8a898efd5204f00825218be0e13a500da6d6a42b593da90c25756f3f8dcc95",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "film",
+        "upstream": "film",
+        "upstream_svg_sha256": "22366af4a5bd57d7052b18ad7dfd3c259f6ff910064aabfa3e7b5e2ba0ac5a66",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "images",
+        "upstream": "images",
+        "upstream_svg_sha256": "227ecd32c946cc2266a0b5a401b2fba56cb8a92a8119a560c541a2e0f78ebb78",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "columns-2",
+        "upstream": "columns-2",
+        "upstream_svg_sha256": "48a1272d638d064dacdf2872169ded806bb5ebd2fbbce5db7ca1184d6c2e53c6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "wand-sparkles",
+        "upstream": "wand-sparkles",
+        "upstream_svg_sha256": "894a8cb35a5b9fd352b66a1a2198e4a045261a57f6978cd2c628403eb1f6a35a",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "timer-reset",
+        "upstream": "timer-reset",
+        "upstream_svg_sha256": "914c8d3a57ad3a5386744efc34b681f931abcad23534f95279041a8387d4c01e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "alarm-clock-plus",
+        "upstream": "alarm-clock-plus",
+        "upstream_svg_sha256": "2ddad2209893253fec31de699173e59120ff43c04c887af2ae23a9ee2913973b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "sparkle",
+        "upstream": "sparkle",
+        "upstream_svg_sha256": "a246ab8289e9b182c78f9af8e1a72f8ca3f56b52ebaa0335359868a1cfc3929d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "circle-plus",
+        "upstream": "circle-plus",
+        "upstream_svg_sha256": "39f7560874b7d36c95806a379f5d3b70c8e98990adde7dbd512bb3df264064cd",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "vote",
+        "upstream": "vote",
+        "upstream_svg_sha256": "a8d8948ff8b4ac71f4e682da43e9a3780d00408c4014dcac1b6e602a45d26885",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "shuffle",
+        "upstream": "shuffle",
+        "upstream_svg_sha256": "a0ea680da749b21d158da5b209e53e4c21dee56812260246a399f4e8def2a0c3",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "dices",
+        "upstream": "dices",
+        "upstream_svg_sha256": "df3d9d2abdac8622436a501064ade237d1cde61c9016852719f7a5fd1ea10ae5",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "layout-grid",
+        "upstream": "layout-grid",
+        "upstream_svg_sha256": "b814ecb6079eed745e83c8f600f5d90a791b2100b55303e40703ee03eb9030e4",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "layout-list",
+        "upstream": "layout-list",
+        "upstream_svg_sha256": "bd556288d3555c451e31578f5fd30d76b24e77c7ed2a945e05ce67f14329d99f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "app-window",
+        "upstream": "app-window",
+        "upstream_svg_sha256": "d3691437c1d0edf3d3a30a49a3a80987201491914b169afb20c64e34db05d5c6",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "message-circle",
+        "upstream": "message-circle",
+        "upstream_svg_sha256": "f62830d9fbbbf697e53555398d31a342ddec8dd008d707f21cd90bb19befcc87",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "type",
+        "upstream": "type",
+        "upstream_svg_sha256": "b6a3e7741be184e36b6a7eebe59c1960b3fea6b298dcdf35ce7f82d6b93e9686",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "list-tree",
+        "upstream": "list-tree",
+        "upstream_svg_sha256": "b45d73e4e72a8b6c79d21580247ab3506e8c10a43ef5bcccb0386279c0f45748",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "git-compare",
+        "upstream": "git-compare",
+        "upstream_svg_sha256": "f18c14ca7d50209c6eba873c655a739595445f54704160c48bebdc4ef0c502e6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file-search",
+        "upstream": "file-search",
+        "upstream_svg_sha256": "2316febf25548de670d7eae30dffdb017f612be0a3c48df39d7ce2e9c60a6f8c",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "arrow-down-to-line",
+        "upstream": "arrow-down-to-line",
+        "upstream_svg_sha256": "f989b6c2b25583b29c386a69aae95b3938dc4ed71a9643760ee5e2427439a41f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "copy-check",
+        "upstream": "copy-check",
+        "upstream_svg_sha256": "7a0ea0f475a6b412d2f300ece9b8f8775b3911b78096b49540304ece4dc9f9f3",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "rotate-cw",
+        "upstream": "rotate-cw",
+        "upstream_svg_sha256": "7a705f7f0a5172e7cd2ce89325adcdd0f64db6e47f85a346d26e7c499a178b4e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "maximize",
+        "upstream": "maximize",
+        "upstream_svg_sha256": "16b884443a45956e53bd891e261acb20656a938b54842e751a1c10176c3e093a",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "minimize",
+        "upstream": "minimize",
+        "upstream_svg_sha256": "000b20a20ab6e6d01e828db0c367a970050fd1e521034fed0712d953d5fc548b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "panel-bottom",
+        "upstream": "panel-bottom",
+        "upstream_svg_sha256": "78b255371a158533558d870694ed0d781d99b3279d14297b494001a4acb67d54",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "brush",
+        "upstream": "brush",
+        "upstream_svg_sha256": "e71265002a68a36f91ccc076536e0bfc02dcc69a7be40a67681435748482c90a",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "key-round",
+        "upstream": "key-round",
+        "upstream_svg_sha256": "547abc53079ed0d68dc51debc99c29a833a06db49a21b4fe15402f98a96d14cc",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "shield-off",
+        "upstream": "shield-off",
+        "upstream_svg_sha256": "063281ee34e374840c5bb8d8e5b95a80d00e373a40fc7793a6c9302ebf20690b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "shield-question",
+        "upstream": "shield-question",
+        "upstream_svg_sha256": "ba92c44b1826c95e7469c9536460e81c1e0d309a182121e4f498eacb01be5b73",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "shield-ellipsis",
+        "upstream": "shield-ellipsis",
+        "upstream_svg_sha256": "7e5e4d1d8d86a872bf191b0f889bafad5347fa904aa8c05b0a36ec9d8dcce93c",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "hand",
+        "upstream": "hand",
+        "upstream_svg_sha256": "102f6c2107e43ef50ee65910858f2a0e7bf01f5151d2c0f103c16c6271400271",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "text",
+        "upstream": "text",
+        "upstream_svg_sha256": "1673572b4f95c28408d47be55cafd98710b409883d38ca1277e4a91cfa197ec1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "globe-lock",
+        "upstream": "globe-lock",
+        "upstream_svg_sha256": "35b87fc7606fa2e85071c0478be862418e7462f4be86cfb621dc97cdd1c997cb",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "scan-search",
+        "upstream": "scan-search",
+        "upstream_svg_sha256": "f2a3056d59c1eb9c0f871a91530555d32b9b4ce244f39849636981ea9c3e1364",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square-arrow-out-up-right",
+        "upstream": "square-arrow-out-up-right",
+        "upstream_svg_sha256": "33019f8752c73191e2ec0f94d5e28403a5fa794bfbb5ac373c0f970c540d6027",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "computer",
+        "upstream": "computer",
+        "upstream_svg_sha256": "fefc965369997375bbadbf0418520ee3e7c1d8f5590692b3217993debb9d794d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "audio-lines",
+        "upstream": "audio-lines",
+        "upstream_svg_sha256": "442dd643c0a4cf5e56692fd21c7992249fdbfd6c04d03401abee34e80e31b274",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "mic",
+        "upstream": "mic",
+        "upstream_svg_sha256": "6b7893c14bc1d1a9f839571ee2119dd8c5b96d7301c87cb6735e43278788f934",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "coffee",
+        "upstream": "coffee",
+        "upstream_svg_sha256": "fdb67e543f719822c726fbb54c96943f55ff3b3e866e7f048c42b2782285db10",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chevrons-down",
+        "upstream": "chevrons-down",
+        "upstream_svg_sha256": "cfff517ed4242a77d197f38ad893c36bc40ed3689e096f2d315c7b79884e8829",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "chevrons-up",
+        "upstream": "chevrons-up",
+        "upstream_svg_sha256": "dc5f12eaad43c9000e41de20119160a01ca6793b3bfef7cab16c6e90295007c0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "message-square-text",
+        "upstream": "message-square-text",
+        "upstream_svg_sha256": "ad8b5936171eecf2d50a602ae1ca3a4610819c50f30b468e92011246aca8210a",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "eye-closed",
+        "upstream": "eye-closed",
+        "upstream_svg_sha256": "7aef55bfbe37f979a72d7ddf7207804dcb0985e5544febfc9d5154d8b466a1a6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "folder-tree",
+        "upstream": "folder-tree",
+        "upstream_svg_sha256": "05fe18cf1d28fc1e1d0386bb9399a574f39b2dea3f2920dc57a9c19bdd74627a",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "folder-search",
+        "upstream": "folder-search",
+        "upstream_svg_sha256": "bf382dd03cb520ca98bcf25d971c4e810821b14843acae23a15a3cc7fd2d7b76",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "arrow-left-right",
+        "upstream": "arrow-left-right",
+        "upstream_svg_sha256": "00eb470aa5a9f5489ccf997f1fa7e099de675c99d90f43cc21ce6e7a7848b5f8",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "blocks",
+        "upstream": "blocks",
+        "upstream_svg_sha256": "fed069f4db91d5e563a92b54054c6cc9f3cb4580e3ea2c6d788f9fe8f6cd2cdf",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "eraser",
+        "upstream": "eraser",
+        "upstream_svg_sha256": "fa886355be71abc98e45d233aa130a2b9873a7a72214d48a06840cb9503d26cd",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "lightbulb",
+        "upstream": "lightbulb",
+        "upstream_svg_sha256": "3f2f215d51b17bdec3404af9afac5e936ad969f6d730b2f982f5e94288428e01",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "telescope",
+        "upstream": "telescope",
+        "upstream_svg_sha256": "0553390a7c8315075f0897cca16a7fba505fe4dd0e7bb6231762f4b868d4f1ef",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "image-plus",
+        "upstream": "image-plus",
+        "upstream_svg_sha256": "c220f76df2288ce3b061f12e43d14fbbeba5e1bb13001fbadd9d7933e6b33f4f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "clapperboard",
+        "upstream": "clapperboard",
+        "upstream_svg_sha256": "224cb71ed1af4457af00ecb3d4a6279d52c774275428f8f976f92e140239cd02",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "atom",
+        "upstream": "atom",
+        "upstream_svg_sha256": "09247104ba64ab9617fb113c6e3591328f9c544bd0ddaaa7e625f6e032ba35a1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "brain-circuit",
+        "upstream": "brain-circuit",
+        "upstream_svg_sha256": "5c275e9427615dfb6fd8a3d975e5e7badace221e63adfacfb47a7b2dc3dbb289",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "infinity",
+        "upstream": "infinity",
+        "upstream_svg_sha256": "d752b89a46ee4865172df090d4983b6f2e511b78f1cc06908bcef84ade838dfa",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "earth",
+        "upstream": "earth",
+        "upstream_svg_sha256": "b6c75b9a62278f5c33fa8630a80c657926f041cf1f142931811b21e0f066b2e1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "mouse-pointer-2",
+        "upstream": "mouse-pointer-2",
+        "upstream_svg_sha256": "e683912be42173892c4d55daf1eebff781d8c36a85f376bcf8722bdf37f2e27b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "user-round",
+        "upstream": "user-round",
+        "upstream_svg_sha256": "54bfcb9cfe011c69621f2d35ac6dcf81db78eb97ee11be5660beaeedf521f00e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square-code",
+        "upstream": "square-code",
+        "upstream_svg_sha256": "eb466d521518a828d67273f7daaa4a580359eebc6e102c8787bea545f1e4c36e",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "app-window-mac",
+        "upstream": "app-window-mac",
+        "upstream_svg_sha256": "d5bbe669e81c7b3b1aaa3ed53b2da84bb3b84261673079b7457cdf3fe1c35231",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "rabbit",
+        "upstream": "rabbit",
+        "upstream_svg_sha256": "fdfad60a52ce07f84606121197744705dd110b43445d1018690928ba89a33f1f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "snail",
+        "upstream": "snail",
+        "upstream_svg_sha256": "2f9259a45e64e6e3a0833e12fa54907b9f49e02a9e480e7692a73859ceafed38",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "message-circle-more",
+        "upstream": "message-circle-more",
+        "upstream_svg_sha256": "7768992d762e4117577484c1b883ab9c1776367f059a8777b024d64ff66702ec",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "circle-user-round",
+        "upstream": "circle-user-round",
+        "upstream_svg_sha256": "f1b9b227043b29d77d26742b0fabc8017c0a6875b236f12bcf46aca085872a78",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "image-up",
+        "upstream": "image-up",
+        "upstream_svg_sha256": "66f3e561f19f76d8570faf752175032e6c0edc26a9751e977795cb705b024b0b",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "refresh-ccw",
+        "upstream": "refresh-ccw",
+        "upstream_svg_sha256": "63d4a667527ddaf601531851e538e74f5a2ce1938b0ac635cab4989c573c0f62",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square-dashed",
+        "upstream": "square-dashed",
+        "upstream_svg_sha256": "69c67b71288f94b2ee83877396a253e2e4863707d1d327293e337bfa3fb0b9eb",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "sticker",
+        "upstream": "sticker",
+        "upstream_svg_sha256": "ddfb0b2fb71876c6165d95179d84367344ad580b1e1f3512ac43bebf1146b6f8",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "pen-line",
+        "upstream": "pen-line",
+        "upstream_svg_sha256": "24e262a3b2a44addee8ab1ea6cf754bdd4f2c29ee2168861ad8ece024bc2f497",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "undo-2",
+        "upstream": "undo-2",
+        "upstream_svg_sha256": "7b95f2a9511dfb90ec0a024823efb9c2d359320fea14c3783de4db527fec88c1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "folder-dot",
+        "upstream": "folder-dot",
+        "upstream_svg_sha256": "1dff5f25e5e6e26e34f6f4b0813d1cfa5bdf350f61e3faac1445668a21ce7daa",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "asterisk",
+        "upstream": "asterisk",
+        "upstream_svg_sha256": "06ab51640eaedee87722a81b9500698f7823adeb0e4e843172d4ef012d10a795",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "droplet",
+        "upstream": "droplet",
+        "upstream_svg_sha256": "7afc772f788680739e7e26a0924fabebc5fa316dc090f6eeaedba5d748159e8d",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "corner-down-right",
+        "upstream": "corner-down-right",
+        "upstream_svg_sha256": "b71834f6a98a2c2642c81e1a1d61960036c8402da921f28511539eb10ab95dd1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "sun-moon",
+        "upstream": "sun-moon",
+        "upstream_svg_sha256": "dc60dad4bee802e0ac3ddaac3b2baffde0579a55c837f8b39a080eda9f831646",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "link-2",
+        "upstream": "link-2",
+        "upstream_svg_sha256": "2856d6baed8888de74e199b7352d55a22df2b4c11e1eb74c48ffdec848321488",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "book-open",
+        "upstream": "book-open",
+        "upstream_svg_sha256": "510affae1044e8637c7a85972bd192df3c762f69a38c8c7dd2097387d7fe91d2",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "qr-code",
+        "upstream": "qr-code",
+        "upstream_svg_sha256": "f03db75fac4bef36f6a357654bbf897522fa357d09b288ddebe93eefd9e11ec6",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "wand",
+        "upstream": "wand",
+        "upstream_svg_sha256": "a39fa33ee85100f45777eea930a4bdfc8de22e60f73fe90128272a5b7d016a3d",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "radio-tower",
+        "upstream": "radio-tower",
+        "upstream_svg_sha256": "96b6f85006dfa60866bd19a592b71eab32fc8833ab3c744c179a54ca787a0eb0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "presentation",
+        "upstream": "presentation",
+        "upstream_svg_sha256": "a72d5ae96c9048efd774d0036d3c9a33fa448646d5a767b026e048d17168c7fb",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "sheet",
+        "upstream": "sheet",
+        "upstream_svg_sha256": "fa9b0d0e9856869e0ac77ecb78008e51d9a9b7f0e3152a570af6dc7b0b399e73",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "gamepad-2",
+        "upstream": "gamepad-2",
+        "upstream_svg_sha256": "995fa09af952d8fa7a6c1bef4be552483e437e96bde5238b25f06834cc065a84",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "pen-tool",
+        "upstream": "pen-tool",
+        "upstream_svg_sha256": "c8faa9ada95cf93d46ab98ef09c65600dcf25a719e0d6959a3f8812abf633189",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "component",
+        "upstream": "component",
+        "upstream_svg_sha256": "8391746303af635325219642bd4f6403e64f47286304c4be636362eaf3a21ea5",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "smartphone",
+        "upstream": "smartphone",
+        "upstream_svg_sha256": "c65bc8668adc7fecfc12c808858afbfb9ec1b244972b4c6d32d7ae7ec0de1869",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "map-pin",
+        "upstream": "map-pin",
+        "upstream_svg_sha256": "2c4cd40843c3bb17156f09f4fef09c8e53e36587fbf0242c6a5e9824252cb35f",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "square-function",
+        "upstream": "square-function",
+        "upstream_svg_sha256": "8e7b5b1123d3554c18beb30e90c1871b4f3b57ca33ebbf6e992ee693b2be74b1",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "puzzle",
+        "upstream": "puzzle",
+        "upstream_svg_sha256": "90ce37f3766539d843c158fd992cd7a16022a0bf2be218cfb4c597fda8c7414e",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "folder-minus",
+        "upstream": "folder-minus",
+        "upstream_svg_sha256": "57842d73b88b94c24cad2a7e3afb419bfd75507744b35c1194554406192116b7",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "github",
+        "upstream": "git-branch",
+        "upstream_svg_sha256": "e75dd49d524923e2ea8f48b7134d19efd6dac27a0b18af7afd1c951706e1d1f0",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "file-json",
+        "upstream": "file-json",
+        "upstream_svg_sha256": "7d3aebba54bf6fd5669c54cc13b013454140487fcf22f2cca085adeb026db4d0",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "triangle",
+        "upstream": "triangle",
+        "upstream_svg_sha256": "e70825be9b2e242ad66716163ddc2496118a95449596fbfa00a1abe49736bc2c",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "notebook",
+        "upstream": "notebook",
+        "upstream_svg_sha256": "4e0559c6f90669d11350548393a89040078a63d46ebd50734b1cc07f8259f6e0",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "database",
+        "upstream": "database",
+        "upstream_svg_sha256": "275e46d23e67d43698afaecd8ddf347ffbf477cbb7d25aec73e6996dc4fc6774",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "credit-card",
+        "upstream": "credit-card",
+        "upstream_svg_sha256": "4d0394710733a8ca0db566208b0281708ebde7b167b6903491fde0be060bded1",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "chrome",
+        "upstream": "globe",
+        "upstream_svg_sha256": "bc7e386f02dcc769666e62cd5ed5a2514296315644022573618c2af8ba97bfb2",
+        "same_geometry": false,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "layout-panel-left",
+        "upstream": "layout-panel-left",
+        "upstream_svg_sha256": "3f121bcb9c7412b51e0c80725213874f9e50baeb976649680fd5972d1b036912",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "circle",
+        "upstream": "circle",
+        "upstream_svg_sha256": "c5d4b78798c4aa44b9a32386d0214c0f2b58253bfb20b35ef132eeaa93e048b7",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      },
+      {
+        "key": "cloud",
+        "upstream": "cloud",
+        "upstream_svg_sha256": "63d076b99f2fde11de97e9cf79fc701931945bc5c8cc596c5cf55d4439dbe82b",
+        "same_geometry": true,
+        "upstream_version": "0.468.0"
+      },
+      {
+        "key": "arrow-down-up",
+        "upstream": "arrow-down-up",
+        "upstream_svg_sha256": "9914485ce44a7f4220484158e3f3e5bb800e9fbfd7a8d039608efae629155869",
+        "same_geometry": true,
+        "upstream_version": "1.96.0"
+      }
+    ],
+    "unchanged_geometry": 294,
+    "changed_geometry": [
+      "arrow-right-left",
+      "paperclip",
+      "bell-off",
+      "bell",
+      "flask-conical",
+      "layers",
+      "brain",
+      "shuffle",
+      "component",
+      "github",
+      "chrome"
+    ],
+    "generic_provider_aliases": {
+      "github": "git-branch",
+      "chrome": "globe"
+    },
+    "license_files": [
+      "_system/ui/vendor/licenses/LUCIDE-LICENSE.txt",
+      "_system/ui/vendor/licenses/LUCIDE-0.468.0-LICENSE.txt",
+      "_system/ui/vendor/licenses/LUCIDE-0.544.0-LICENSE.txt"
+    ],
+    "geometry_scope": "Historical qualified 7.6.0 snapshot; see release_7_6_1 for current geometry.",
+    "release_7_6_1": {
+      "source_url": "https://github.com/lucide-icons/lucide",
+      "package": "https://registry.npmjs.org/lucide-static",
+      "license_notice": "ISC and applicable Feather MIT; matching verified SVG geometry, not trademark license.",
+      "icons_js_sha256": "0503bfa5b87bcf2eb95a51eaf289f2720a887b7b22937c4824b3d076509a93e1",
+      "matched_icon_identifiers": 344,
+      "geometry": {
+        "activity": {
+          "upstream": "lucide-static@1.96.0/activity.svg",
+          "upstream_svg_sha256": "75a9dc2975a81f0f8d5c44f575e20f89b48eaff3fc38900c91b40a7e83e8f90d"
+        },
+        "alarm-clock": {
+          "upstream": "lucide-static@1.96.0/alarm-clock.svg",
+          "upstream_svg_sha256": "8556d1000fa0011b232e7e86c418cfdf2dd38996bc0a78a5b3e8dce0bdaacb3c"
+        },
+        "alarm-clock-plus": {
+          "upstream": "lucide-static@1.96.0/alarm-clock-plus.svg",
+          "upstream_svg_sha256": "2ddad2209893253fec31de699173e59120ff43c04c887af2ae23a9ee2913973b"
+        },
+        "app-window": {
+          "upstream": "lucide-static@0.468.0/app-window.svg",
+          "upstream_svg_sha256": "d3691437c1d0edf3d3a30a49a3a80987201491914b169afb20c64e34db05d5c6"
+        },
+        "app-window-mac": {
+          "upstream": "lucide-static@1.96.0/app-window-mac.svg",
+          "upstream_svg_sha256": "d5bbe669e81c7b3b1aaa3ed53b2da84bb3b84261673079b7457cdf3fe1c35231"
+        },
+        "apple": {
+          "upstream": "lucide-static@0.544.0/apple.svg",
+          "upstream_svg_sha256": "29b3cbf5917329086484e0a9593e978af41adb8b03294a3e8c380faf775a1e97"
+        },
+        "archive": {
+          "upstream": "lucide-static@1.96.0/archive.svg",
+          "upstream_svg_sha256": "bd2bedf584f4101fef198a6db7efeabe2d817b35d43df9a13212eda4d35486b1"
+        },
+        "archive-restore": {
+          "upstream": "lucide-static@0.468.0/archive-restore.svg",
+          "upstream_svg_sha256": "cfbaf9443a1f42d8faed6498e80e6045e8352627b36e9b862289262ed0782e19"
+        },
+        "arrow-down": {
+          "upstream": "lucide-static@1.96.0/arrow-down.svg",
+          "upstream_svg_sha256": "d6661e17a819bbcf1d85502e6f10ff3005149e2cf52594c9e5478ad26ae91166"
+        },
+        "arrow-down-to-line": {
+          "upstream": "lucide-static@1.96.0/arrow-down-to-line.svg",
+          "upstream_svg_sha256": "f989b6c2b25583b29c386a69aae95b3938dc4ed71a9643760ee5e2427439a41f"
+        },
+        "arrow-down-up": {
+          "upstream": "lucide-static@1.96.0/arrow-down-up.svg",
+          "upstream_svg_sha256": "9914485ce44a7f4220484158e3f3e5bb800e9fbfd7a8d039608efae629155869"
+        },
+        "arrow-left": {
+          "upstream": "lucide-static@1.96.0/arrow-left.svg",
+          "upstream_svg_sha256": "3f3d44912201fb2a0eb61f54176c04b60150fcc7b17aced589b2504fb370d9f7"
+        },
+        "arrow-left-right": {
+          "upstream": "lucide-static@1.96.0/arrow-left-right.svg",
+          "upstream_svg_sha256": "00eb470aa5a9f5489ccf997f1fa7e099de675c99d90f43cc21ce6e7a7848b5f8"
+        },
+        "arrow-right": {
+          "upstream": "lucide-static@1.96.0/arrow-right.svg",
+          "upstream_svg_sha256": "6869c1f6b56b7954a97c6349c4ab96b6d9508f7c24d920f9ce8f8f77bd1bb41f"
+        },
+        "arrow-right-left": {
+          "upstream": "lucide-static@1.96.0/arrow-right-left.svg",
+          "upstream_svg_sha256": "015db0daed3ca8a0d573a69a703379719c2b3f42085be334d1b8fc32b67c5be1"
+        },
+        "arrow-up": {
+          "upstream": "lucide-static@1.96.0/arrow-up.svg",
+          "upstream_svg_sha256": "126c8439b8bdeb0ebfbf9cb22130476d4729d70937d1064fe11f80799d62f077"
+        },
+        "arrow-up-right": {
+          "upstream": "lucide-static@1.96.0/arrow-up-right.svg",
+          "upstream_svg_sha256": "e8a25cf0bb18ec88b751a395f52d6a86d75b7222dc2080e6f2bcb18daf42e7a0"
+        },
+        "asterisk": {
+          "upstream": "lucide-static@0.468.0/asterisk.svg",
+          "upstream_svg_sha256": "06ab51640eaedee87722a81b9500698f7823adeb0e4e843172d4ef012d10a795"
+        },
+        "at-sign": {
+          "upstream": "lucide-static@1.96.0/at-sign.svg",
+          "upstream_svg_sha256": "02782bb54b7e942fc4aaadba0fa2bde9c81125cf895477c5f0f30848c29874ca"
+        },
+        "atom": {
+          "upstream": "lucide-static@0.468.0/atom.svg",
+          "upstream_svg_sha256": "09247104ba64ab9617fb113c6e3591328f9c544bd0ddaaa7e625f6e032ba35a1"
+        },
+        "audio-lines": {
+          "upstream": "lucide-static@1.96.0/audio-lines.svg",
+          "upstream_svg_sha256": "442dd643c0a4cf5e56692fd21c7992249fdbfd6c04d03401abee34e80e31b274"
+        },
+        "award": {
+          "upstream": "lucide-static@1.96.0/award.svg",
+          "upstream_svg_sha256": "19b98d71827b2d06e8cacccb15d30ffa619ca956459737196bbe56c5d14c4885"
+        },
+        "badge": {
+          "upstream": "lucide-static@0.468.0/badge.svg",
+          "upstream_svg_sha256": "fc09d2de3b59d6ade2137b574294a84ce9ac7802f147223275f4519d89befc39"
+        },
+        "ban": {
+          "upstream": "lucide-static@0.544.0/ban.svg",
+          "upstream_svg_sha256": "51d09e6bf79c8484e83b91c34e4c1eb76c98ada8cac8a5213daf47560b6f120f"
+        },
+        "bell": {
+          "upstream": "lucide-static@1.96.0/bell.svg",
+          "upstream_svg_sha256": "7f125ead895b49d143d997e48b653f87a14c9603f6798a2293d5f543d0c668ac"
+        },
+        "bell-dot": {
+          "upstream": "lucide-static@0.468.0/bell-dot.svg",
+          "upstream_svg_sha256": "fe653f1f552c082c603f027846082a8c82ee6e9ccd511f749d17c77fd0f2aec8"
+        },
+        "bell-off": {
+          "upstream": "lucide-static@1.96.0/bell-off.svg",
+          "upstream_svg_sha256": "61d9c9abf26781bc33cfdc55636fb447614f7be7ca31e25aacdb968cc906c389"
+        },
+        "blocks": {
+          "upstream": "lucide-static@1.96.0/blocks.svg",
+          "upstream_svg_sha256": "c4449a3ab72d4eec5519209ede8f73c444cd1285813fc28dbaf65c68d11bb51b"
+        },
+        "bolt": {
+          "upstream": "lucide-static@0.468.0/bolt.svg",
+          "upstream_svg_sha256": "fcda90eaa8d69d7336c122b2dabe3b0769c184f973b484a60b38455064b72166"
+        },
+        "book-open": {
+          "upstream": "lucide-static@0.468.0/book-open.svg",
+          "upstream_svg_sha256": "510affae1044e8637c7a85972bd192df3c762f69a38c8c7dd2097387d7fe91d2"
+        },
+        "bookmark": {
+          "upstream": "lucide-static@0.468.0/bookmark.svg",
+          "upstream_svg_sha256": "241aeb7d7e27ff9bd3ffca766820c9c080418d62b0bfb0e56458ed3ec48316c4"
+        },
+        "bot": {
+          "upstream": "lucide-static@1.96.0/bot.svg",
+          "upstream_svg_sha256": "4a4d80caad3ca66f3e91453960b9bf38277e94d2c26b7e888f9b7cb4edec7eaa"
+        },
+        "bot-message-square": {
+          "upstream": "lucide-static@1.96.0/bot-message-square.svg",
+          "upstream_svg_sha256": "094ad368cf17cbf576b9c0f0bc24c3d3772221b869f728c09f70705671a7d87b"
+        },
+        "box": {
+          "upstream": "lucide-static@1.96.0/box.svg",
+          "upstream_svg_sha256": "004bc12137b2124075fbad574618f92d312b398dec84b73d4bf497a7cec74656"
+        },
+        "boxes": {
+          "upstream": "lucide-static@0.468.0/boxes.svg",
+          "upstream_svg_sha256": "20d8c1136fce630c3565fb4ea297f3b449b67828e76be86e9c653325af0c97c3"
+        },
+        "braces": {
+          "upstream": "lucide-static@1.96.0/braces.svg",
+          "upstream_svg_sha256": "5522e00a7c6d377e08cc5c88827817e0fbe32c23b837137d7a041d0207f43175"
+        },
+        "brain": {
+          "upstream": "lucide-static@0.544.0/brain.svg",
+          "upstream_svg_sha256": "48c6e837a109de9f134241d7951e9e5b765f88bac5f83361ba3492299c2a1f97"
+        },
+        "brain-circuit": {
+          "upstream": "lucide-static@0.468.0/brain-circuit.svg",
+          "upstream_svg_sha256": "5c275e9427615dfb6fd8a3d975e5e7badace221e63adfacfb47a7b2dc3dbb289"
+        },
+        "brush": {
+          "upstream": "lucide-static@1.96.0/brush.svg",
+          "upstream_svg_sha256": "f1848a7fd603ef2d7fdd510ccbe35812c797ede49de4d83df2bdd9acae05691e"
+        },
+        "bug": {
+          "upstream": "lucide-static@1.96.0/bug.svg",
+          "upstream_svg_sha256": "355ae91e69197a457b8b3bfd0020f7580fbeb3244845e765b7b05f4a02e86443"
+        },
+        "cable": {
+          "upstream": "lucide-static@1.96.0/cable.svg",
+          "upstream_svg_sha256": "3dde36da1d679199f9c7bc4217680e1fa7baee2ab95fd6d8878b5aa69aecf847"
+        },
+        "calendar": {
+          "upstream": "lucide-static@0.468.0/calendar.svg",
+          "upstream_svg_sha256": "2e2a7df92c2cca71dd6de34bb3f7187e276e8e8e003abe2e80b2ffd13347af60"
+        },
+        "chart-bar": {
+          "upstream": "lucide-static@1.96.0/chart-bar.svg",
+          "upstream_svg_sha256": "0a896f57f17fe779cdde293a7fc64caa74fc40d69da8e14ad834a0a70edc8cba"
+        },
+        "check": {
+          "upstream": "lucide-static@1.96.0/check.svg",
+          "upstream_svg_sha256": "f67152c462edce2d844111dff32d290136c30c7e8b7ce5d3db3b5edea9105734"
+        },
+        "check-check": {
+          "upstream": "lucide-static@1.96.0/check-check.svg",
+          "upstream_svg_sha256": "b8103455518c085b533c8c782b44596ab6a5d174f001fdc61c0ce5d79d373a99"
+        },
+        "chevron-down": {
+          "upstream": "lucide-static@1.96.0/chevron-down.svg",
+          "upstream_svg_sha256": "f389fda11103ddf12ee8407de348bb323e9c1b7a8d156ab5e5fe32196d597e44"
+        },
+        "chevron-left": {
+          "upstream": "lucide-static@1.96.0/chevron-left.svg",
+          "upstream_svg_sha256": "dde07b49893eb64f35d025448e9173d78796c38317f1c080b9e97702bceb2698"
+        },
+        "chevron-right": {
+          "upstream": "lucide-static@1.96.0/chevron-right.svg",
+          "upstream_svg_sha256": "650fd729e2736318e92afde1e73cb16943840a4dc38389b436f0744876d69a5a"
+        },
+        "chevron-up": {
+          "upstream": "lucide-static@1.96.0/chevron-up.svg",
+          "upstream_svg_sha256": "2f7c18fe99f38edaafd23656267dc7790ab4ed4c2fe1c89c4f3b30cfed1cf040"
+        },
+        "chevrons-down": {
+          "upstream": "lucide-static@1.96.0/chevrons-down.svg",
+          "upstream_svg_sha256": "cfff517ed4242a77d197f38ad893c36bc40ed3689e096f2d315c7b79884e8829"
+        },
+        "chevrons-up": {
+          "upstream": "lucide-static@1.96.0/chevrons-up.svg",
+          "upstream_svg_sha256": "dc5f12eaad43c9000e41de20119160a01ca6793b3bfef7cab16c6e90295007c0"
+        },
+        "chevrons-up-down": {
+          "upstream": "lucide-static@1.96.0/chevrons-up-down.svg",
+          "upstream_svg_sha256": "a9088a0982481ba24fbe9e48c6e395e33be6d512244e266030362386811f3837"
+        },
+        "chrome": {
+          "upstream": "lucide-static@0.544.0/chrome.svg",
+          "upstream_svg_sha256": "daaa9e5ba8d3b3d12788e5bc99fe7f40e0a6f52b1e9c9069bdee478d7fed6649"
+        },
+        "chromium": {
+          "upstream": "lucide-static@0.544.0/chrome.svg",
+          "upstream_svg_sha256": "daaa9e5ba8d3b3d12788e5bc99fe7f40e0a6f52b1e9c9069bdee478d7fed6649"
+        },
+        "circle": {
+          "upstream": "lucide-static@1.96.0/circle.svg",
+          "upstream_svg_sha256": "c5d4b78798c4aa44b9a32386d0214c0f2b58253bfb20b35ef132eeaa93e048b7"
+        },
+        "circle-alert": {
+          "upstream": "lucide-static@1.96.0/circle-alert.svg",
+          "upstream_svg_sha256": "e54aa04f561d29fd439e998b330c79bb7df8f5a3c91336d31f53777a7cc14a2f"
+        },
+        "circle-check": {
+          "upstream": "lucide-static@0.468.0/circle-check.svg",
+          "upstream_svg_sha256": "d48c0901de2262e9f7c0566b5ad3893eafeab509715be6ac4e3b449f15d9260b"
+        },
+        "circle-dot": {
+          "upstream": "lucide-static@0.468.0/circle-dot.svg",
+          "upstream_svg_sha256": "ac31cd2d67bd10c9c43cfd345745fc62136d1c8185a1a9c18c99476557850b02"
+        },
+        "circle-help": {
+          "upstream": "lucide-static@0.468.0/circle-help.svg",
+          "upstream_svg_sha256": "e2522d899494d7fbd9d1da86175ba3f17a1516a5e8a9aac90517f497884c8b29"
+        },
+        "circle-pause": {
+          "upstream": "lucide-static@1.96.0/circle-pause.svg",
+          "upstream_svg_sha256": "aa4b25cd614befa008d2da508eed298f84e5ca2e3f38195b25e9c723d0a23cd6"
+        },
+        "circle-play": {
+          "upstream": "lucide-static@1.96.0/circle-play.svg",
+          "upstream_svg_sha256": "1cc7d7a2c90dc4bbd022323d6c0e4ba61a0ae6a50e795ab286161b1b7ff413b3"
+        },
+        "circle-plus": {
+          "upstream": "lucide-static@1.96.0/circle-plus.svg",
+          "upstream_svg_sha256": "39f7560874b7d36c95806a379f5d3b70c8e98990adde7dbd512bb3df264064cd"
+        },
+        "circle-question-mark": {
+          "upstream": "lucide-static@0.468.0/circle-help.svg",
+          "upstream_svg_sha256": "e2522d899494d7fbd9d1da86175ba3f17a1516a5e8a9aac90517f497884c8b29"
+        },
+        "circle-stop": {
+          "upstream": "lucide-static@1.96.0/circle-stop.svg",
+          "upstream_svg_sha256": "84c21127510f1fe701ccb5bfd524ab924de87836171948735b68e08a648b198b"
+        },
+        "circle-user-round": {
+          "upstream": "lucide-static@0.468.0/circle-user-round.svg",
+          "upstream_svg_sha256": "f1b9b227043b29d77d26742b0fabc8017c0a6875b236f12bcf46aca085872a78"
+        },
+        "circle-x": {
+          "upstream": "lucide-static@1.96.0/circle-x.svg",
+          "upstream_svg_sha256": "123dbe3f3381f4d785445eac1af505c3a620932d017af9a6a4dcd8355d3d3217"
+        },
+        "clapperboard": {
+          "upstream": "lucide-static@0.468.0/clapperboard.svg",
+          "upstream_svg_sha256": "224cb71ed1af4457af00ecb3d4a6279d52c774275428f8f976f92e140239cd02"
+        },
+        "clipboard-check": {
+          "upstream": "lucide-static@1.96.0/clipboard-check.svg",
+          "upstream_svg_sha256": "f2d2cb739eeba4db407c30f5bb59ddf7a25836eabebf3f73b850f6a5e1a562c5"
+        },
+        "clipboard-list": {
+          "upstream": "lucide-static@1.96.0/clipboard-list.svg",
+          "upstream_svg_sha256": "e3f256cc8645d114424893c3f5e20fc0fc1581986d74f2a6d10c4844775c7be1"
+        },
+        "clock": {
+          "upstream": "lucide-static@0.544.0/clock.svg",
+          "upstream_svg_sha256": "f1491c97f204074bf3125ccf533b180ffa71f1e58c365282ff2afbe40efce398"
+        },
+        "cloud": {
+          "upstream": "lucide-static@0.468.0/cloud.svg",
+          "upstream_svg_sha256": "63d076b99f2fde11de97e9cf79fc701931945bc5c8cc596c5cf55d4439dbe82b"
+        },
+        "cloud-upload": {
+          "upstream": "lucide-static@0.468.0/cloud-upload.svg",
+          "upstream_svg_sha256": "0067de8472f3c69e145ab94cde467b576195fa59177c6c26733fade951cb5398"
+        },
+        "code": {
+          "upstream": "lucide-static@1.96.0/code.svg",
+          "upstream_svg_sha256": "30f6df4f50e642d5807d686dbaa463127ddcef510e3e7d1de2ef806c060ab52a"
+        },
+        "code-xml": {
+          "upstream": "lucide-static@1.96.0/code-xml.svg",
+          "upstream_svg_sha256": "b03c9ff92759bbf486e8b754878700d23497547f991dd8a1d3f045936d0610a5"
+        },
+        "coffee": {
+          "upstream": "lucide-static@1.96.0/coffee.svg",
+          "upstream_svg_sha256": "fdb67e543f719822c726fbb54c96943f55ff3b3e866e7f048c42b2782285db10"
+        },
+        "columns-2": {
+          "upstream": "lucide-static@1.96.0/columns-2.svg",
+          "upstream_svg_sha256": "48a1272d638d064dacdf2872169ded806bb5ebd2fbbce5db7ca1184d6c2e53c6"
+        },
+        "command": {
+          "upstream": "lucide-static@1.96.0/command.svg",
+          "upstream_svg_sha256": "f91671c8a342b00e2e0b99dfb478b91498717cda513f77fa4c16c4e873515511"
+        },
+        "component": {
+          "upstream": "lucide-static@1.96.0/component.svg",
+          "upstream_svg_sha256": "8391746303af635325219642bd4f6403e64f47286304c4be636362eaf3a21ea5"
+        },
+        "computer": {
+          "upstream": "lucide-static@0.468.0/computer.svg",
+          "upstream_svg_sha256": "fefc965369997375bbadbf0418520ee3e7c1d8f5590692b3217993debb9d794d"
+        },
+        "copy": {
+          "upstream": "lucide-static@1.96.0/copy.svg",
+          "upstream_svg_sha256": "58c7a53641227670aa42e6fd9f64cf39791ef7f787c5583482bae8c96ae17c9e"
+        },
+        "copy-check": {
+          "upstream": "lucide-static@1.96.0/copy-check.svg",
+          "upstream_svg_sha256": "7a0ea0f475a6b412d2f300ece9b8f8775b3911b78096b49540304ece4dc9f9f3"
+        },
+        "corner-down-right": {
+          "upstream": "lucide-static@1.96.0/corner-down-right.svg",
+          "upstream_svg_sha256": "95da03f6712f45f0c3e3541c089b4c4e6844067f4dcb72c3bd5668aa775fb0bf"
+        },
+        "corner-up-left": {
+          "upstream": "lucide-static@1.96.0/corner-up-left.svg",
+          "upstream_svg_sha256": "b0f9e24f2931035d5c154f79771e0ce49d34328d3187704e9ac728a2a91e5cb9"
+        },
+        "cpu": {
+          "upstream": "lucide-static@1.96.0/cpu.svg",
+          "upstream_svg_sha256": "14ec1041a7bd7199cb147a002a0104a6e236d03ad19723a81b0d7c7bc912c410"
+        },
+        "credit-card": {
+          "upstream": "lucide-static@0.468.0/credit-card.svg",
+          "upstream_svg_sha256": "4d0394710733a8ca0db566208b0281708ebde7b167b6903491fde0be060bded1"
+        },
+        "crown": {
+          "upstream": "lucide-static@1.96.0/crown.svg",
+          "upstream_svg_sha256": "bddb4ebf5c97e245fcbd27b05ac5eaab5ff210cb67e0f55e1aac17d7d6b10949"
+        },
+        "database": {
+          "upstream": "lucide-static@0.468.0/database.svg",
+          "upstream_svg_sha256": "275e46d23e67d43698afaecd8ddf347ffbf477cbb7d25aec73e6996dc4fc6774"
+        },
+        "dices": {
+          "upstream": "lucide-static@1.96.0/dices.svg",
+          "upstream_svg_sha256": "df3d9d2abdac8622436a501064ade237d1cde61c9016852719f7a5fd1ea10ae5"
+        },
+        "diff": {
+          "upstream": "lucide-static@1.96.0/diff.svg",
+          "upstream_svg_sha256": "6b61acb0b3bf2882cce1f73da23a5c0fe132f6860663b6b23ff9601b2756e3dc"
+        },
+        "dock": {
+          "upstream": "lucide-static@1.96.0/dock.svg",
+          "upstream_svg_sha256": "1d126c10a5a41aa557b9df98bdca7efea27feffd88b40cb26e5bccfa52d08348"
+        },
+        "download": {
+          "upstream": "lucide-static@1.96.0/download.svg",
+          "upstream_svg_sha256": "ffb4b092b2efa7e559ea48a0ca097a7e7784697cb74655ddc07694f185656d52"
+        },
+        "droplet": {
+          "upstream": "lucide-static@0.468.0/droplet.svg",
+          "upstream_svg_sha256": "7afc772f788680739e7e26a0924fabebc5fa316dc090f6eeaedba5d748159e8d"
+        },
+        "earth": {
+          "upstream": "lucide-static@0.468.0/earth.svg",
+          "upstream_svg_sha256": "b6c75b9a62278f5c33fa8630a80c657926f041cf1f142931811b21e0f066b2e1"
+        },
+        "ellipsis": {
+          "upstream": "lucide-static@1.96.0/ellipsis.svg",
+          "upstream_svg_sha256": "ef45d600fd77ff36218030a2ded760ee45a600684088cf08ebeba6b690415f1f"
+        },
+        "ellipsis-vertical": {
+          "upstream": "lucide-static@1.96.0/ellipsis-vertical.svg",
+          "upstream_svg_sha256": "c2da6014cdae99f865a0dec776dbb4575c80efe852570c024dc8c5c540725966"
+        },
+        "eraser": {
+          "upstream": "lucide-static@1.96.0/eraser.svg",
+          "upstream_svg_sha256": "7e2d7c511097578a97028be962193aaaef70e389320f45724c9f348b1d47ae11"
+        },
+        "external-link": {
+          "upstream": "lucide-static@1.96.0/external-link.svg",
+          "upstream_svg_sha256": "403ccb6eab3443401d8472b6a3abddd67dc8bf230c1b1da9bc0d05530fbd8dbe"
+        },
+        "eye": {
+          "upstream": "lucide-static@1.96.0/eye.svg",
+          "upstream_svg_sha256": "8f7418c3678d04b27a480cf50e1f5d07ca78cb8bdfc2e73c8f58bab02468d865"
+        },
+        "eye-closed": {
+          "upstream": "lucide-static@1.96.0/eye-closed.svg",
+          "upstream_svg_sha256": "7aef55bfbe37f979a72d7ddf7207804dcb0985e5544febfc9d5154d8b466a1a6"
+        },
+        "eye-off": {
+          "upstream": "lucide-static@0.468.0/eye-off.svg",
+          "upstream_svg_sha256": "e58f8907b5caf0b7fea682291844a2f65435f020b2ac1a9c8449b804e2333562"
+        },
+        "file": {
+          "upstream": "lucide-static@1.96.0/file.svg",
+          "upstream_svg_sha256": "2d74c74fcda4998619932bca3fa7f18dcc6f76ba7e141c340d2bb7c9b9c659dd"
+        },
+        "file-archive": {
+          "upstream": "lucide-static@1.96.0/file-archive.svg",
+          "upstream_svg_sha256": "b192b3df782ec0df37b491b5398121fe94c1173ac73605bcb62268ad7bf0b725"
+        },
+        "file-audio": {
+          "upstream": "lucide-static@1.96.0/file-music.svg",
+          "upstream_svg_sha256": "71fc357b6e20ae12f9910ab4cb7fd7cd519366059864cefa2dc8b7f4fb6ec636"
+        },
+        "file-braces": {
+          "upstream": "lucide-static@1.96.0/file-json.svg",
+          "upstream_svg_sha256": "b5aba057361f1c5a1b8b21336fdf880d3351fb07196487ba56e3eadc21c0479e"
+        },
+        "file-check": {
+          "upstream": "lucide-static@1.96.0/file-check.svg",
+          "upstream_svg_sha256": "2d9abe06f37e2e94bb3c64697875d41fd44a52f5652a42268177ef50d7d86052"
+        },
+        "file-code": {
+          "upstream": "lucide-static@1.96.0/file-code.svg",
+          "upstream_svg_sha256": "dc274aac885bc5178dc75ecca4a633e28f6869623d76985dca0409bb0a405f74"
+        },
+        "file-diff": {
+          "upstream": "lucide-static@1.96.0/file-diff.svg",
+          "upstream_svg_sha256": "aeca1523561743132881e07c29d6c7acd996e866dd5b125322697cde7655e701"
+        },
+        "file-down": {
+          "upstream": "lucide-static@1.96.0/file-down.svg",
+          "upstream_svg_sha256": "3d32efdbd20f57717a8e249c08e890b1e92c6779f541d92b61eb01e07a42f744"
+        },
+        "file-image": {
+          "upstream": "lucide-static@1.96.0/file-image.svg",
+          "upstream_svg_sha256": "86c2c413e5270e159b47932bde9832a540c2b569fc0407db0667e2e27a7f8164"
+        },
+        "file-json": {
+          "upstream": "lucide-static@1.96.0/file-json.svg",
+          "upstream_svg_sha256": "b5aba057361f1c5a1b8b21336fdf880d3351fb07196487ba56e3eadc21c0479e"
+        },
+        "file-minus": {
+          "upstream": "lucide-static@1.96.0/file-minus.svg",
+          "upstream_svg_sha256": "9db88625ff25e2b9a3f254af3d34c1c77962dc9fc6ab557c1ca9bb5ef86f6a3b"
+        },
+        "file-music": {
+          "upstream": "lucide-static@1.96.0/file-music.svg",
+          "upstream_svg_sha256": "71fc357b6e20ae12f9910ab4cb7fd7cd519366059864cefa2dc8b7f4fb6ec636"
+        },
+        "file-pen": {
+          "upstream": "lucide-static@1.96.0/file-pen.svg",
+          "upstream_svg_sha256": "5dc96df4771aceb5b64c16d3478119b812d16c33c4d1b0871feff676d46108bc"
+        },
+        "file-play": {
+          "upstream": "lucide-static@1.96.0/file-video.svg",
+          "upstream_svg_sha256": "665dbe658cdee80551d1b27a4f2f9526a91f6101849a7edf35eb3080bb9acba6"
+        },
+        "file-plus": {
+          "upstream": "lucide-static@1.96.0/file-plus.svg",
+          "upstream_svg_sha256": "271255cb60534208b20b5e9d24fc8eab8be5d6b2d64940c8d4fa3669faa90c18"
+        },
+        "file-search": {
+          "upstream": "lucide-static@1.96.0/file-search.svg",
+          "upstream_svg_sha256": "c86e87a038f7e459ca0264d1776dc6281097a8d8177942d61212f7768efa8f6a"
+        },
+        "file-text": {
+          "upstream": "lucide-static@1.96.0/file-text.svg",
+          "upstream_svg_sha256": "0d5573498e6722949ba5eb11d7020bcb8a76787b513ce3f2a7bdcf94f18e3c6f"
+        },
+        "file-video": {
+          "upstream": "lucide-static@1.96.0/file-video.svg",
+          "upstream_svg_sha256": "665dbe658cdee80551d1b27a4f2f9526a91f6101849a7edf35eb3080bb9acba6"
+        },
+        "file-x": {
+          "upstream": "lucide-static@1.96.0/file-x.svg",
+          "upstream_svg_sha256": "1dfcd7e68a7fbda278523a656a4cd2b61fcc850d10fdbfc857fd1e7be2091bd5"
+        },
+        "files": {
+          "upstream": "lucide-static@1.96.0/files.svg",
+          "upstream_svg_sha256": "66ff21f3932618ac0239ab6aa40d2b65c6eba2446a4da97b8b392868e5638b64"
+        },
+        "film": {
+          "upstream": "lucide-static@1.96.0/film.svg",
+          "upstream_svg_sha256": "22366af4a5bd57d7052b18ad7dfd3c259f6ff910064aabfa3e7b5e2ba0ac5a66"
+        },
+        "filter": {
+          "upstream": "lucide-static@1.96.0/filter.svg",
+          "upstream_svg_sha256": "d8ddac30bc7159e8cb3a7b8045e76dcdd17c21a989493bfa7467e854cd6230e9"
+        },
+        "fish": {
+          "upstream": "lucide-static@0.468.0/fish.svg",
+          "upstream_svg_sha256": "9e597178975979f56e1e09ff8823639e9bf24f2eec1f804693b7c265a28932cf"
+        },
+        "flag": {
+          "upstream": "lucide-static@1.96.0/flag.svg",
+          "upstream_svg_sha256": "30b4ef28f12bea9092da67ef36eff5c256c2a72021588041461600cee0a22a30"
+        },
+        "flame": {
+          "upstream": "lucide-static@1.96.0/flame.svg",
+          "upstream_svg_sha256": "dd3030636c0982257021b127bad02fef8d8c481a944d57792437a903dd006a85"
+        },
+        "flask-conical": {
+          "upstream": "lucide-static@1.96.0/flask-conical.svg",
+          "upstream_svg_sha256": "271b64edaf2656f65110083f131be074f7846fa0f2b515120b3792f2846320f4"
+        },
+        "folder": {
+          "upstream": "lucide-static@1.96.0/folder.svg",
+          "upstream_svg_sha256": "fe563f827bbed2f299f4e3195f7af48962e42f03f8f43de0484cb5f60b0fca0e"
+        },
+        "folder-closed": {
+          "upstream": "lucide-static@1.96.0/folder-closed.svg",
+          "upstream_svg_sha256": "bcf92ae7edef4e8a63e443aadb52fe22ceedf08170a5a29d22be68825db72a26"
+        },
+        "folder-dot": {
+          "upstream": "lucide-static@0.468.0/folder-dot.svg",
+          "upstream_svg_sha256": "1dff5f25e5e6e26e34f6f4b0813d1cfa5bdf350f61e3faac1445668a21ce7daa"
+        },
+        "folder-input": {
+          "upstream": "lucide-static@0.468.0/folder-input.svg",
+          "upstream_svg_sha256": "57e80422180e888f92491259f4fa23d4a4845fce310b07b9a17350bdba797a7d"
+        },
+        "folder-kanban": {
+          "upstream": "lucide-static@0.468.0/folder-kanban.svg",
+          "upstream_svg_sha256": "8fbbcf7122aa09a039cb768e9190a5b8b91c81e3b4417976541de03843c70c3d"
+        },
+        "folder-minus": {
+          "upstream": "lucide-static@1.96.0/folder-minus.svg",
+          "upstream_svg_sha256": "57842d73b88b94c24cad2a7e3afb419bfd75507744b35c1194554406192116b7"
+        },
+        "folder-open": {
+          "upstream": "lucide-static@1.96.0/folder-open.svg",
+          "upstream_svg_sha256": "0e0a1d6738cc688a4e10b4854aa5db821474606c75d2c45aa6bf5e25105d5363"
+        },
+        "folder-plus": {
+          "upstream": "lucide-static@1.96.0/folder-plus.svg",
+          "upstream_svg_sha256": "0d2b740f7a07732b909b784fd1a9663b0d2b7f825bff65650ccec834b28740ba"
+        },
+        "folder-root": {
+          "upstream": "lucide-static@0.468.0/folder-root.svg",
+          "upstream_svg_sha256": "e71ab19a4234b81f4df216c09db74c506e1c24e460daf4138b043254c435eddb"
+        },
+        "folder-search": {
+          "upstream": "lucide-static@1.96.0/folder-search.svg",
+          "upstream_svg_sha256": "bf382dd03cb520ca98bcf25d971c4e810821b14843acae23a15a3cc7fd2d7b76"
+        },
+        "folder-symlink": {
+          "upstream": "lucide-static@1.96.0/folder-symlink.svg",
+          "upstream_svg_sha256": "f474f1219fbd2b376a123664b362a2de288c55ec4dac1c41d8c20a7deefb0b1b"
+        },
+        "folder-tree": {
+          "upstream": "lucide-static@1.96.0/folder-tree.svg",
+          "upstream_svg_sha256": "05fe18cf1d28fc1e1d0386bb9399a574f39b2dea3f2920dc57a9c19bdd74627a"
+        },
+        "funnel": {
+          "upstream": "lucide-static@1.96.0/filter.svg",
+          "upstream_svg_sha256": "d8ddac30bc7159e8cb3a7b8045e76dcdd17c21a989493bfa7467e854cd6230e9"
+        },
+        "gamepad-2": {
+          "upstream": "lucide-static@0.468.0/gamepad-2.svg",
+          "upstream_svg_sha256": "995fa09af952d8fa7a6c1bef4be552483e437e96bde5238b25f06834cc065a84"
+        },
+        "gauge": {
+          "upstream": "lucide-static@1.96.0/gauge.svg",
+          "upstream_svg_sha256": "acc42f543dd7ff3b43d5e7d45b021e3ceb4848e18e358ac4a4d6127d906ac8bf"
+        },
+        "gavel": {
+          "upstream": "lucide-static@1.96.0/gavel.svg",
+          "upstream_svg_sha256": "56dad6aca370ba6d3c5991887771c21fb86746669b695cf35b0b66af47123c98"
+        },
+        "ghost": {
+          "upstream": "lucide-static@0.468.0/ghost.svg",
+          "upstream_svg_sha256": "e1ba6641da7ba485b4ca98d4ffc98f3114cb3dbe59b75d1736a9f354d46d37f7"
+        },
+        "git-branch": {
+          "upstream": "lucide-static@0.468.0/git-branch.svg",
+          "upstream_svg_sha256": "b402ecca1468dec7c194074c724d32bd074701b7a434817bcb8de8aa67ff9c2e"
+        },
+        "git-compare": {
+          "upstream": "lucide-static@1.96.0/git-compare.svg",
+          "upstream_svg_sha256": "f18c14ca7d50209c6eba873c655a739595445f54704160c48bebdc4ef0c502e6"
+        },
+        "git-merge": {
+          "upstream": "lucide-static@1.96.0/git-merge.svg",
+          "upstream_svg_sha256": "f1b2e0a7452616cb46196f646800d06328b40243291a8cb58ee1ac4c029aa3ff"
+        },
+        "git-pull-request": {
+          "upstream": "lucide-static@1.96.0/git-pull-request.svg",
+          "upstream_svg_sha256": "2d4f74f46a56d06a6ddbbf30d3209d56ff6779f86d06ad37c2186c15354c5572"
+        },
+        "github": {
+          "upstream": "lucide-static@0.468.0/github.svg",
+          "upstream_svg_sha256": "0c6154c0fc886f5e405df748665659c519cb9bdeb55f24fdf65bd319b412613c"
+        },
+        "globe": {
+          "upstream": "lucide-static@1.96.0/globe.svg",
+          "upstream_svg_sha256": "bc7e386f02dcc769666e62cd5ed5a2514296315644022573618c2af8ba97bfb2"
+        },
+        "globe-lock": {
+          "upstream": "lucide-static@1.96.0/globe-lock.svg",
+          "upstream_svg_sha256": "35b87fc7606fa2e85071c0478be862418e7462f4be86cfb621dc97cdd1c997cb"
+        },
+        "grip-vertical": {
+          "upstream": "lucide-static@1.96.0/grip-vertical.svg",
+          "upstream_svg_sha256": "60e6c95833cda908126be8f1f47b06a2f4a0b41a0fe24d3313fc62b0ef0305b8"
+        },
+        "group": {
+          "upstream": "lucide-static@1.96.0/group.svg",
+          "upstream_svg_sha256": "1e62893d1b11e4b582009ed3d8e9dd8c92e36102c2e8e4bf923e85cc7af80321"
+        },
+        "hammer": {
+          "upstream": "lucide-static@1.96.0/hammer.svg",
+          "upstream_svg_sha256": "8261220bfc2edf00f11b1a4454c45675d386a7a911860eb2b7ef480f06bdd28a"
+        },
+        "hand": {
+          "upstream": "lucide-static@0.468.0/hand.svg",
+          "upstream_svg_sha256": "102f6c2107e43ef50ee65910858f2a0e7bf01f5151d2c0f103c16c6271400271"
+        },
+        "hard-drive": {
+          "upstream": "lucide-static@0.468.0/hard-drive.svg",
+          "upstream_svg_sha256": "7ae374a543a2a9be86b258c9204075d2741187971416daead4e09f8f5359447e"
+        },
+        "hash": {
+          "upstream": "lucide-static@1.96.0/hash.svg",
+          "upstream_svg_sha256": "6804e9efbae1eb5a9bfdfcf6fb4c1a2c11a6f371d7355a91434c503e407f0f02"
+        },
+        "heart-pulse": {
+          "upstream": "lucide-static@1.96.0/heart-pulse.svg",
+          "upstream_svg_sha256": "78acdefd1d7ec3ec91d86c147adc325937467a7b22bd3c9a2804307e123aa6f3"
+        },
+        "history": {
+          "upstream": "lucide-static@1.96.0/history.svg",
+          "upstream_svg_sha256": "9700f7fe80d038812b2ad459bfbb0fdae0469282be8c99bcccf98628f0bdb781"
+        },
+        "hourglass": {
+          "upstream": "lucide-static@1.96.0/hourglass.svg",
+          "upstream_svg_sha256": "8a7162c9b85518f5ad744566524b74d532f2fec7ca8f0bf2bd00efa391b9a84d"
+        },
+        "house": {
+          "upstream": "lucide-static@1.96.0/house.svg",
+          "upstream_svg_sha256": "f667a43942e178cbc0414c1bb4a5ab98738a7e940272e131fa55e3d51533ba92"
+        },
+        "image": {
+          "upstream": "lucide-static@1.96.0/image.svg",
+          "upstream_svg_sha256": "618200ed93587d0e02f6d686da54be18233821c1d7dba814b68cccc755fc37a6"
+        },
+        "image-plus": {
+          "upstream": "lucide-static@1.96.0/image-plus.svg",
+          "upstream_svg_sha256": "c220f76df2288ce3b061f12e43d14fbbeba5e1bb13001fbadd9d7933e6b33f4f"
+        },
+        "image-up": {
+          "upstream": "lucide-static@1.96.0/image-up.svg",
+          "upstream_svg_sha256": "66f3e561f19f76d8570faf752175032e6c0edc26a9751e977795cb705b024b0b"
+        },
+        "images": {
+          "upstream": "lucide-static@1.96.0/images.svg",
+          "upstream_svg_sha256": "4e03d1a9c5282fc36f58da19462c5701c450c0e42df0942742631d5e7db4999a"
+        },
+        "inbox": {
+          "upstream": "lucide-static@0.468.0/inbox.svg",
+          "upstream_svg_sha256": "ff0f36d93e60684f3a1e6613180bf0a2b5523328ba6ab61066f8d4e6fe1849f3"
+        },
+        "infinity": {
+          "upstream": "lucide-static@1.96.0/infinity.svg",
+          "upstream_svg_sha256": "1d36a611eaee74c66849d1c2de6ccd495fa5043c724bb6cd2b083c0d56eb4340"
+        },
+        "info": {
+          "upstream": "lucide-static@1.96.0/info.svg",
+          "upstream_svg_sha256": "e257a474319c8f318113308de6c1cbac5552b41e2e2b8ecc2323a718b674e71d"
+        },
+        "kanban": {
+          "upstream": "lucide-static@1.96.0/kanban.svg",
+          "upstream_svg_sha256": "6eef95f538903834a8419105c96a32b1d92af5aaab88bf9803624a21d9c28e49"
+        },
+        "key": {
+          "upstream": "lucide-static@0.468.0/key.svg",
+          "upstream_svg_sha256": "61f64a737bb7f2f2fdc289d31523b03bee823544fbd7ab8c76c09d6d3c2e6bec"
+        },
+        "key-round": {
+          "upstream": "lucide-static@1.96.0/key-round.svg",
+          "upstream_svg_sha256": "547abc53079ed0d68dc51debc99c29a833a06db49a21b4fe15402f98a96d14cc"
+        },
+        "keyboard": {
+          "upstream": "lucide-static@1.96.0/keyboard.svg",
+          "upstream_svg_sha256": "d709e598acebcccbd50e06122e882e8418011feb167580f86324a31bd5fc5e1d"
+        },
+        "laptop": {
+          "upstream": "lucide-static@1.96.0/laptop.svg",
+          "upstream_svg_sha256": "77badd4c5fb2ae59f8f72755262f626da4aa1ad62dc23c225d2f9c9b9fe8a2eb"
+        },
+        "layers": {
+          "upstream": "lucide-static@1.96.0/layers.svg",
+          "upstream_svg_sha256": "f4de479ba43cecb6b0eb25a52371a97f1d6093cbe643b9ae8cb4768d5c63a0fa"
+        },
+        "layout-dashboard": {
+          "upstream": "lucide-static@1.96.0/layout-dashboard.svg",
+          "upstream_svg_sha256": "2fe264c5281b4476a3cea6b6572c5dbb1ce21aa2b6d8418986938b234907b8aa"
+        },
+        "layout-grid": {
+          "upstream": "lucide-static@1.96.0/layout-grid.svg",
+          "upstream_svg_sha256": "b814ecb6079eed745e83c8f600f5d90a791b2100b55303e40703ee03eb9030e4"
+        },
+        "layout-list": {
+          "upstream": "lucide-static@1.96.0/layout-list.svg",
+          "upstream_svg_sha256": "bd556288d3555c451e31578f5fd30d76b24e77c7ed2a945e05ce67f14329d99f"
+        },
+        "layout-panel-left": {
+          "upstream": "lucide-static@1.96.0/layout-panel-left.svg",
+          "upstream_svg_sha256": "3f121bcb9c7412b51e0c80725213874f9e50baeb976649680fd5972d1b036912"
+        },
+        "lightbulb": {
+          "upstream": "lucide-static@1.96.0/lightbulb.svg",
+          "upstream_svg_sha256": "3f2f215d51b17bdec3404af9afac5e936ad969f6d730b2f982f5e94288428e01"
+        },
+        "link": {
+          "upstream": "lucide-static@0.468.0/link.svg",
+          "upstream_svg_sha256": "4032cd46290556330c5438075a1502b7e0355ec0369f851fb2d51098a2e7d82a"
+        },
+        "link-2": {
+          "upstream": "lucide-static@1.96.0/link-2.svg",
+          "upstream_svg_sha256": "2856d6baed8888de74e199b7352d55a22df2b4c11e1eb74c48ffdec848321488"
+        },
+        "list": {
+          "upstream": "lucide-static@1.96.0/list.svg",
+          "upstream_svg_sha256": "762c58fe5a7c51346ff81f39bdeed8e117d3813c2c508d9e7672ff088c2e50c5"
+        },
+        "list-checks": {
+          "upstream": "lucide-static@1.96.0/list-checks.svg",
+          "upstream_svg_sha256": "1a14144afefac6acaeb66ce6809d1ad1bb0fd99aaee5112d240fe4ff9b8e609d"
+        },
+        "list-todo": {
+          "upstream": "lucide-static@1.96.0/list-todo.svg",
+          "upstream_svg_sha256": "974f7f1203d7c367de49f62dd9dc44d9dabdb23b0faa2b679db3a8419db5b6a7"
+        },
+        "list-tree": {
+          "upstream": "lucide-static@1.96.0/list-tree.svg",
+          "upstream_svg_sha256": "dda551670171d3d4690c23de0d002e6b8ec69ae21c4ddb38f9e93f9e8f43897e"
+        },
+        "loader": {
+          "upstream": "lucide-static@1.96.0/loader.svg",
+          "upstream_svg_sha256": "3f943579be1d0678e15f179aab6774cbe978ac6f951106c553221d3424851a32"
+        },
+        "loader-circle": {
+          "upstream": "lucide-static@1.96.0/loader-circle.svg",
+          "upstream_svg_sha256": "1a6f3d2cd37b3b8065d38ae57cb1a06e4c54f9653db5753c719df8cf9f0d12b2"
+        },
+        "lock": {
+          "upstream": "lucide-static@1.96.0/lock.svg",
+          "upstream_svg_sha256": "13c39293f01867a869a8ba2551eb001cf65a502f6eab8c902679daf618d9e8b9"
+        },
+        "lock-open": {
+          "upstream": "lucide-static@1.96.0/lock-open.svg",
+          "upstream_svg_sha256": "4874b1ec10e67de59d888757f12fdacb885e487709fcb37e7b1b4f5c75387f80"
+        },
+        "log-out": {
+          "upstream": "lucide-static@1.96.0/log-out.svg",
+          "upstream_svg_sha256": "2fa8788062411b2f47c7a42a33b711c863e7becb5e0bfcfa1fc312258336503a"
+        },
+        "mail": {
+          "upstream": "lucide-static@1.96.0/mail.svg",
+          "upstream_svg_sha256": "b03a8e7a576a3f00bc522ee0ab4bb6e03bca6098876ca6a981f337b784681466"
+        },
+        "map-pin": {
+          "upstream": "lucide-static@1.96.0/map-pin.svg",
+          "upstream_svg_sha256": "2c4cd40843c3bb17156f09f4fef09c8e53e36587fbf0242c6a5e9824252cb35f"
+        },
+        "maximize": {
+          "upstream": "lucide-static@1.96.0/maximize.svg",
+          "upstream_svg_sha256": "16b884443a45956e53bd891e261acb20656a938b54842e751a1c10176c3e093a"
+        },
+        "maximize-2": {
+          "upstream": "lucide-static@1.96.0/maximize-2.svg",
+          "upstream_svg_sha256": "ebf91433e278a2a2c95d97d6c6d84cabb963ce7e283a9679b075b2013ed16416"
+        },
+        "medal": {
+          "upstream": "lucide-static@1.96.0/medal.svg",
+          "upstream_svg_sha256": "bdf6bb4a2b2ddbaa20450190ad52449931e617d6a31e607856b6c17b714094de"
+        },
+        "megaphone": {
+          "upstream": "lucide-static@1.96.0/megaphone.svg",
+          "upstream_svg_sha256": "d830a23f3210b1c7a9bad402cbe93b211a5c50f424aa77efe5628b777190fbf9"
+        },
+        "memory-stick": {
+          "upstream": "lucide-static@1.96.0/memory-stick.svg",
+          "upstream_svg_sha256": "3f647f6e91031903969de10526a734fdb08df8b80f8cdfdd758eca3df2dc2466"
+        },
+        "menu": {
+          "upstream": "lucide-static@1.96.0/menu.svg",
+          "upstream_svg_sha256": "f469bd87fd88780b0dff710a5f678857e747cd8278a783a0f999e523fd0d1bb2"
+        },
+        "message-circle": {
+          "upstream": "lucide-static@1.96.0/message-circle.svg",
+          "upstream_svg_sha256": "a63e7a9d4c56a4cf57f843147468b1ffcbbc0b15be8b8e6ccce28e6d075a1a13"
+        },
+        "message-circle-more": {
+          "upstream": "lucide-static@1.96.0/message-circle-more.svg",
+          "upstream_svg_sha256": "429a34072b8d56d95f26713eaad27f962c7183a83a217ef2916c44f948268f93"
+        },
+        "message-circle-plus": {
+          "upstream": "lucide-static@1.96.0/message-circle-plus.svg",
+          "upstream_svg_sha256": "3eaf24999f5e3fd68ade1f44dc53eae548111fe97488b9a1ee1611c0d85ecc98"
+        },
+        "message-circle-question": {
+          "upstream": "lucide-static@0.544.0/message-circle-question.svg",
+          "upstream_svg_sha256": "a7eff077cbb776be14683b0aaa73c23a090e2e947de4b59547317e9715736f88"
+        },
+        "message-circle-question-mark": {
+          "upstream": "lucide-static@0.544.0/message-circle-question.svg",
+          "upstream_svg_sha256": "a7eff077cbb776be14683b0aaa73c23a090e2e947de4b59547317e9715736f88"
+        },
+        "message-square": {
+          "upstream": "lucide-static@1.96.0/message-square.svg",
+          "upstream_svg_sha256": "1573acb8f16de828489cc192e0e0fdcedc56097881082af4751838c45616cbfa"
+        },
+        "message-square-dashed": {
+          "upstream": "lucide-static@0.544.0/message-square-dashed.svg",
+          "upstream_svg_sha256": "8b50603f35bb9670bd217f3ed7367be1ca333353ed746c7cc81aaabffff8c2b2"
+        },
+        "message-square-plus": {
+          "upstream": "lucide-static@1.96.0/message-square-plus.svg",
+          "upstream_svg_sha256": "01d4bea1d2f28d6f49737e255f9386dfe9e2999c649ea4498fdf9bf88cb8f0d7"
+        },
+        "message-square-text": {
+          "upstream": "lucide-static@1.96.0/message-square-text.svg",
+          "upstream_svg_sha256": "7fd107446503ceaf1ebd48557c8780b2f7ce8c7205bbf4b89706e0a1edd3616b"
+        },
+        "messages-square": {
+          "upstream": "lucide-static@1.96.0/messages-square.svg",
+          "upstream_svg_sha256": "34a4ee5be133c6cb09b39f56c975e99ec4a18af27c3ee9f0aa5985f07f0fc487"
+        },
+        "mic": {
+          "upstream": "lucide-static@1.96.0/mic.svg",
+          "upstream_svg_sha256": "87e9bfab791b00894978f6318f6eb510e4798aa2f8892efa8ed99942d02ea062"
+        },
+        "minimize": {
+          "upstream": "lucide-static@1.96.0/minimize.svg",
+          "upstream_svg_sha256": "000b20a20ab6e6d01e828db0c367a970050fd1e521034fed0712d953d5fc548b"
+        },
+        "minimize-2": {
+          "upstream": "lucide-static@1.96.0/minimize-2.svg",
+          "upstream_svg_sha256": "ea793212443dd05e5800be031219d56e2600b3941f1f0dcab3751036c06f2c9a"
+        },
+        "minus": {
+          "upstream": "lucide-static@1.96.0/minus.svg",
+          "upstream_svg_sha256": "c401d400f239979a14c2b8e3602e356e5d6d08518d487c4ac6107552d1fd38d6"
+        },
+        "monitor": {
+          "upstream": "lucide-static@1.96.0/monitor.svg",
+          "upstream_svg_sha256": "b50c6102aae590c17d51413a51e25f14f2ca5096d64d1ed879f4c02f73bd9cd4"
+        },
+        "moon": {
+          "upstream": "lucide-static@1.96.0/moon.svg",
+          "upstream_svg_sha256": "89be26d3ac24267c37c141268488c49ee43b1449bfb14a02213e1142d653c13e"
+        },
+        "mouse": {
+          "upstream": "lucide-static@1.96.0/mouse.svg",
+          "upstream_svg_sha256": "e6282e50ad2dc7cebf2f3d5360fca6e07a55e2e70e50d36f6e30b4b72496d28c"
+        },
+        "mouse-pointer-2": {
+          "upstream": "lucide-static@0.468.0/mouse-pointer-2.svg",
+          "upstream_svg_sha256": "e683912be42173892c4d55daf1eebff781d8c36a85f376bcf8722bdf37f2e27b"
+        },
+        "mouse-pointer-click": {
+          "upstream": "lucide-static@1.96.0/mouse-pointer-click.svg",
+          "upstream_svg_sha256": "07f156091a57c60a6c94e01d5cecadc980c0e77c4c5f618442b1e8fd43b68f4b"
+        },
+        "move": {
+          "upstream": "lucide-static@1.96.0/move.svg",
+          "upstream_svg_sha256": "427e184bbedc839b0c2fae74b99f18e73e1ace25c28a8422d112014eb433420e"
+        },
+        "move-vertical": {
+          "upstream": "lucide-static@1.96.0/move-vertical.svg",
+          "upstream_svg_sha256": "e7b6407666333272dfa3f725ce3c6df6a324604392be84a73e6c8330fbd43067"
+        },
+        "network": {
+          "upstream": "lucide-static@1.96.0/network.svg",
+          "upstream_svg_sha256": "53053250ad13ddc7be23fd358ac77f4859e03713949b0e2ea304f3dc9551cfd6"
+        },
+        "notebook": {
+          "upstream": "lucide-static@1.96.0/notebook.svg",
+          "upstream_svg_sha256": "4e0559c6f90669d11350548393a89040078a63d46ebd50734b1cc07f8259f6e0"
+        },
+        "octagon-x": {
+          "upstream": "lucide-static@1.96.0/octagon-x.svg",
+          "upstream_svg_sha256": "6dbe16cd5a9c4414ed62d47c01bff6dd668cefdd7d4d313ca343cadd4aba9371"
+        },
+        "orbit": {
+          "upstream": "lucide-static@1.96.0/orbit.svg",
+          "upstream_svg_sha256": "c3f89a063444566bb0c6c4103d3f889d6687f093678750cec75ca81474586957"
+        },
+        "package": {
+          "upstream": "lucide-static@1.96.0/package.svg",
+          "upstream_svg_sha256": "3afe5a7a53959d3efbff611d9479c073501f3905b3c4449afb60b411524aa989"
+        },
+        "paintbrush": {
+          "upstream": "lucide-static@1.96.0/paintbrush.svg",
+          "upstream_svg_sha256": "57f35ccefdfdf141a5a5be56a2737361a56c306ab48d0878d7b14a076a7b09c1"
+        },
+        "palette": {
+          "upstream": "lucide-static@1.96.0/palette.svg",
+          "upstream_svg_sha256": "db6a56c59499adbab0b06a00a1cd413fa2f093ea05f389c3c97c128e94bc7b9d"
+        },
+        "panel-bottom": {
+          "upstream": "lucide-static@1.96.0/panel-bottom.svg",
+          "upstream_svg_sha256": "78b255371a158533558d870694ed0d781d99b3279d14297b494001a4acb67d54"
+        },
+        "panel-left": {
+          "upstream": "lucide-static@1.96.0/panel-left.svg",
+          "upstream_svg_sha256": "d0f3e6734ba29c43db097ab6d419ba2a5b1af1522e482652a3ea3fef55658e47"
+        },
+        "panel-left-close": {
+          "upstream": "lucide-static@1.96.0/panel-left-close.svg",
+          "upstream_svg_sha256": "09bf211e8ebec643e36411fb8e4a96280a410086d9c179ffcacfc843f3080bc0"
+        },
+        "panel-left-open": {
+          "upstream": "lucide-static@1.96.0/panel-left-open.svg",
+          "upstream_svg_sha256": "f16335db303feaf69ffc1bcafe3500fbaa1b480235f827639fbb844389a60f87"
+        },
+        "panel-right": {
+          "upstream": "lucide-static@1.96.0/panel-right.svg",
+          "upstream_svg_sha256": "badf8fa20e68686511f3c24db31b5aada0376662fa4b5d8980a4862f606c43a2"
+        },
+        "panel-right-close": {
+          "upstream": "lucide-static@1.96.0/panel-right-close.svg",
+          "upstream_svg_sha256": "0f38fa5c9916fbbe8637f193ddee2bdcad43ee98875b0a8b806827962fead806"
+        },
+        "panel-right-open": {
+          "upstream": "lucide-static@1.96.0/panel-right-open.svg",
+          "upstream_svg_sha256": "1d379ad46046e66bc9e1f66bc212e7265b30a17f3f52190046572f97a1e04897"
+        },
+        "panel-top": {
+          "upstream": "lucide-static@1.96.0/panel-top.svg",
+          "upstream_svg_sha256": "bf0918ae430d01d1d3c4abc929f243822e60941e9ab6ebfb4d626cd0b0af0eb2"
+        },
+        "panels-top-left": {
+          "upstream": "lucide-static@1.96.0/panels-top-left.svg",
+          "upstream_svg_sha256": "2c87d560cdd0471b7bb3ab602d6a63d03f48967f991979261589c91ebfd9e641"
+        },
+        "paperclip": {
+          "upstream": "lucide-static@1.96.0/paperclip.svg",
+          "upstream_svg_sha256": "047664394213f6941599eb8b9e975858e118bc460720fde7e632d49a504bb012"
+        },
+        "pause": {
+          "upstream": "lucide-static@1.96.0/pause.svg",
+          "upstream_svg_sha256": "ee779392cd794a37090128bb4ae38d36ba96f17f88648efe2b0f0ccfb0781320"
+        },
+        "pen-line": {
+          "upstream": "lucide-static@1.96.0/pen-line.svg",
+          "upstream_svg_sha256": "2f613c353aca78422d19bbab5334860dcdfb31ebac36304785e0009b1f017362"
+        },
+        "pen-tool": {
+          "upstream": "lucide-static@0.468.0/pen-tool.svg",
+          "upstream_svg_sha256": "c8faa9ada95cf93d46ab98ef09c65600dcf25a719e0d6959a3f8812abf633189"
+        },
+        "pencil": {
+          "upstream": "lucide-static@1.96.0/pencil.svg",
+          "upstream_svg_sha256": "1169b3dcc776205cb14ff8b5c8ab40dc40c6cf3b1aa7d5c692bfc7ac79bb8180"
+        },
+        "pin": {
+          "upstream": "lucide-static@1.96.0/pin.svg",
+          "upstream_svg_sha256": "113a9f7e3fda330a9d8556bd9f743cff75a36ae140aa36602494d3dadbadadc0"
+        },
+        "pin-off": {
+          "upstream": "lucide-static@1.96.0/pin-off.svg",
+          "upstream_svg_sha256": "f0c5e8ec829ca25a5ca916f7e6a211765562fa941cda3a3de532961c77c72a45"
+        },
+        "play": {
+          "upstream": "lucide-static@1.96.0/play.svg",
+          "upstream_svg_sha256": "b89acca0c94f1571b3a50d2f2b897b5482767d4e92448bfb255c6cc9d65fe773"
+        },
+        "plug": {
+          "upstream": "lucide-static@1.96.0/plug.svg",
+          "upstream_svg_sha256": "9d2de3a5657c50c3771bfae2ae1dcc99c0a67a3ef33c15860fb0bbed64942b5d"
+        },
+        "plug-zap": {
+          "upstream": "lucide-static@1.96.0/plug-zap.svg",
+          "upstream_svg_sha256": "19b5d01158e751c3583676ca8bc26c2d9d62d4a2898b3a0c3b9a7e1b8a39e76b"
+        },
+        "plus": {
+          "upstream": "lucide-static@1.96.0/plus.svg",
+          "upstream_svg_sha256": "041f0c39e34c623123f9ac2b5a15a835f05b41bc6194485da59bcf465bccc1f3"
+        },
+        "pointer": {
+          "upstream": "lucide-static@0.468.0/pointer.svg",
+          "upstream_svg_sha256": "f22d8fe101aea7fb103016e38703ff14f79cb1b0d5fbc5a448b9d62d2ced3ffa"
+        },
+        "power": {
+          "upstream": "lucide-static@1.96.0/power.svg",
+          "upstream_svg_sha256": "1bc35480840fbf8c9b3a8903e027c4b9e55246e905cb3a896a74cc45d09c4f1a"
+        },
+        "presentation": {
+          "upstream": "lucide-static@1.96.0/presentation.svg",
+          "upstream_svg_sha256": "a72d5ae96c9048efd774d0036d3c9a33fa448646d5a767b026e048d17168c7fb"
+        },
+        "puzzle": {
+          "upstream": "lucide-static@1.96.0/puzzle.svg",
+          "upstream_svg_sha256": "90ce37f3766539d843c158fd992cd7a16022a0bf2be218cfb4c597fda8c7414e"
+        },
+        "qr-code": {
+          "upstream": "lucide-static@1.96.0/qr-code.svg",
+          "upstream_svg_sha256": "f03db75fac4bef36f6a357654bbf897522fa357d09b288ddebe93eefd9e11ec6"
+        },
+        "quote": {
+          "upstream": "lucide-static@1.96.0/quote.svg",
+          "upstream_svg_sha256": "4a8eecaf23b6ede5b221fdf53b6426484c767a997ffb458584fe03f92231135b"
+        },
+        "rabbit": {
+          "upstream": "lucide-static@1.96.0/rabbit.svg",
+          "upstream_svg_sha256": "fdfad60a52ce07f84606121197744705dd110b43445d1018690928ba89a33f1f"
+        },
+        "radar": {
+          "upstream": "lucide-static@0.468.0/radar.svg",
+          "upstream_svg_sha256": "2b502208132aa5c14c57d776301dc2f5efd0ba27577aa2c81d18377e84b1d873"
+        },
+        "radio": {
+          "upstream": "lucide-static@1.96.0/radio.svg",
+          "upstream_svg_sha256": "9acbceedb59c6c921764aa4f52a88f4bbecfce8b08993f342fd392f514bb5956"
+        },
+        "radio-tower": {
+          "upstream": "lucide-static@1.96.0/radio-tower.svg",
+          "upstream_svg_sha256": "96b6f85006dfa60866bd19a592b71eab32fc8833ab3c744c179a54ca787a0eb0"
+        },
+        "refresh-ccw": {
+          "upstream": "lucide-static@1.96.0/refresh-ccw.svg",
+          "upstream_svg_sha256": "63d4a667527ddaf601531851e538e74f5a2ce1938b0ac635cab4989c573c0f62"
+        },
+        "refresh-cw": {
+          "upstream": "lucide-static@1.96.0/refresh-cw.svg",
+          "upstream_svg_sha256": "0985f94eba2cfda5dc9eca3bb90563a55aa7bc22c79e0a65d69627a5eb955038"
+        },
+        "repeat": {
+          "upstream": "lucide-static@1.96.0/repeat.svg",
+          "upstream_svg_sha256": "65584bd3592c7a836f693d2c204d6f77282bd1570ef42028bc7d155468598ed9"
+        },
+        "reply": {
+          "upstream": "lucide-static@1.96.0/reply.svg",
+          "upstream_svg_sha256": "aa7db655a3711af417012319ec4d9807515303f7efacabaff27859a99e70773d"
+        },
+        "rocket": {
+          "upstream": "lucide-static@0.468.0/rocket.svg",
+          "upstream_svg_sha256": "e1348d9add5b6ef79b970384208c8f8bedee66c400c5bad8176edf4e05316c6b"
+        },
+        "rotate-ccw": {
+          "upstream": "lucide-static@1.96.0/rotate-ccw.svg",
+          "upstream_svg_sha256": "d5c821d1d30af86ce7a149d0812b3afe5fa011e23d8c4035fc3f99630268ce8d"
+        },
+        "rotate-cw": {
+          "upstream": "lucide-static@1.96.0/rotate-cw.svg",
+          "upstream_svg_sha256": "7a705f7f0a5172e7cd2ce89325adcdd0f64db6e47f85a346d26e7c499a178b4e"
+        },
+        "save": {
+          "upstream": "lucide-static@1.96.0/save.svg",
+          "upstream_svg_sha256": "1775a5fe38ab71266dbad3c4b78a34383daea9f572270761a9e946a9840a3853"
+        },
+        "scale": {
+          "upstream": "lucide-static@1.96.0/scale.svg",
+          "upstream_svg_sha256": "f686d72b0deb16aac336ea6b69eb1673ba20010c72b979658af02cb869133004"
+        },
+        "scan-eye": {
+          "upstream": "lucide-static@1.96.0/scan-eye.svg",
+          "upstream_svg_sha256": "4c5da62e8c3b9d1c97abbd8c4db4e77e70d519cd34792af71d8a12e60b60a433"
+        },
+        "scan-line": {
+          "upstream": "lucide-static@1.96.0/scan-line.svg",
+          "upstream_svg_sha256": "899ff6d8f8ea3eb9848fc5fc9878c20a9a97df4a613502118297b5f0538d9d56"
+        },
+        "scan-search": {
+          "upstream": "lucide-static@1.96.0/scan-search.svg",
+          "upstream_svg_sha256": "f2a3056d59c1eb9c0f871a91530555d32b9b4ce244f39849636981ea9c3e1364"
+        },
+        "scroll": {
+          "upstream": "lucide-static@1.96.0/scroll.svg",
+          "upstream_svg_sha256": "8b8dc494a55d95ab423036ae051f97daa22a5c0f475dd9a29b136a841571349e"
+        },
+        "scroll-text": {
+          "upstream": "lucide-static@1.96.0/scroll-text.svg",
+          "upstream_svg_sha256": "3ebb71bf111e3a84375ace292236900ddb740cebc443eb8dd8117634e0dcfef1"
+        },
+        "search": {
+          "upstream": "lucide-static@1.96.0/search.svg",
+          "upstream_svg_sha256": "3d6149d21b6c1392e2c4e0c51bb3eb11d360731ede4c05c5f34f3b69ce11f693"
+        },
+        "send": {
+          "upstream": "lucide-static@0.468.0/send.svg",
+          "upstream_svg_sha256": "c12c313d7409cb0e3c98aa07562e6e49dd5359dbcfe54692a0263a7eb57a8194"
+        },
+        "send-horizontal": {
+          "upstream": "lucide-static@0.468.0/send-horizontal.svg",
+          "upstream_svg_sha256": "1b036737f4d24a9255dacf8c827fc5c35a6c49b7d2cc9cd674602dc374ed6353"
+        },
+        "server": {
+          "upstream": "lucide-static@1.96.0/server.svg",
+          "upstream_svg_sha256": "8dde43d192d2382aa5fee268e1fcfc9e11a38a26fcbb6b4cb8dd7695e0225235"
+        },
+        "settings": {
+          "upstream": "lucide-static@1.96.0/settings.svg",
+          "upstream_svg_sha256": "baf1882142451c462eb61d858e355669a4e0e8cb22d5f6e02af0e23f85d4172e"
+        },
+        "settings-2": {
+          "upstream": "lucide-static@1.96.0/settings-2.svg",
+          "upstream_svg_sha256": "48d7fef1e776be6025d80f7872af47ca259c620662336a4811ad2df0964333f5"
+        },
+        "sheet": {
+          "upstream": "lucide-static@1.96.0/sheet.svg",
+          "upstream_svg_sha256": "fa9b0d0e9856869e0ac77ecb78008e51d9a9b7f0e3152a570af6dc7b0b399e73"
+        },
+        "shell": {
+          "upstream": "lucide-static@1.96.0/shell.svg",
+          "upstream_svg_sha256": "19a262633c7e027a574e2773e90da627765e7f438cafe644f2643b2aa06bc114"
+        },
+        "shield": {
+          "upstream": "lucide-static@1.96.0/shield.svg",
+          "upstream_svg_sha256": "4e76f63a56a533bc34e1fae56693663b62761cadda4a7ef3965a5437748275f5"
+        },
+        "shield-alert": {
+          "upstream": "lucide-static@1.96.0/shield-alert.svg",
+          "upstream_svg_sha256": "224b1b4b6e0251ee8d7b42f590b3782105a801940d0df9a4b7ecb39d51e66abe"
+        },
+        "shield-check": {
+          "upstream": "lucide-static@1.96.0/shield-check.svg",
+          "upstream_svg_sha256": "84110fa25fc06f498e06204c54cdb7bbcfde34b487389637ff97a72901d95e1c"
+        },
+        "shield-ellipsis": {
+          "upstream": "lucide-static@1.96.0/shield-ellipsis.svg",
+          "upstream_svg_sha256": "7e5e4d1d8d86a872bf191b0f889bafad5347fa904aa8c05b0a36ec9d8dcce93c"
+        },
+        "shield-off": {
+          "upstream": "lucide-static@0.468.0/shield-off.svg",
+          "upstream_svg_sha256": "063281ee34e374840c5bb8d8e5b95a80d00e373a40fc7793a6c9302ebf20690b"
+        },
+        "shield-question": {
+          "upstream": "lucide-static@0.468.0/shield-question.svg",
+          "upstream_svg_sha256": "ba92c44b1826c95e7469c9536460e81c1e0d309a182121e4f498eacb01be5b73"
+        },
+        "shield-question-mark": {
+          "upstream": "lucide-static@0.468.0/shield-question.svg",
+          "upstream_svg_sha256": "ba92c44b1826c95e7469c9536460e81c1e0d309a182121e4f498eacb01be5b73"
+        },
+        "shuffle": {
+          "upstream": "lucide-static@1.96.0/shuffle.svg",
+          "upstream_svg_sha256": "a0ea680da749b21d158da5b209e53e4c21dee56812260246a399f4e8def2a0c3"
+        },
+        "signal": {
+          "upstream": "lucide-static@1.96.0/signal.svg",
+          "upstream_svg_sha256": "019d505f92d1f0c3cfe68ab46c26df5d2ab2ac9079c9c7ecd6e486053bf8b0c0"
+        },
+        "skull": {
+          "upstream": "lucide-static@0.468.0/skull.svg",
+          "upstream_svg_sha256": "ce469d2d9fe226e02a0871bd3c1204961af99ffa166d9b561c0b6b26b5a2c2c6"
+        },
+        "sliders-horizontal": {
+          "upstream": "lucide-static@1.96.0/sliders-horizontal.svg",
+          "upstream_svg_sha256": "cd4c0f126a8a56cc8c6cc93940fb2b7b286aab5048ed79da52dd9a52c886ecd7"
+        },
+        "smartphone": {
+          "upstream": "lucide-static@0.468.0/smartphone.svg",
+          "upstream_svg_sha256": "c65bc8668adc7fecfc12c808858afbfb9ec1b244972b4c6d32d7ae7ec0de1869"
+        },
+        "smile": {
+          "upstream": "lucide-static@0.468.0/smile.svg",
+          "upstream_svg_sha256": "3ea206130acd9f2b442edb9cb9c987d684a0b3b146d62619e72eb842f29389e3"
+        },
+        "snail": {
+          "upstream": "lucide-static@0.468.0/snail.svg",
+          "upstream_svg_sha256": "2f9259a45e64e6e3a0833e12fa54907b9f49e02a9e480e7692a73859ceafed38"
+        },
+        "sparkle": {
+          "upstream": "lucide-static@1.96.0/sparkle.svg",
+          "upstream_svg_sha256": "ef784f5538fd0cc1204a63d75c7e163e5aee0600d818758703aa868bb2922516"
+        },
+        "sparkles": {
+          "upstream": "lucide-static@1.96.0/sparkles.svg",
+          "upstream_svg_sha256": "07328bcc4ba65db1c5b63988c90d609d7b97fa77e72dcc79d626b899e2497640"
+        },
+        "split": {
+          "upstream": "lucide-static@1.96.0/split.svg",
+          "upstream_svg_sha256": "b57f174048bc427e59804b950ed59e94e983093aee8b9efd57c87d6965366846"
+        },
+        "square": {
+          "upstream": "lucide-static@1.96.0/square.svg",
+          "upstream_svg_sha256": "1755afbd1d0dc3966962e64448184aa9c2205e53276432ecce536833342552f5"
+        },
+        "square-arrow-out-up-right": {
+          "upstream": "lucide-static@1.96.0/square-arrow-out-up-right.svg",
+          "upstream_svg_sha256": "33019f8752c73191e2ec0f94d5e28403a5fa794bfbb5ac373c0f970c540d6027"
+        },
+        "square-code": {
+          "upstream": "lucide-static@1.96.0/square-code.svg",
+          "upstream_svg_sha256": "40284236e526ada37f92c94b562c97edd25299e9162d4ee0d006602182e57681"
+        },
+        "square-dashed": {
+          "upstream": "lucide-static@1.96.0/square-dashed.svg",
+          "upstream_svg_sha256": "69c67b71288f94b2ee83877396a253e2e4863707d1d327293e337bfa3fb0b9eb"
+        },
+        "square-function": {
+          "upstream": "lucide-static@1.96.0/square-function.svg",
+          "upstream_svg_sha256": "8e7b5b1123d3554c18beb30e90c1871b4f3b57ca33ebbf6e992ee693b2be74b1"
+        },
+        "square-pen": {
+          "upstream": "lucide-static@1.96.0/square-pen.svg",
+          "upstream_svg_sha256": "0f899e944c670573355532038877c5c9b54644ea209d611253c8e6c40399ad80"
+        },
+        "square-terminal": {
+          "upstream": "lucide-static@1.96.0/square-terminal.svg",
+          "upstream_svg_sha256": "fdb996c87b57a8b1b873f866d162b3780f270fb3e88f5b7c5904285faf4797e8"
+        },
+        "star": {
+          "upstream": "lucide-static@0.468.0/star.svg",
+          "upstream_svg_sha256": "8169933b68b55d52313fd768386a435038f77dcc49acd198fb5afa965b26ce8b"
+        },
+        "sticker": {
+          "upstream": "lucide-static@1.96.0/sticker.svg",
+          "upstream_svg_sha256": "36989b36abf390653fdd3dba9fb742e8f423d5ab1d3ddff16965c4f57cec444b"
+        },
+        "sun": {
+          "upstream": "lucide-static@1.96.0/sun.svg",
+          "upstream_svg_sha256": "8f83c5e2e767337b31345c031466580e6d6100a70216538b18cf3d23696d9e16"
+        },
+        "sun-moon": {
+          "upstream": "lucide-static@1.96.0/sun-moon.svg",
+          "upstream_svg_sha256": "7697dfb1fede9aef7c67afb18dc311c1550c8d198f4bebeffafe4615944ba6a6"
+        },
+        "swords": {
+          "upstream": "lucide-static@0.468.0/swords.svg",
+          "upstream_svg_sha256": "01bb3ef40a3fea25e3d40b8c5cccc0df753663b97290f6da2a12d9cfb0b1bdca"
+        },
+        "table": {
+          "upstream": "lucide-static@1.96.0/table.svg",
+          "upstream_svg_sha256": "fd9724a32fff33ef016b5fec9ff0ffa5a9d14d53a50e1aeac55bd694585274d6"
+        },
+        "tag": {
+          "upstream": "lucide-static@1.96.0/tag.svg",
+          "upstream_svg_sha256": "a22baa762b43d9356129152880010e3341ad76651e46bd938ff2faf142a0e028"
+        },
+        "target": {
+          "upstream": "lucide-static@1.96.0/target.svg",
+          "upstream_svg_sha256": "81d6d0beb43a2864c902c7911ea3780696063ed224ee6156b1ecec53d9ef9b81"
+        },
+        "telescope": {
+          "upstream": "lucide-static@1.96.0/telescope.svg",
+          "upstream_svg_sha256": "0553390a7c8315075f0897cca16a7fba505fe4dd0e7bb6231762f4b868d4f1ef"
+        },
+        "terminal": {
+          "upstream": "lucide-static@1.96.0/terminal.svg",
+          "upstream_svg_sha256": "f6b57316fd7b27381cad709ca56d3d218870a1841af3834685c5be9b1a54d500"
+        },
+        "text": {
+          "upstream": "lucide-static@1.96.0/text.svg",
+          "upstream_svg_sha256": "407075b20728fe99de7a0e514cf3daa385d69a8b21cf4bace001bae29dafe191"
+        },
+        "text-align-start": {
+          "upstream": "lucide-static@1.96.0/text.svg",
+          "upstream_svg_sha256": "407075b20728fe99de7a0e514cf3daa385d69a8b21cf4bace001bae29dafe191"
+        },
+        "thumbs-down": {
+          "upstream": "lucide-static@0.468.0/thumbs-down.svg",
+          "upstream_svg_sha256": "70b27b5fa0fbbeec3cef01b091c10aed31357e52389edc1dc85d8cbda6a7813f"
+        },
+        "thumbs-up": {
+          "upstream": "lucide-static@0.468.0/thumbs-up.svg",
+          "upstream_svg_sha256": "a2c9e01971cc5b95de81c5899d4fb0c5a98922806a422c9344e0ae2738002d7c"
+        },
+        "timer": {
+          "upstream": "lucide-static@1.96.0/timer.svg",
+          "upstream_svg_sha256": "a4e53142f100ecddeeee1207b27a350d06d9c32149d3b7729cc0cc1ac6d9f3f5"
+        },
+        "timer-reset": {
+          "upstream": "lucide-static@1.96.0/timer-reset.svg",
+          "upstream_svg_sha256": "914c8d3a57ad3a5386744efc34b681f931abcad23534f95279041a8387d4c01e"
+        },
+        "trash-2": {
+          "upstream": "lucide-static@1.96.0/trash-2.svg",
+          "upstream_svg_sha256": "078d6fb539a2cc0491438e13563bc83e27a778c52c4130832510535f8d73f940"
+        },
+        "triangle": {
+          "upstream": "lucide-static@1.96.0/triangle.svg",
+          "upstream_svg_sha256": "e70825be9b2e242ad66716163ddc2496118a95449596fbfa00a1abe49736bc2c"
+        },
+        "triangle-alert": {
+          "upstream": "lucide-static@1.96.0/triangle-alert.svg",
+          "upstream_svg_sha256": "3a92e3592f4a39448a4de8704faf4836f6eff8413ac398376fe6d6880c2c63fa"
+        },
+        "trophy": {
+          "upstream": "lucide-static@0.544.0/trophy.svg",
+          "upstream_svg_sha256": "fa1f0c29d74b9207a534e9c1fabe5195349a1b0267c9e5a3293e95044cbcac95"
+        },
+        "type": {
+          "upstream": "lucide-static@1.96.0/type.svg",
+          "upstream_svg_sha256": "44f9289badf2788aa703c7e2037ce3df0c0360e343fe6eb242e4e02e5c9d2ea7"
+        },
+        "undo-2": {
+          "upstream": "lucide-static@0.468.0/undo-2.svg",
+          "upstream_svg_sha256": "7b95f2a9511dfb90ec0a024823efb9c2d359320fea14c3783de4db527fec88c1"
+        },
+        "unplug": {
+          "upstream": "lucide-static@1.96.0/unplug.svg",
+          "upstream_svg_sha256": "ae2a5bb11b6f586fee3322b848b1b4cd0420fd7a3a5717e4079fbdc9313efe6b"
+        },
+        "upload": {
+          "upstream": "lucide-static@1.96.0/upload.svg",
+          "upstream_svg_sha256": "cc345545b15946b97881ba8cc43b13774a432ac6dc25b885461b8dc06d15689a"
+        },
+        "user": {
+          "upstream": "lucide-static@1.96.0/user.svg",
+          "upstream_svg_sha256": "3264e11b2301df44e9fe9b6fc9b30a005f3a93b29e6e4c6048a838320fd2e30e"
+        },
+        "user-minus": {
+          "upstream": "lucide-static@1.96.0/user-minus.svg",
+          "upstream_svg_sha256": "ae37bba5fc64487ec681985ab5f4808765a05c1df7fbb65b0089b319ce1eb675"
+        },
+        "user-plus": {
+          "upstream": "lucide-static@1.96.0/user-plus.svg",
+          "upstream_svg_sha256": "654690b7d16653d585191136c56599aa51ec08087c94269aa17be4a84d1ff763"
+        },
+        "user-round": {
+          "upstream": "lucide-static@1.96.0/user-round.svg",
+          "upstream_svg_sha256": "54bfcb9cfe011c69621f2d35ac6dcf81db78eb97ee11be5660beaeedf521f00e"
+        },
+        "user-x": {
+          "upstream": "lucide-static@1.96.0/user-x.svg",
+          "upstream_svg_sha256": "85498cbd94c98c46d60c88de49b38062c70a4d8576c89fc0a30b632dce5fcc56"
+        },
+        "users": {
+          "upstream": "lucide-static@1.96.0/users.svg",
+          "upstream_svg_sha256": "1f11cf581e0d2d4bed21dda0d922d348eae601e8e5d1b30222ef20d477207c51"
+        },
+        "users-round": {
+          "upstream": "lucide-static@1.96.0/users-round.svg",
+          "upstream_svg_sha256": "e3f8c2ca78fb43648e5f384e20341ba71a60e4d4f82118c879ac66ca8e3dd0a9"
+        },
+        "video": {
+          "upstream": "lucide-static@1.96.0/video.svg",
+          "upstream_svg_sha256": "8f8a898efd5204f00825218be0e13a500da6d6a42b593da90c25756f3f8dcc95"
+        },
+        "volume-2": {
+          "upstream": "lucide-static@1.96.0/volume-2.svg",
+          "upstream_svg_sha256": "3bdfd1de1af937b1e6eeb617f09bdf62d12c116867a7383f98769216fe4fc663"
+        },
+        "volume-x": {
+          "upstream": "lucide-static@0.468.0/volume-x.svg",
+          "upstream_svg_sha256": "d7b89f29c19570bce3baaabdc2b117f83380354b4f7a26828cc805fecf59d846"
+        },
+        "vote": {
+          "upstream": "lucide-static@0.468.0/vote.svg",
+          "upstream_svg_sha256": "a8d8948ff8b4ac71f4e682da43e9a3780d00408c4014dcac1b6e602a45d26885"
+        },
+        "wand": {
+          "upstream": "lucide-static@1.96.0/wand.svg",
+          "upstream_svg_sha256": "a39fa33ee85100f45777eea930a4bdfc8de22e60f73fe90128272a5b7d016a3d"
+        },
+        "wand-sparkles": {
+          "upstream": "lucide-static@1.96.0/wand-sparkles.svg",
+          "upstream_svg_sha256": "894a8cb35a5b9fd352b66a1a2198e4a045261a57f6978cd2c628403eb1f6a35a"
+        },
+        "wifi": {
+          "upstream": "lucide-static@1.96.0/wifi.svg",
+          "upstream_svg_sha256": "f47b386696b4d9c2c026b5bb9a7a2c1666a9ded8212164d6a103c2d75d8c285e"
+        },
+        "wifi-off": {
+          "upstream": "lucide-static@1.96.0/wifi-off.svg",
+          "upstream_svg_sha256": "86fe5a288c31fe0478c8d80fe7da59db95830e2b7f1d26147481d86734550106"
+        },
+        "workflow": {
+          "upstream": "lucide-static@1.96.0/workflow.svg",
+          "upstream_svg_sha256": "8cb4fe40fa245e1d6b0a0cbbfd3d2f156c38270ef9d73e37bdc7f408c3de89a5"
+        },
+        "wrench": {
+          "upstream": "lucide-static@1.96.0/wrench.svg",
+          "upstream_svg_sha256": "739a26d1000e9dbe626ed3f3bedecc2d8c91bf4f6bece2416b550c4037a0ff13"
+        },
+        "x": {
+          "upstream": "lucide-static@1.96.0/x.svg",
+          "upstream_svg_sha256": "b9979608ca8f8a909616b61feda50c01d400652e5dde9ffdf710c20db82b71a5"
+        },
+        "zap": {
+          "upstream": "lucide-static@0.468.0/zap.svg",
+          "upstream_svg_sha256": "7253fd68ffc01a3dedeec0c788711cd41aac308cdcfa675569306a13744518a2"
+        }
+      },
+      "additional_license": {
+        "path": "_system/ui/vendor/licenses/LUCIDE-0.544.0-LICENSE.txt",
+        "source_url": "https://registry.npmjs.org/lucide-static/-/lucide-static-0.544.0.tgz",
+        "sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+      },
+      "note": "User-supplied geometry was independently matched against qualified upstream SVGs. Public build excludes unverified application artwork, cursor files and official CodeBuddy logo."
+    }
+  },
+  "application_adaptations": {
+    "react_bits": {
+      "registry_url": "https://reactbits.dev/r/BorderGlow-JS-CSS.json",
+      "current_registry_sha256": "f8dcca14b71d6578502b2be23453b860b333420de01f885dffb8eef892d3fffa",
+      "license_path": "_system/ui/vendor/licenses/REACT-BITS-LICENSE.md",
+      "notice": "Application-integrated adapted components only, not standalone component package or resale. Original adaptation commit unrecorded."
+    },
+    "kokonut": {
+      "license_path": "_system/ui/vendor/licenses/KOKONUT-UI-LICENSE.txt",
+      "notice": "Application-integrated adaptation; exact original source commit not recorded."
+    },
+    "reui": {
+      "license_path": "_system/ui/vendor/licenses/REUI-LICENSE.md",
+      "official": {
+        "repo": "keenthemes/reui",
+        "ref": "34c839ca20c5",
+        "blob": "f1d9c5be8d711b8ea964f8fb400c6cd4b3675e5f",
+        "license": "MIT",
+        "sha256": "09592ffefa6512b68dd7aa9031bc50d5d39cfcc9da08288f5eb1f9d236baca66",
+        "bytes": 1071,
+        "download_url": "https://raw.githubusercontent.com/keenthemes/reui/34c839ca20c5/LICENSE.md",
+        "status": "verified-current-or-mentioned"
+      },
+      "notice": "Original retained MIT notice in kit.js; exact official cited commit license included."
+    }
+  },
+  "original_generic_public_artwork": {
+    "provider_tiles": "44 neutral authored text tiles and original non-branded terminal glyph; no official provider logos.",
+    "product_icons": "Four original neutral color variants; not the historical extracted/unqualified artwork.",
+    "native_cursor": "Uses system cursor style; four unused old vectors intentionally absent.",
+    "action_icons": "13 static Morphy artwork entries replaced with qualified Lucide geometry, preserve actual wrapper and current application motion.",
+    "guide_pointer": "Original new simple geometry; not an imported cursor asset.",
+    "optional_marks": "Telegram and MistralEmber use generic send/flame; no official logos.",
+    "arena": "No Arena capability data in clean public core; generic compass mark only, no provider assets.",
+    "owner_visual_approval": "The neutral design alternatives are explicitly distinct from old vendor artwork. Review before distribution."
+  },
+  "project_license_scope": {
+    "grant": "MIT for owner-controlled original portions only",
+    "copyright": "Copyright (c) 2026 AI Sync Hub project (newpc2026val-lgtm)",
+    "file": "LICENSE",
+    "historical_tree_relicensed": false,
+    "third_party_relicensed": false,
+    "unverified_visual_art_relicensed": false,
+    "exclusions": "All third-party works and their original notices remain applicable. In-file adaptations and Lucide/Feather icon geometry retain underlying terms. No new trademark or unverified artwork rights."
+  }
+}
